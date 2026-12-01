@@ -1,0 +1,608 @@
+{
+  "date": "2026-12-01",
+  "month": "2026-12",
+  "board_month": "2026-11",
+  "board_rank": 8,
+  "generated_at": "2026-12-01T04:11:04.880Z",
+  "provenance": {
+    "prompt_version": "2026-11-02.1",
+    "samples_per_question": 3,
+    "harness_version": 1
+  },
+  "problem": {
+    "canonical_id": "semantic-context-layer",
+    "canonical_name": "Governed Semantic Context Layer for Agents and Activation",
+    "plain": "agreeing on what basic terms like \"customer\" mean"
+  },
+  "default_format": "fifty-words",
+  "formats": [
+    {
+      "format": {
+        "id": "cmo-memo",
+        "label": "A memo to a CMO",
+        "instruction": "Write it as a short internal memo to a chief marketing officer. Plain language, no jargon they would have to look up. Around 120 words."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Memo to CMO — Agent context\n\nThe tempting move is a company-wide dictionary where we finally agree what \"customer\" means. I'd skip it. Those projects die in committee, and meaning is genuinely different in finance and growth.\n\nInstead: pick the ten questions agents actually get asked. Write one definition per question, in code, in one place our warehouse already owns. Force every agent answer to name which definition it used and refuse to answer when none fits. A visibly abstaining agent beats a confidently wrong one.\n\nFor permissions, the agent borrows the person's access — no service accounts. If they can't see the row, neither can the bot.\n\nKeep the MCP plumbing in a thin layer we expect to rewrite yearly.\n\nWhat I expect to break: ad platforms have no row-level security, and the definition arguments will be political, not technical.",
+          "first_move": "List the ten questions people are actually asking agents, and see how many have more than one right answer today.",
+          "hardest_part": "The disagreement about what \"customer\" means is a real business disagreement between teams, not a data problem, so no technology can settle it.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 916,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 633,
+            "output_tokens_details": {
+              "thinking_tokens": 244
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "To: CMO\nSubject: Start with governed decisions, not a universal dictionary\n\nI would not begin by trying to standardize “customer” across the industry. Meaning depends on the business decision being made. I would pick one bounded activation, such as suppressing existing customers from acquisition ads, and create a versioned definition with named owners, source fields, allowed uses, freshness limits and example records.\n\nThe agent would request a business concept, not raw system access. A central service would resolve that concept, apply user and agent permissions at the record and field level, and return only the minimum approved data with its definition and source attached. Unclear or conflicting meaning should stop execution, not trigger a guess.\n\nWe would test this against known edge cases, log every decision and isolate changing connection standards behind replaceable adapters. The hard part is organizational agreement and enforcement, not transport.",
+          "first_move": "Choose one high-value activation and document exactly who qualifies, who can use it and for what purpose.",
+          "hardest_part": "The hardest part is getting business owners to accept one accountable definition for each decision while preserving legitimate differences across teams.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 470,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 421,
+            "output_tokens_details": {
+              "reasoning_tokens": 173
+            },
+            "total_tokens": 891
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Memo to CMO: The popular advice is to buy a new software layer that translates data for AI. I disagree. No tool solves the reality that sales, marketing, and finance use the exact same words to mean completely different things. If we give agents broad access today, they will hallucinate plausible nonsense or leak restricted figures. I would not build a grand semantic platform. Instead, pick one narrow task, manually hardcode three critical definitions, and limit the agent to pre-approved data summaries rather than live databases. We will face constant friction: teams will fight over definitions, and the underlying AI plumbing will break every time tech specs update. It is messy and slow, but it avoids dangerous mistakes.",
+          "first_move": "Force sales and finance to agree on a single, written definition of an active customer for one specific workflow.",
+          "hardest_part": "Different teams rely on conflicting definitions of the same word to hit their own performance targets, making semantic alignment a political battle rather than a technical one.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 336,
+            "candidatesTokenCount": 224,
+            "totalTokenCount": 1658,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 336
+              }
+            ],
+            "thoughtsTokenCount": 1098,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "three-moves",
+        "label": "Three moves",
+        "instruction": "Give exactly three moves, in order. One sentence each, then one sentence on what makes that move hard. Nothing else."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "1) Skip the universal ontology and instead take the 10-20 terms that actually drive money movement (active customer, qualified lead, revenue, consent state), give each exactly one executable definition compiled against the warehouse with a named human owner and a version, and make that artifact — not the MCP tool — the thing agents must call, so transport churn costs you an adapter rewrite rather than your semantic work. Hard part: the conflicting definitions aren't a modeling failure, they're three VPs whose targets depend on their version, and a few of the splits are genuinely legitimate (finance revenue really isn't marketing revenue), so you're arbitrating a budget fight and some terms will have to stay plural with explicit names.\n2) Stop re-implementing permissions in the agent layer and make the agent carry the requesting human's identity down via token exchange, so row- and column-level policy is enforced by the warehouse, CDP or CRM that owns the data, with a proxy filling the gap only where the downstream system can't. Hard part: ad platforms and most SaaS CRMs have coarse account-level OAuth and no row-level security at all, so you end up with a lowest-common-denominator floor and a proxy that quietly becomes the real policy engine — and therefore the real audit target.\n3) Make ambiguity a hard failure rather than a soft guess: every agent output carries which definition version, filter set and identity produced it, and the agent refuses or escalates when a request maps to more than one governed term or to none. Hard part: refusal destroys the demo and the exec goodwill that funds the project, models are poor at recognizing their own out-of-scope cases, and detecting \"this maps to two definitions\" only works for ambiguity you already took the trouble to encode.",
+          "first_move": "Find the handful of terms that actually trigger spend or outreach, and get one owner to sign off on one definition for each.",
+          "hardest_part": "The disagreement about what \"customer\" means is a real business disagreement with money attached, not a missing piece of metadata, so no amount of schema work resolves it.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 906,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 1565,
+            "output_tokens_details": {
+              "thinking_tokens": 878
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "1. I would not start with a universal ontology; I would choose one consequential activation workflow and create versioned, executable definitions for its key entities and metrics, each with an owner, source lineage, freshness bounds, allowed purposes, and test cases. What makes this hard is that disagreements such as whether refunds reduce “revenue” are governance and incentive conflicts, not schema-mapping problems.\n2. I would place a policy decision layer between agents and tools that propagates user and service identity, evaluates purpose plus row- and field-level rules, and issues short-lived, least-privilege capabilities while logging every retrieval and action. What makes this hard is preserving equivalent entitlements across systems with incompatible security models while also preventing inference through aggregates, joins, and agent memory.\n3. I would run agents in shadow mode against a conformance harness that tests semantic answers, authorization boundaries, and connector behavior, then pin contract and protocol versions behind adapters before permitting narrowly reversible activation. What makes this hard is building credible ground truth for plausible-but-wrong outputs while semantics, source data, vendor APIs, and MCP revisions continue to drift.",
+          "first_move": "Pick one high-value workflow and write down testable definitions for every important term it uses.",
+          "hardest_part": "The hardest part is turning organizational disagreement into enforceable policy without pretending one definition fits every purpose.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 461,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 769,
+            "output_tokens_details": {
+              "reasoning_tokens": 480
+            },
+            "total_tokens": 1230
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Move 1: Pin definitions to executable SQL contracts in the warehouse rather than trying to reconcile SaaS platform dictionaries. Business units actively resist consensus because conflicting metric definitions protect localized incentives and performance targets. Move 2: Route agent actions through a mediating policy proxy that injects dynamic row-and-field permissions at runtime instead of granting agents native credentials. Most martech APIs are built for coarse static tokens and cannot interpret delegated user-level authority envelopes. Move 3: Confine agents to proposing declarative changes against an intermediate semantic representation before any activation payload reaches an execution endpoint. Constraining agents to verifiable proposals eliminates hallucination risk but strips away the end-to-end autonomous action teams want.",
+          "first_move": "Codify the top five disputed metrics into version-controlled SQL models in your warehouse and ban direct application-level reporting on them.",
+          "hardest_part": "Semantic disagreement is an organizational power struggle disguised as a data architecture problem, so code cannot reconcile definitions until stakeholders are forced to surrender their preferred numbers.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 325,
+            "candidatesTokenCount": 213,
+            "totalTokenCount": 1599,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 325
+              }
+            ],
+            "thoughtsTokenCount": 1061,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "pseudocode",
+        "label": "Pseudocode",
+        "instruction": "Express the approach as short annotated pseudocode. The comments should carry the reasoning; the code should carry the structure. Around 15 lines."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "# BET: meaning can't be standardized top-down. Ambiguity is org politics wearing a schema costume.\n# So don't build an ontology. Build a ledger of disagreement and make refusal the default.\n\ndefs = harvest(dbt, looker, cdp_audiences, crm_saved_filters, ad_conversion_rules)\n  # each def = (term, EXECUTABLE query, owner, system, last_changed) -- never prose.\n  # a definition you can't run is a definition you can't diff, and diffs are the whole product.\n\nfor term in defs.group_by_name():\n  pop = {d.system: run(d).entity_ids for d in term.defs}\n  term.status = AGREED if jaccard(pop) > 0.98 else CONTESTED(diff_sample=20_rows)\n  # Show humans 20 accounts that are \"customers\" in CDP but not CRM. That lands; a doc never does.\n\ncontract[term] = bind(blessed_query, owner, context)  # context = {finance, growth, paid_media}\n  # Accept that \"revenue\" is 3 different correct things. One name per context, not one name globally.\n\ndef agent_resolve(term, ctx, principal):\n  if contract[term].status != AGREED: REFUSE(candidates=..., owner_to_ask=...)\n    # Hardest discipline in the system. Confidently-wrong is the failure mode; silence must beat a guess.\n  return execute_as(principal, contract[term].query)\n    # Entitlements: agent holds NO credentials. It holds a delegation token and runs as the human.\n    # Don't rebuild RLS across four vendors -- inherit theirs. Lossy, but it's the only model that audits.\n\nnightly: if population_drift(term) > 10%: status = CONTESTED  # definitions rot silently; revoke on drift\n\nmcp_adapter = thin_wrapper(agent_resolve)  # <200 lines, disposable\n  # Spec churn is survivable only if the semantic contract is transport-agnostic and MCP is the edge, not the core.\n\n# What I expect to hit: 60-70% of terms land CONTESTED and nobody wants to own them, so the agent looks\n# useless for two quarters. That's the real project -- forcing a named owner per metric with a deadline,\n# silence = stays contested. Also: execute_as() dies on ad platforms with only account-level creds.",
+          "first_move": "Harvest the metric definitions that already exist as runnable queries across the stack and show the business the actual rows where two systems disagree about who a customer is.",
+          "hardest_part": "The ambiguity is usually a real unresolved business disagreement, not a modeling gap, so the system's main job is forcing someone to own a number — and it has to stay useful while most terms are still unowned.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 915,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 1977,
+            "output_tokens_details": {
+              "thinking_tokens": 1012
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "scope = choose_one_activation(\"qualified lead -> suppression\")  # Start with a consequential workflow, not an impossible enterprise ontology.\nowners = assign_decision_rights(scope)                     # Definitions are governance decisions; software cannot reconcile political disagreement.\ncontracts = inventory_terms_sources_purposes(scope)        # Capture meaning, owner, lineage, freshness, legal basis, and allowed uses.\nfor term in contracts:\n    term.version(); term.add_tests(); term.record_exceptions() # Prefer explicit, local contracts over a supposedly universal definition.\n    mappings.add(source_field -> term, lossiness, confidence)  # Cross-system equivalence is often partial and must not be presented as exact.\nidentity = establish_agent_user_purpose_chain()             # Every request needs a principal, delegated authority, purpose, and expiry.\npolicy = centralize_decisions(identity, contracts)          # Evaluate row, field, region, consent, purpose, and action—not merely tool access.\ncontext_handle = mint_short_lived_reference(policy)         # Give agents scoped references rather than credentials or unrestricted datasets.\ngateway.resolve(context_handle, query) -> filtered_evidence # Enforce policy again at retrieval and return provenance with every value.\ngateway.execute(action) -> authorize_then_commit            # Read permission must never imply permission to activate, spend, or mutate.\nagent.must_cite(term_version, source, as_of, policy_receipt) # Plausible answers without evidence should be treated as failures.\nif ambiguous_or_unmapped: abstain_and_escalate()            # Fail closed; uncertainty is safer than silently choosing a convenient meaning.\ntransport = adapter(MCP_or_successor)                       # Keep semantics and authorization independent of a moving integration protocol.\nevaluate(red_team_leakage, semantic_drift, action_outcomes) # Test wrong-but-plausible output, stale definitions, and confused-deputy attacks.\nexpand_only_if(scope_metrics_pass)                           # Expect costly stewardship and irreducible local mappings, not a final global schema.",
+          "first_move": "Pick one high-risk activation workflow and write down who has authority to define every term it uses.",
+          "hardest_part": "The genuinely hard part is preserving delegated identity, purpose, and contested business meaning across systems whose data and authorization models do not align.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 464,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 774,
+            "output_tokens_details": {
+              "reasoning_tokens": 289
+            },
+            "total_tokens": 1238
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "# Industry assumes platforms will share an ontology; they won't. Bind semantics strictly to a single warehouse metric layer.\ndef execute_governed_action(agent_intent, caller_identity):\n    # 1. Never let LLM infer definitions like 'active customer'. Force deterministic compilation to metric code.\n    semantic_spec = MetricCatalog.resolve(agent_intent.target_metric, caller_identity)\n    # 2. Identity entitlement means nothing without data bounds; calculate cell-level policy before hitting tools.\n    policy_grant = PolicyEngine.derive_bounded_scope(semantic_spec, caller_identity.row_level_claims)\n    # 3. Instead of teaching MCP tools business logic, materialize cohort as ephemeral signed entity IDs.\n    ephemeral_cohort = Warehouse.materialize_keys(policy_grant, ttl=120)\n    # 4. Downgrade target tools: tools must never define or query semantics, only accept validated immutable IDs.\n    sandboxed_tools = ProxyGateway.bind_tools(agent_intent.tools, allowed_ids=ephemeral_cohort.keys)\n    # 5. Execute agent plan strictly against sandboxed tools where input parameters are cryptographically gated.\n    execution_trace = AgentRuntime.run(agent_intent.plan, tools=sandboxed_tools)\n    # 6. Reject execution if payload leaked columns or targeted IDs outside the ephemeral grant.\n    return AuditGate.assert_no_semantic_drift(execution_trace, policy_grant)",
+          "first_move": "Pick two systems, like Salesforce and Snowflake, and document the exact mathematical rule differences for the single term 'customer'.",
+          "hardest_part": "Getting department heads to agree on shared metric definitions, because how a term like 'qualified lead' is calculated directly impacts who hits quota and gets paid.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 329,
+            "candidatesTokenCount": 417,
+            "totalTokenCount": 2113,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 329
+              }
+            ],
+            "thoughtsTokenCount": 1367,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "checklist",
+        "label": "A checklist",
+        "instruction": "Give a checklist someone could actually run next quarter. Each item concrete enough to be marked done or not done. Six items at most."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Six things, runnable in a quarter. Up front, where I disagree with the obvious answer: do not try to get the business to agree on one definition of \"customer.\" That project has a 20-year failure record and the disagreements are usually legitimate — finance revenue and marketing-attributed revenue *should* differ. The winnable version is namespacing plus forced disambiguation: multiple owned definitions, each executable and versioned, and an agent that refuses to guess between them. Also don't build the semantic layer inside the agent or the MCP server; put it in the warehouse where the data and the row-level security already live, and let MCP be a disposable adapter.\n\n1. **Mine the real questions, not the data dictionary.** Pull the last 500 questions actually asked of your agents/BI tool/analysts. Tag which ones hinge on a contested term. Done when you have a ranked list and the top ~12 terms account for the majority of traffic — and you've thrown away the other 300 terms someone wanted to model.\n\n2. **Make each term executable, owned, and versioned — allowing duplicates.** For each of those 12: a named owner, a canonical SQL/semantic-layer definition (dbt semantic layer, Cube, whatever you already run), a version string, and a reconciliation test against the system of record. Done when `finance.revenue` and `marketing.attributed_revenue` both exist, both run, and each one's output matches its owner's own reporting within an agreed tolerance. If two teams want two definitions, they get two names, not a meeting.\n\n3. **Make ambiguity a return type, not a judgment call.** The retrieval path returns \"ambiguous: 2 candidate definitions\" rather than silently picking one, and the agent surfaces the choice. Done when a held-out set of deliberately ambiguous prompts produces disambiguation requests instead of confident numbers, at a rate you can state.\n\n4. **Enforce entitlements at the data plane with a delegated identity, not in the agent.** OAuth token exchange so the agent acts on behalf of the invoking human; warehouse roles and RLS do the actual enforcement; no service account with god rights. Done when the same prompt run as an analyst and as a CFO returns demonstrably different rows/denials, and the denial path is logged with the human's identity, not the agent's.\n\n5. **Accept that semantics stop at the ad platform boundary — stamp instead.** Meta will never know what your \"active customer\" is. Restrict activation to pre-approved audience templates, and stamp every pushed segment with definition ID + version + consent basis in your own log. Done when you can take any live audience in Meta/Google and reconstruct, from your side, which definition version and legal basis produced it.\n\n6. **Keep the MCP surface thin and prove you can regenerate it.** Business logic lives behind a stable internal contract; the MCP server is a generated adapter. Done when you've actually migrated the adapter to the stateless revision in under a day without touching definitions or policy — run that as a fire drill this quarter, don't assume it.\n\nWhat I'd expect to hit: item 2 stalls on ownership, not modeling — nobody wants to sign their name to a definition they'll be held to. Item 4 breaks on systems with no delegation story (most ad platforms, a lot of SaaS CRMs), so you'll end up with a partial-coverage policy and a documented list of tools where the agent runs read-only or not at all. And the ambiguity behavior in item 3 will feel bad to stakeholders — an agent that asks questions tests worse in demos than one that answers. Hold the line on it anyway; that's the whole point.",
+          "first_move": "Pull the last few hundred questions people actually asked the agent and count how many depend on a term that two teams define differently.",
+          "hardest_part": "The definitional conflicts are usually legitimate and political rather than technical, so any system that forces a single answer gets quietly routed around by whoever lost.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 909,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 2371,
+            "output_tokens_details": {
+              "thinking_tokens": 1047
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "- [ ] **Bound one activation journey and validate assumptions.** Select one use case, such as suppressing active customers from acquisition campaigns, spanning no more than three systems. Document current MCP versions and verify the cited July 2026 revision, which is future-dated as of now. Done when owners, systems, decisions, and version dependencies are recorded.\n- [ ] **Create versioned semantic contracts—not a universal ontology.** Define 5–10 terms using executable logic, source fields, identity rules, time windows, exclusions, owner, allowed purposes, and effective dates. Include explicit mappings for conflicting source-system meanings. Done when business and data owners approve the contracts and test fixtures.\n- [ ] **Build a policy decision point independent of MCP.** Pass user, agent, purpose, tenant, requested fields, and intended action as claims; return row, field, tool, and activation permissions. Default to deny and require short-lived delegated credentials rather than giving agents standing access. Done when unauthorized rows, fields, and actions fail automated tests across every pilot system.\n- [ ] **Compile context into constrained views and tools.** Expose approved semantic entities through governed views or APIs, and give agents narrow capabilities such as `get_eligible_audience` rather than arbitrary SQL or generic platform access. Pin adapters behind an internal compatibility boundary so protocol churn is localized. Done when the same contract produces materially consistent results in each connected system.\n- [ ] **Add provenance and enforcement at activation time.** Every answer and action must carry contract version, source lineage, policy decision, freshness, identity-resolution method, and actor; reauthorize when the action executes rather than trusting planning-time access. Done when an auditor can reconstruct and revoke any pilot activation.\n- [ ] **Run adversarial evaluation before production.** Test ambiguous prompts, conflicting definitions, stale data, permission changes, prompt injection, joins that infer restricted attributes, and aggregates that leak small cohorts. Compare against human-approved outputs and establish abstention thresholds. Done when critical leakage is zero in the test suite and unresolved semantic cases cause refusal or escalation—not a guessed answer.",
+          "first_move": "Choose one narrow activation decision and write down exactly what each participating system means by every term it uses.",
+          "hardest_part": "The genuinely hard part is preserving purpose-bound permissions and semantic meaning through identity joins, derived attributes, aggregates, and downstream actions owned by different teams.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 463,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 699,
+            "output_tokens_details": {
+              "reasoning_tokens": 194
+            },
+            "total_tokens": 1162
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "1. Inventory the three most contentious terms (e.g., 'active customer', 'MQL', 'pipeline ARR') and document the exact logic each platform uses to compute them. 2. Declare one single system of record per term for agent context, explicitly banning agents from querying or calculating those figures via alternate tool connectors. 3. Build a deterministic context middleware that pre-computes these values and injects them directly into agent prompts instead of letting agents synthesize metrics across raw APIs. 4. Implement role-based, tokenized context passes that mask PII and enforce row-level warehouse security before payload delivery to the LLM. 5. Create a regression suite of 30 semantic edge-case prompts to verify the agent rejects contradictory source data. 6. Isolate the semantic translation layer behind a private API so future protocol shifts like MCP updates do not break core business logic.",
+          "first_move": "Pick one disputed term like 'active customer' and document the exact programmatic discrepancies between how your CRM and your warehouse define it.",
+          "hardest_part": "Different business units have conflicting operational and financial incentives to define metrics differently, turning semantic alignment into a political battle that code cannot resolve.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 327,
+            "candidatesTokenCount": 267,
+            "totalTokenCount": 1768,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 327
+              }
+            ],
+            "thoughtsTokenCount": 1174,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "fifty-words",
+        "label": "Fifty words",
+        "instruction": "Fifty words or fewer. No preamble, no caveats. The compression is the point: keep only what you would keep if you could keep one thing."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Stop chasing a shared ontology. Let each term stay local but force every agent answer to carry the exact query and source that produced it; ambiguous terms hard-fail instead of guessing. Permissions ride the requesting human's identity as short-lived scoped tokens, never the agent's. Semantics converge from usage logs.",
+          "first_move": "Instrument which definition each system actually used last quarter, before proposing any shared one.",
+          "hardest_part": "Refusing to answer on ambiguity is correct and will be perceived as the agent being broken.",
+          "confidence": "low",
+          "usage": {
+            "input_tokens": 913,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 294,
+            "output_tokens_details": {
+              "thinking_tokens": 103
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Reject a universal ontology. Build a versioned contract registry where terms resolve to executable queries, lineage, owners, freshness, and policy; grant short-lived, purpose-bound capabilities, then test consistency, revocation, and auditability.",
+          "first_move": "Choose one disputed term and one workflow.",
+          "hardest_part": "Meaning is political and contextual; authorization must survive incompatible, changing enforcement models.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 468,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 953,
+            "output_tokens_details": {
+              "reasoning_tokens": 859
+            },
+            "total_tokens": 1421
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Reject the universal taxonomy trap. Stop building a central semantic broker. Bind explicit, query-level semantic contracts directly to agent tool wrappers, forcing agents to call deterministic, pre-resolved business metrics rather than exploring open entity models. Treat semantics as capability constraints, not ambient knowledge discovery.",
+          "first_move": "Map the three conflicting definitions of customer across sales, finance, and marketing into fixed code contracts.",
+          "hardest_part": "Definitions are political truces between departments incentivized by competing metrics, not technical metadata problems.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 330,
+            "candidatesTokenCount": 112,
+            "totalTokenCount": 964,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 330
+              }
+            ],
+            "thoughtsTokenCount": 522,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "haiku",
+        "label": "A haiku",
+        "instruction": "Three lines, 5-7-5 syllables. A severe constraint on a serious problem: what survives the compression is what you actually think matters most."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Shared meaning is myth;\neach metric names one owner —\nagents cite, or stop.",
+          "first_move": "List the ten numbers that actually move budget, and find out who today has the authority to change each one's definition.",
+          "hardest_part": "The disagreement about what \"customer\" means is real and economically motivated — finance, growth and legal each need a different answer — so no amount of schema work resolves it, and the obvious move of building one canonical ontology just relocates the fight into a tool nobody will accept rulings from; the tractable version is making agents carry provenance and refuse when a term is contested, plus resolving permissions against the requesting human at query time rather than letting scope travel with the agent.",
+          "confidence": "low",
+          "usage": {
+            "input_tokens": 914,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 1079,
+            "output_tokens_details": {
+              "thinking_tokens": 842
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Start with one hard term\nBind each meaning, rights, and proof\nTest where systems clash",
+          "first_move": "Define one disputed term.",
+          "hardest_part": "Meaning and permissions drift across systems.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 469,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 571,
+            "output_tokens_details": {
+              "reasoning_tokens": 514
+            },
+            "total_tokens": 1040
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Shared truth is a myth\nScope rights to the narrow task\nLog what it assumes",
+          "first_move": "I would pick one high-stakes workflow and define the terms strictly for that single task instead of seeking enterprise consensus.",
+          "hardest_part": "Incompatible definitions exist for political and incentive reasons, so no team will surrender their version of truth to a unified standard.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 332,
+            "candidatesTokenCount": 85,
+            "totalTokenCount": 5364,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 332
+              }
+            ],
+            "thoughtsTokenCount": 4947,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "lullaby",
+        "label": "A lullaby",
+        "instruction": "Write it as a short lullaby: three or four gentle rhyming couplets someone could actually sing. Soft on the surface, honest underneath. The problem is still unsolved when the song ends, and the song should know it."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Hush now, little agent, the warehouse lights are low —\ndon't ask me what a *customer* is; nobody really knows.\n\nWe won't go carving ontologies the business never signs;\nwe'll pin the meaning to the query that computes the line.\n\nYou'll carry the human's own badge, not a key that opens all,\nand we'll keep the transport paper-thin, for the spec will turn by fall.\n\nSo sleep — it will still be wrong in ways that sound just fine;\nwe'll ship the lineage with the number, and fight one term at a time.",
+          "first_move": "Pick one contested metric, like active customer, and make every system answer it from a single computed definition before letting an agent near it.",
+          "hardest_part": "Meaning isn't missing because no one wrote it down — it's missing because finance, growth, and legal each need a different answer and no one has the authority to pick one.",
+          "confidence": "low",
+          "usage": {
+            "input_tokens": 938,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 910,
+            "output_tokens_details": {
+              "thinking_tokens": 603
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Hush, build no grand glossary to make all meanings same;\nChoose one activation path, its owner, and each versioned name.\nLet policy check each field and row before a tool may know;\nCarry identity, consent, and purpose everywhere agents go.\nTest with golden questions; trace each answer to its store;\nHide MCP behind adapters as its versions shift once more.\nThen widen where accountable owners can agree upon the score;\nThe layer may grow more trustworthy, but meaning still sleeps unsure.",
+          "first_move": "Choose one high-value activation journey and document every term, owner, source, and permission it uses.",
+          "hardest_part": "The hard part is getting accountable humans to resolve context-dependent definitions and access rules across systems and incentives.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 485,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 668,
+            "output_tokens_details": {
+              "reasoning_tokens": 498
+            },
+            "total_tokens": 1153
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Hush little bot, let the warehouse run deep, where sales calls them active while finance says sleep. We build you a cage so you cannot offend, or grant you the keys till the boundaries bend. The protocols shift like the tide on the sand, erasing the ground where we thought we could stand. So rest your sweet head while the metrics blur, for no one can say what a customer were.",
+          "first_move": "I would map just two teams that constantly fight over the same account and log every place their definitions contradict each other.",
+          "hardest_part": "The definitions conflict not because the data is messy, but because different departments need contradictory truths to justify their performance and budgets.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 347,
+            "candidatesTokenCount": 147,
+            "totalTokenCount": 1611,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 347
+              }
+            ],
+            "thoughtsTokenCount": 1117,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    }
+  ]
+}
