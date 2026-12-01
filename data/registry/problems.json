@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-11-01T10:01:19.452Z",
+  "updated_at": "2026-12-01T20:20:35.161Z",
   "problems": [
     {
       "id": "aeo",
@@ -303,6 +303,34 @@
         "openai"
       ],
       "reason": "Concerns synthetic inventory, MFA sites and fake engagement on the buy side, which no existing entry covers (registry entries address the brand's own generated content and traffic on owned properties).",
+      "status": "pending_review"
+    },
+    {
+      "id": "integration-maintenance-tax",
+      "canonical_name": "Martech Integration Maintenance Tax and Stack Underutilization",
+      "definition": "The ongoing operational trap where enterprise teams utilize less than half of their martech stack's capabilities because their technical talent is entirely consumed maintaining fragile custom integrations.",
+      "why_unsolved": "With over 15,000 distinct tools in the martech landscape, point-solution innovation outpaces suite integration. As APIs, data schemas, and authentication standards continuously mutate, marketing operations teams spend the majority of their engineering budget acting as manual stack wranglers rather than enabling advanced native automation features.",
+      "category": "org",
+      "aliases": [],
+      "proposed_in": "2026-12",
+      "proposed_by": [
+        "google"
+      ],
+      "reason": "No registry entry covers the organizational cost of maintaining brittle point-to-point integrations and resulting capability underuse.",
+      "status": "pending_review"
+    },
+    {
+      "id": "synthetic-ad-inventory-quality",
+      "canonical_name": "Adjudicating Machine-Generated Ad Inventory Quality",
+      "definition": "Advertising increasingly runs against pages and videos generated at scale by AI, including dynamically assembled pages, and verification tooling cannot reliably separate low-value synthetic inventory from legitimate publishing at bid time.",
+      "why_unsolved": "Verification vendors rely on crawled page-level signals and domain reputation; synthetic sites generate per-visit content, rotate domains faster than lists update, and increasingly pass superficial quality heuristics because the text is fluent. Provenance standards like C2PA cover media assets, not whether a page exists to harvest ad dollars. Supply-path transparency data is self-reported by the parties with incentive to misreport, and buyers' own log-level analysis is constrained by what SSPs disclose.",
+      "category": "content",
+      "aliases": [],
+      "proposed_in": "2026-12",
+      "proposed_by": [
+        "anthropic"
+      ],
+      "reason": "No existing entry covers media-buying-side verification of AI-generated made-for-advertising supply at bid time, as opposed to governance of a brand's own generated content.",
       "status": "pending_review"
     }
   ],
@@ -1292,6 +1320,314 @@
       "alias": "Semantic Brand Compliance and Factual Verification at Generative Creative Scale",
       "proposed_in": "2026-11",
       "reason": "Verifying claims, compliance and brand voice across mass-generated variants is this entry.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "cross-channel-incrementality",
+      "alias": "Unauditable automated media buying and contaminated experiments",
+      "proposed_in": "2026-12",
+      "reason": "This is the black-box AI ad buying / contaminated holdout framing already folded into the incrementality entry.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "agent-traffic-identification",
+      "alias": "Agentic commerce has no identity, authorization, or attribution layer",
+      "proposed_in": "2026-12",
+      "reason": "Agent identity, delegated consent and attribution collapse in agentic checkout is the registry's agentic traffic problem.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "semantic-context-layer",
+      "alias": "No portable semantic layer, so AI agents on marketing data are confidently wrong",
+      "proposed_in": "2026-12",
+      "reason": "Same friction: agents lack a shared, governed definition layer so they return plausible wrong answers.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "consent-enforcement-downstream",
+      "alias": "Legal exposure from ordinary tracking plumbing",
+      "proposed_in": "2026-12",
+      "reason": "The stated blocker is consent state failing to propagate from the banner to server-side tagging, CAPI and clean rooms, which is the downstream enforcement entry.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "cross-channel-incrementality",
+      "alias": "Cross-walled-garden reach, frequency, and dedupe",
+      "proposed_in": "2026-12",
+      "reason": "Clean-room interoperability and unified incrementality across walled gardens are already aliased into this entry.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "aeo",
+      "alias": "No mechanism to correct how models represent a brand",
+      "proposed_in": "2026-12",
+      "reason": "The 'influence how you are represented inside AI answers' half of aeo, framed as brand-fact correction.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "aeo",
+      "alias": "AI-mediated demand is structurally unmeasurable",
+      "proposed_in": "2026-12",
+      "reason": "Zero-referrer, zero-click AI discovery measurement is the core of the aeo entry.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "aeo",
+      "alias": "AI visibility metrics are not reproducible",
+      "proposed_in": "2026-12",
+      "reason": "Reproducibility of AI share-of-voice metrics is a sub-facet of the same measurement-of-AI-answers problem.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "agent-traffic-identification",
+      "alias": "Agentic traffic is indistinguishable from invalid traffic",
+      "proposed_in": "2026-12",
+      "reason": "Exactly the agent-vs-human/bot discrimination friction the entry defines.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "cross-channel-incrementality",
+      "alias": "No causal measurement that runs at the speed of decisions",
+      "proposed_in": "2026-12",
+      "reason": "Decision-grade causal measurement cadence is already an alias of this entry.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "consent-enforcement-downstream",
+      "alias": "Consent and opt-out state cannot be propagated across the stack",
+      "proposed_in": "2026-12",
+      "reason": "Direct restatement of consent/opt-out propagation failing downstream of collection.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "genai-content-governance",
+      "alias": "Review and approval is the new content bottleneck",
+      "proposed_in": "2026-12",
+      "reason": "The review bottleneck on AI-generated marketing content is an explicit alias of this entry.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "cross-channel-incrementality",
+      "alias": "Commerce media measurement does not reconcile across networks",
+      "proposed_in": "2026-12",
+      "reason": "Comparable, incremental retail and commerce media measurement is already folded into this entry.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "agent-safe-execution",
+      "alias": "No permission or audit layer for agents acting inside the stack",
+      "proposed_in": "2026-12",
+      "reason": "Per-agent identity, scoped authority, rollback and audit is precisely the agent execution entry.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "cross-channel-incrementality",
+      "alias": "Causal measurement across fragmented, privacy-constrained channels",
+      "proposed_in": "2026-12",
+      "reason": "Same incrementality-across-walled-gardens problem under a privacy framing.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "identity-resolution-decay",
+      "alias": "Interoperable identity without covert tracking",
+      "proposed_in": "2026-12",
+      "reason": "Recognizing a consenting person across environments without prohibited tracking is the identity entry.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "consent-enforcement-downstream",
+      "alias": "End-to-end enforcement of consent and permitted data use",
+      "proposed_in": "2026-12",
+      "reason": "Proving permissions survive into models, audiences and activations is the registry entry verbatim.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "agent-safe-execution",
+      "alias": "Safe autonomous marketing agents",
+      "proposed_in": "2026-12",
+      "reason": "Same lack of permissioning, simulation, rollback and audit for acting agents.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "semantic-context-layer",
+      "alias": "A trustworthy semantic layer for customer data activation",
+      "proposed_in": "2026-12",
+      "reason": "Listed alias of the semantic context layer entry.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "aeo",
+      "alias": "Measurement and optimization for AI-mediated discovery",
+      "proposed_in": "2026-12",
+      "reason": "Alias-level restatement of measuring and influencing representation in answer engines.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "cross-channel-incrementality",
+      "alias": "Cross-network retail-media comparability",
+      "proposed_in": "2026-12",
+      "reason": "Cross-network retail and commerce media measurement is an existing alias.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "genai-content-governance",
+      "alias": "Rights, provenance and brand accountability for generative content",
+      "proposed_in": "2026-12",
+      "reason": "Provenance, rights clearance and claim substantiation for generated assets is covered by this entry.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "cross-channel-incrementality",
+      "alias": "Cross-platform causal measurement",
+      "proposed_in": "2026-12",
+      "reason": "Direct restatement of the cross-channel incrementality problem.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "identity-resolution-decay",
+      "alias": "Privacy-safe identity and consent continuity",
+      "proposed_in": "2026-12",
+      "reason": "Consent-aware durable identity linkage across journeys is the identity entry; the consent-propagation aspect is a facet not a separate problem here.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "semantic-context-layer",
+      "alias": "Interoperable marketing data and semantics",
+      "proposed_in": "2026-12",
+      "reason": "APIs moving records without shared meaning for humans and AI is the same semantic/context layer gap.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "agent-safe-execution",
+      "alias": "Safe autonomy for marketing agents",
+      "proposed_in": "2026-12",
+      "reason": "Bounded delegation, nonhuman identity, rollback and audit for acting agents.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "agent-traffic-identification",
+      "alias": "Recognizing and serving customer-side AI agents",
+      "proposed_in": "2026-12",
+      "reason": "Same inability to distinguish and appropriately serve user-delegated agents.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "aeo",
+      "alias": "Measurement of AI-mediated discovery and influence",
+      "proposed_in": "2026-12",
+      "reason": "Measuring citation, recommendation and downstream revenue from AI answers is aeo.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "cross-channel-incrementality",
+      "alias": "Comparable retail-media incrementality",
+      "proposed_in": "2026-12",
+      "reason": "Comparable, incremental retail and commerce-media measurement is an existing alias.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "genai-content-governance",
+      "alias": "AI-content provenance, rights and disclosure",
+      "proposed_in": "2026-12",
+      "reason": "Provenance and rights lineage for generated creative is an explicit alias.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "aeo",
+      "alias": "Measurement and Attribution of Generative Engine Optimization (GEO)",
+      "proposed_in": "2026-12",
+      "reason": "GEO is a listed alias of this entry.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "agent-safe-execution",
+      "alias": "Autonomous Agentic Execution Guardrails and Runaway Control",
+      "proposed_in": "2026-12",
+      "reason": "Guardrails and containment for autonomous marketing agents is the agent execution entry.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "agent-traffic-identification",
+      "alias": "Synthetic Human Traffic and Bot Discrimination at the Edge",
+      "proposed_in": "2026-12",
+      "reason": "Telling human-mimicking autonomous agents from humans is the same identification friction.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "cross-channel-journey-orchestration",
+      "alias": "Latency Mismatch in Composable Warehouse-Native Personalization",
+      "proposed_in": "2026-12",
+      "reason": "Sub-second omnichannel state orchestration is already aliased into the journey orchestration entry.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "cross-channel-incrementality",
+      "alias": "Continuous Reconciliation of Fast-Loop and Slow-Loop Measurement",
+      "proposed_in": "2026-12",
+      "reason": "Reconciling platform-reported ROAS with causal/econometric reads is the triangulation facet of this entry.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "genai-content-governance",
+      "alias": "Dynamic Provenance and Consent Tracking for Generative Asset Pipelines",
+      "proposed_in": "2026-12",
+      "reason": "Rights, likeness and C2PA provenance lineage for generated creative is covered here.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "identity-resolution-decay",
+      "alias": "Terminal Identity Graph Decay Under Cumulative Ephemeral Identifiers",
+      "proposed_in": "2026-12",
+      "reason": "Identity graph decay from ephemeral identifiers is an existing alias.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "aeo",
+      "alias": "Zero-Click AI Answer Engine Attribution and Visibility Tracking",
+      "proposed_in": "2026-12",
+      "reason": "Zero-click AI visibility and attribution is an existing alias.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "cross-channel-incrementality",
+      "alias": "Mathematical and Operational Triangulation of MMM, Incrementality, and In-Platform Attribution",
+      "proposed_in": "2026-12",
+      "reason": "Triangulated measurement reconciliation is an existing alias.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "agent-safe-execution",
+      "alias": "Non-Deterministic Agentic Orchestration Across SaaS Execution APIs",
+      "proposed_in": "2026-12",
+      "reason": "Transactional rollback, authorization boundaries and cascading agent actions across SaaS is this entry.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "cross-channel-journey-orchestration",
+      "alias": "Composable CDP Reverse-ETL Latency vs. Real-Time Edge Personalization",
+      "proposed_in": "2026-12",
+      "reason": "Same sub-second state orchestration gap between warehouse truth and real-time channel decisions.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "consent-enforcement-downstream",
+      "alias": "Deterministic Propagation of Consent Revocation Across Hybrid Stacks",
+      "proposed_in": "2026-12",
+      "reason": "Consent state propagation across distributed asynchronous pipelines is an existing alias.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "cross-channel-incrementality",
+      "alias": "Siloed Identity Graphs Across Walled-Garden Data Clean Rooms",
+      "proposed_in": "2026-12",
+      "reason": "Clean room interoperability for deduplicated cross-publisher reach and incrementality is folded into this entry.",
+      "status": "pending_review"
+    },
+    {
+      "canonical_id": "genai-content-governance",
+      "alias": "Autonomous Content Sprawl and Semantic Brand Safety Lifecycle Management",
+      "proposed_in": "2026-12",
+      "reason": "Synthetic asset governance at scale is an existing alias of this entry.",
       "status": "pending_review"
     }
   ]

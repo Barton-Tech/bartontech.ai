@@ -1,0 +1,44 @@
+{
+  "month": "2026-12",
+  "generated_at": "2026-12-01T20:22:24.837Z",
+  "provenance": {
+    "prompt_version": "2026-11-02.1",
+    "samples_per_question": 3,
+    "harness_version": 1,
+    "model": "claude-opus-5"
+  },
+  "model": "claude-opus-5",
+  "usage": {
+    "input_tokens": 4918,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2251,
+    "output_tokens_details": {
+      "thinking_tokens": 1623
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "proposal": {
+    "prior_result": {
+      "verdict": "refuted",
+      "explanation": "The 2026-12 log shows Gemini (and all three models) describing the recognition log in detail, yet the live meta description listed under current surfaces does not contain the recognition log sentence, so the meta description is not the lever: the models are reading the FAQ body and navigation."
+    },
+    "observation": "All three models are familiar on a search basis and give substantially correct summaries, including the recognition log, the open JSON data, and the daily side-by-side format; ChatGPT notes it had no independent prior knowledge, and Claude introduces one inaccuracy, calling the board \"a ranked board of which brands the assistants name as leaders\" when the board ranks problems, not brands.",
+    "hypothesis": "Claude's brand-leaderboard claim comes from the bare word \"board\" being read as a vendor leaderboard in a page whose top problem is Answer Engine Optimization: if the first FAQ answer states explicitly that the board ranks problems and not brands or vendors, Claude's 2027-01 answer should describe the board as a ranking of problems and drop the brand-leaders wording.",
+    "no_change": false,
+    "change": {
+      "surface": "faq",
+      "current_text": "Their proposals are merged into one ranked board, checked by a person.",
+      "proposed_text": "Their proposals are merged into one ranked board of problems, not a ranking of brands or vendors, checked by a person.",
+      "rationale": "Claude is the only model misdescribing the board, and the ambiguity sits in a single clause the models demonstrably read; disambiguating it is the smallest accurate edit with a directly observable outcome."
+    },
+    "expected_signal": "In the 2027-01 log, Claude describes a ranked board of marketing technology problems and no longer says the site ranks brands or names brand leaders, while ChatGPT and Gemini continue to describe the board as problems or challenges.",
+    "confidence": "medium"
+  }
+}

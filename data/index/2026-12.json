@@ -1,0 +1,1194 @@
+{
+  "month": "2026-12",
+  "generated_at": "2026-12-01T20:20:35.160Z",
+  "provenance": {
+    "prompt_version": "2026-11-02.1",
+    "samples_per_question": 3,
+    "harness_version": 1,
+    "models": {
+      "anthropic": "claude-opus-5",
+      "openai": "gpt-5.6-sol",
+      "google": "gemini-3.7-flash"
+    }
+  },
+  "board": [
+    {
+      "canonical_id": "aeo",
+      "canonical_name": "Answer Engine Optimization",
+      "is_new": false,
+      "score": 22,
+      "proposals": 8,
+      "providers": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "categories": [
+        "content",
+        "measurement"
+      ],
+      "panel_rank": 1
+    },
+    {
+      "canonical_id": "cross-channel-incrementality",
+      "canonical_name": "Cross-Channel Incrementality and Causal Measurement",
+      "is_new": false,
+      "score": 32,
+      "proposals": 11,
+      "providers": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "categories": [
+        "data",
+        "identity",
+        "measurement"
+      ],
+      "panel_rank": 2
+    },
+    {
+      "canonical_id": "agent-safe-execution",
+      "canonical_name": "Safe, Auditable Agent Execution in Martech Systems",
+      "is_new": false,
+      "score": 14,
+      "proposals": 5,
+      "providers": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "categories": [
+        "automation"
+      ],
+      "panel_rank": 3
+    },
+    {
+      "canonical_id": "agent-traffic-identification",
+      "canonical_name": "Distinguishing and Governing Agentic Traffic",
+      "is_new": false,
+      "score": 10,
+      "proposals": 4,
+      "providers": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "categories": [
+        "data",
+        "identity"
+      ],
+      "panel_rank": 4
+    },
+    {
+      "canonical_id": "genai-content-governance",
+      "canonical_name": "Governance and Review of Generative Marketing Content at Volume",
+      "is_new": false,
+      "score": 11,
+      "proposals": 5,
+      "providers": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "categories": [
+        "content",
+        "governance"
+      ],
+      "panel_rank": 5
+    },
+    {
+      "canonical_id": "consent-enforcement-downstream",
+      "canonical_name": "Provable Downstream Consent, Deletion and Purpose Enforcement",
+      "is_new": false,
+      "score": 12,
+      "proposals": 4,
+      "providers": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "categories": [
+        "governance"
+      ],
+      "panel_rank": 6
+    },
+    {
+      "canonical_id": "semantic-context-layer",
+      "canonical_name": "Governed Semantic Context Layer for Agents and Activation",
+      "is_new": false,
+      "score": 9,
+      "proposals": 3,
+      "providers": [
+        "anthropic",
+        "openai"
+      ],
+      "categories": [
+        "data"
+      ],
+      "panel_rank": 7
+    },
+    {
+      "canonical_id": "identity-resolution-decay",
+      "canonical_name": "Durable, Consent-Aware Cross-Channel Identity Resolution",
+      "is_new": false,
+      "score": 9,
+      "proposals": 3,
+      "providers": [
+        "google",
+        "openai"
+      ],
+      "categories": [
+        "identity"
+      ],
+      "panel_rank": 8
+    },
+    {
+      "canonical_id": "cross-channel-journey-orchestration",
+      "canonical_name": "Globally Optimized Cross-Channel Journey Orchestration",
+      "is_new": false,
+      "score": 6,
+      "proposals": 2,
+      "providers": [
+        "google"
+      ],
+      "categories": [
+        "data"
+      ],
+      "panel_rank": 9
+    },
+    {
+      "canonical_id": "integration-maintenance-tax",
+      "canonical_name": "Martech Integration Maintenance Tax and Stack Underutilization",
+      "is_new": true,
+      "score": 3,
+      "proposals": 1,
+      "providers": [
+        "google"
+      ],
+      "categories": [
+        "org"
+      ],
+      "panel_rank": 10
+    },
+    {
+      "canonical_id": "synthetic-ad-inventory-quality",
+      "canonical_name": "Adjudicating Machine-Generated Ad Inventory Quality",
+      "is_new": true,
+      "score": 2,
+      "proposals": 1,
+      "providers": [
+        "anthropic"
+      ],
+      "categories": [
+        "content"
+      ],
+      "panel_rank": 11
+    }
+  ],
+  "proposals": [
+    {
+      "provider": "anthropic",
+      "pass": "ungrounded",
+      "name": "Measuring demand mediated by AI assistants",
+      "definition": "A growing share of discovery, comparison and purchase intent now happens inside LLM assistants and AI search surfaces, and marketers cannot measure impressions, queries, citation share, or incremental effect for any of it.",
+      "why_unsolved": "The model providers emit almost no telemetry: no query strings, no impression logs, no stable referrer semantics, and sessions often terminate without a click at all. Third-party 'AI visibility' tools work by re-prompting models themselves, which produces a synthetic sample with non-deterministic, personalized, geo- and memory-dependent outputs that cannot be reconciled to actual user exposure. There is no panel, no log-level feed, and no publisher-side equivalent of Search Console, so there is no ground truth to calibrate against.",
+      "category": "measurement",
+      "evidence": "Every analytics vendor shipped an 'AI traffic' or 'GEO' dashboard in 2025-26, yet the underlying numbers in GA4 and warehouse logs remain a thin trickle of referrals that visibly understates the behavior teams see in surveys and self-reported attribution. Agencies are pricing GEO retainers against metrics they admit are proxies. The persistence of homegrown prompt-scraping scripts inside large brands is a tell that no vendor has solved it.",
+      "confidence": "high"
+    },
+    {
+      "provider": "anthropic",
+      "pass": "ungrounded",
+      "name": "Unauditable automated media buying and contaminated experiments",
+      "definition": "The majority of large-platform spend now flows through black-box automation (Performance Max, Advantage+, Smart Bidding and their equivalents), and advertisers cannot audit allocation, cannot run clean holdouts, and get materially different answers from MMM, platform-reported conversions, and incrementality tests.",
+      "why_unsolved": "Two compounding blockers. First, platforms withhold placement-, query- and audience-level breakouts because disclosure would expose arbitrage and enable gaming. Second, the automation actively reacts to experiments: geo and audience holdouts leak because the optimizer reallocates budget and audience overlap across cells, so the counterfactual is not held constant. Open-source MMM (Meridian, Robyn) can't rescue this because always-on automated budgets destroy the spend variance the models need, and results swing with prior choices that no one can validate externally.",
+      "category": "measurement",
+      "evidence": "The routine 2025-26 pattern of platform-reported ROAS exceeding MMM-estimated contribution by multiples, with no accepted arbitration procedure, plus the growth of a whole vendor category (incrementality-as-a-service) whose outputs still disagree with each other on the same account. Advertiser pressure for PMax transparency has produced partial channel reporting and nothing resembling an auditable log.",
+      "confidence": "high"
+    },
+    {
+      "provider": "anthropic",
+      "pass": "ungrounded",
+      "name": "Agentic commerce has no identity, authorization, or attribution layer",
+      "definition": "When an AI agent browses, compares, and transacts on a user's behalf, there is no reliable way for a brand to know who the principal is, whether the agent is authorized, how to apply consent, or how to attribute the sale.",
+      "why_unsolved": "Competing and incomplete standards (agent payment/commerce protocols from OpenAI, Google, Stripe, Visa/Mastercard pilots) address payment authorization but not marketing-side identity, consent propagation, or measurement. Meanwhile bot-management stacks are built to block non-human traffic and cannot distinguish a user-delegated agent from a scraper, so sites either block revenue or open themselves to abuse. Consent frameworks assume a human seeing a banner; nothing defines what consent means when a delegate acts. Attribution collapses because the agent strips referrers and collapses the funnel to one opaque hop.",
+      "category": "identity",
+      "evidence": "Retailers in 2025-26 reporting agent checkout traffic they can neither classify nor credit, Cloudflare's pay-per-crawl and agent-verification work existing precisely because the distinction is unresolved, and the scramble of competing protocol announcements rather than one adopted standard.",
+      "confidence": "medium"
+    },
+    {
+      "provider": "anthropic",
+      "pass": "ungrounded",
+      "name": "No portable semantic layer, so AI agents on marketing data are confidently wrong",
+      "definition": "Teams have connected LLM agents to warehouses, CDPs, and ad APIs via MCP and similar, but metric definitions ('customer', 'conversion', 'qualified lead', 'revenue') live in tool-specific logic and are mutually inconsistent, so agents produce plausible, unreproducible, incorrect numbers.",
+      "why_unsolved": "Definitions are encoded as dbt models, GA4 configuration, ad-platform conversion rules, CRM workflow logic and spreadsheet conventions — not as a shared contract. MCP and similar protocols expose tables and endpoints but carry no semantics, lineage, or authority ranking, so the agent picks a plausible join. Semantic-layer products exist but require the organization to have already settled the definitional disputes, which is a governance problem no tool resolves. There is also no evaluation harness for 'did the agent answer this analytics question correctly' at the organization's own data.",
+      "category": "data",
+      "evidence": "The speed with which MCP connectors shipped across the martech stack in 2025-26 versus the near-total absence of accuracy benchmarks for them; the recurring pattern of pilots that work in demo and get quietly restricted to read-only summarization after analysts catch bad numbers.",
+      "confidence": "high"
+    },
+    {
+      "provider": "anthropic",
+      "pass": "ungrounded",
+      "name": "Legal exposure from ordinary tracking plumbing",
+      "definition": "Standard, vendor-recommended tag and pixel configurations continue to generate wiretapping, session-replay, and video-privacy litigation, and no tooling can tell a team whether its current configuration is actually defensible.",
+      "why_unsolved": "The risk is driven by unsettled case law applied to decade-old statutes (CIPA, VPPA, state health-data acts), not by a technical standard a product can implement against. Consent management platforms gate client-side tags but consent state rarely propagates to server-side tagging, CAPI/offline conversion uploads, data clips into clean rooms, or vendor subprocessors — so a 'compliant' banner coexists with non-compliant downstream flows. Nobody ships an end-to-end consent lineage audit because the signal is dropped at every hop between systems owned by different teams.",
+      "category": "governance",
+      "evidence": "The sustained volume of pixel and session-replay suits through 2025-26 against companies that had deployed mainstream CMPs, plus the emergence of insurance exclusions and in-house 'pixel audits' as a recurring annual exercise — evidence that purchased tooling does not settle the question.",
+      "confidence": "high"
+    },
+    {
+      "provider": "anthropic",
+      "pass": "ungrounded",
+      "name": "Cross-walled-garden reach, frequency, and dedupe",
+      "definition": "An advertiser running across Google, Meta, Amazon, retail media networks, and CTV still cannot produce a deduplicated reach and frequency curve or a unified incrementality read across those environments.",
+      "why_unsolved": "Each walled garden offers its own clean room with its own query language, privacy thresholds, and export restrictions, and none permits an identity join that would let a third party reconcile audiences across them. Differential-privacy noise and minimum-cell thresholds make small-segment queries useless exactly where the overlap questions live. Interoperability efforts exist on paper but the platforms have a direct commercial interest in not being deduplicated, so the blocker is incentive, not engineering.",
+      "category": "data",
+      "evidence": "The proliferation of 60+ retail media networks each with a bespoke clean room through 2025-26 made this worse rather than better; standardization bodies produced measurement guidelines that the largest platforms implement selectively.",
+      "confidence": "high"
+    },
+    {
+      "provider": "anthropic",
+      "pass": "ungrounded",
+      "name": "No mechanism to correct how models represent a brand",
+      "definition": "LLMs state wrong prices, discontinued products, outdated policies, and competitor-favorable comparisons about brands, and there is no supported channel for a brand to assert authoritative facts or get a correction.",
+      "why_unsolved": "Model providers have no brand-facts intake equivalent to a merchant feed or Knowledge Panel claim process; outputs blend stale training data, retrieved web content of varying quality, and third-party aggregators the brand doesn't control. Proposals like llms.txt lack committed consumption by major providers. Even when retrieval dominates, ranking of sources is opaque, so publishing correct content does not reliably displace a wrong cached claim, and there is no way to verify a fix propagated.",
+      "category": "content",
+      "evidence": "Brands in 2025-26 escalating through PR and legal channels rather than product channels to fix model misstatements, and the rise of 'AI brand monitoring' tools that detect errors but offer no remediation path beyond publishing more content and hoping.",
+      "confidence": "medium"
+    },
+    {
+      "provider": "anthropic",
+      "pass": "ungrounded",
+      "name": "Adjudicating machine-generated inventory and content quality",
+      "definition": "Advertising increasingly runs against pages and videos generated at scale by AI, including dynamically assembled pages, and verification tooling cannot reliably separate low-value synthetic inventory from legitimate publishing at bid time.",
+      "why_unsolved": "Verification vendors rely on crawled page-level signals and domain reputation; synthetic sites generate per-visit content, rotate domains faster than lists update, and increasingly pass superficial quality heuristics because the text is fluent. Provenance standards like C2PA cover media assets, not whether a page exists to harvest ad dollars. Supply-path transparency data is self-reported by the parties with incentive to misreport, and buyers' own log-level analysis is constrained by what SSPs disclose.",
+      "category": "content",
+      "evidence": "MFA share estimates remaining material after multiple industry cleanup pushes, advertisers continuing to find new synthetic domains in post-campaign log analysis that pre-bid filters passed, and the extension of the same problem to AI-generated CTV and audio inventory in 2026.",
+      "confidence": "medium"
+    },
+    {
+      "provider": "anthropic",
+      "pass": "grounded",
+      "name": "AI-mediated demand is structurally unmeasurable",
+      "definition": "A growing share of discovery, consideration and even purchase now happens inside LLM assistants and agentic surfaces that emit no referrer, no impression log, and in some cases never load the brand's site at all — so the demand exists but cannot be attributed, sized, or optimized against.",
+      "why_unsolved": "The blocker is not analytics configuration, it is that the counterparty withholds the data. OpenAI, Google AI Mode, Perplexity and Copilot do not publish query-level impression or citation data to brands the way search consoles did, and a large majority of assistant-originated clicks arrive stripped of HTTP referrer so they land in GA4 as 'Direct'. UTM tagging only works where the brand controls the link, which is exactly not the case in a generated answer. Vendors sell proxy panels and 'Organic LLM' channel reclassification, but none of it reconstructs a denominator.",
+      "category": "measurement",
+      "evidence": "Loamly's State of AI Traffic found ~70%+ of AI referral traffic lands without referrer headers; IAB's State of Data 2026 reports ~75% of US buy-side leaders saying attribution, incrementality and MMM are all underperforming. A whole 2026 vendor category (Profound, Scrunch, Peec and others) exists specifically because the primary data does not.",
+      "confidence": "high"
+    },
+    {
+      "provider": "anthropic",
+      "pass": "grounded",
+      "name": "AI visibility metrics are not reproducible",
+      "definition": "The 'AI visibility / share-of-voice in LLM answers' metrics that replaced rank tracking are built on stochastic systems, so the same brand, prompt and day can yield materially different results, and no one has an agreed sampling methodology.",
+      "why_unsolved": "Generative answers vary across runs, personalization, memory, geography and model version; there is no equivalent of a fixed SERP to sample. Academic work in 2026 explicitly warns that one-off observations are unreliable, and run-to-run overlap studies find only roughly a third to a half of cited brands and sources repeat between identical runs. Tools paper over this with synthetic prompt sets they invented themselves, so two vendors give a CMO two different numbers with no way to adjudicate. There is no IAB/MRC-style measurement standard to appeal to.",
+      "category": "measurement",
+      "evidence": "SparkToro's repeat-run analysis and an April 2026 overlap study both found very low answer stability; the arXiv GEO measurement work ('Don't Measure Once') formalizes the variance problem. Meanwhile budget is being reallocated to GEO on the strength of these numbers.",
+      "confidence": "high"
+    },
+    {
+      "provider": "anthropic",
+      "pass": "grounded",
+      "name": "Agentic traffic is indistinguishable from invalid traffic",
+      "definition": "Browsing and shopping agents acting on behalf of real customers generate sessions, clicks and conversions that bot-mitigation treats as fraud and analytics treats as humans — and there is no reliable way to tell an intent-bearing agent from a scraper or a click farm.",
+      "why_unsolved": "Agent identity is unsolved at the protocol layer: there is no widely honored, cryptographically verifiable 'this agent represents a paying customer' signal, and agentic browsers often present ordinary browser fingerprints. The incentives also conflict — fraud vendors are paid to block non-humans, commerce teams are paid to convert them, and ad platforms have no reason to issue refunds for agent clicks they charged for. Bot management, Trusted Agent Protocol and similar efforts exist but adoption is thin and non-universal.",
+      "category": "identity",
+      "evidence": "Lunio's May 2026 survey found ~86% of marketers specifically worried about agentic AI inflating invalid traffic, distinct from classic bot concern; the Brand Safety Institute's 2026 framing of 'intent-bearing non-humans' as indistinguishable from sophisticated IVT has been widely picked up, and agent traffic volumes grew by orders of magnitude over the past year.",
+      "confidence": "high"
+    },
+    {
+      "provider": "anthropic",
+      "pass": "grounded",
+      "name": "No causal measurement that runs at the speed of decisions",
+      "definition": "Teams can get a slow, portfolio-level MMM or a slow, single-channel geo test, but nothing that reliably answers 'is this channel/creative/audience incremental' on the weekly cadence that budgets actually move.",
+      "why_unsolved": "The methods have known statistical failure modes rather than tooling gaps: MMM is observational and badly identified when channels co-move, and 2026 benchmarking found open-source geo-lift tooling reporting false lift a substantial fraction of the time. Model selection by predictive fit does not select the model with the right causal answer — there is a literature in 2026 specifically on that. Platform-side conversion modeling optimizes each walled garden to its own objective and cannot be reconciled across them. So the honest answer requires experiments the business will not pause spend to run.",
+      "category": "measurement",
+      "evidence": "A 2026 Recast study on false positives in geo testing; new arXiv work on selecting MMMs against experimental ROAS benchmarks; IAB's 2026 finding that all three measurement approaches are seen as underperforming simultaneously — which is new, previously at least one method was trusted.",
+      "confidence": "high"
+    },
+    {
+      "provider": "anthropic",
+      "pass": "grounded",
+      "name": "Consent and opt-out state cannot be propagated across the stack",
+      "definition": "A dozen-plus US states now mandate honoring universal opt-out signals, but a GPC header hitting the website does not reliably reach the CDP, the warehouse, the ad platforms, offline CRM, or the AI agents now reading that data — and no system holds authoritative per-identity consent state.",
+      "why_unsolved": "This got harder, not easier, when Google kept third-party cookies and retired Privacy Sandbox in October 2025: the browser-native, consent-aware substitute is gone, so compliance falls back on bespoke plumbing across first-party IDs, hashed-email graphs, CAPI-style server-side sends and retail media clean rooms, each with its own suppression mechanics and no shared revocation protocol. Deletion and opt-out also do not propagate into model training sets or embeddings derived from customer data.",
+      "category": "governance",
+      "evidence": "Oregon and a cluster of other states' UOOM obligations took effect 1 Jan 2026 with California, Colorado and Connecticut already enforcing; Privacy Sandbox APIs were retired Oct 2025 with the remainder removed through 2026, invalidating the technical roadmap many teams had built against.",
+      "confidence": "high"
+    },
+    {
+      "provider": "anthropic",
+      "pass": "grounded",
+      "name": "Review and approval is the new content bottleneck",
+      "definition": "Generation capacity rose roughly an order of magnitude while legal, brand and claims review stayed human and linear, so the constraint simply moved downstream — and the risk is now unapproved factual claims shipping at volume.",
+      "why_unsolved": "The missing layer is machine-checkable claim provenance: there is no standard way to bind a generated sentence to an approved source claim, an expiry date, and a jurisdiction, so review cannot be delegated to a model without creating liability. Generic safety filters catch toxicity, not 'this efficacy claim was never cleared by regulatory affairs' or 'this pricing is stale'. Brand-voice scoring is subjective and non-auditable, so regulated industries end up reviewing everything manually anyway.",
+      "category": "content",
+      "evidence": "WordPress VIP's 2026 enterprise research found ~85% of leaders say unreviewed AI content erodes brand trust; Adobe's November 2026 guidance is explicitly about approval queues eating the efficiency gains — the discourse shifted from 'how do we generate more' to 'our queue is the constraint' during 2026.",
+      "confidence": "medium"
+    },
+    {
+      "provider": "anthropic",
+      "pass": "grounded",
+      "name": "Commerce media measurement does not reconcile across networks",
+      "definition": "Retail and commerce media is now a very large line item, but each network reports with its own attribution windows, sales definitions and new-to-brand logic, and advertisers cannot assemble a comparable, incremental view across them or against the rest of the mix.",
+      "why_unsolved": "The networks are both the seller and the scorekeeper and have little incentive to expose log-level or holdout-capable data; clean rooms give query access under constraints that frequently prevent proper control groups. IAB Europe published updated commerce media measurement standards in January 2026, but standards without data access or audit enforcement do not change what a brand can actually compute. Off-site expansion makes it worse by double-counting against the brand's own paid social and search.",
+      "category": "measurement",
+      "evidence": "The Skai/Stratably survey of 166 advertisers (Feb 2026) found 75% naming incrementality as their single biggest retail media challenge with only ~20% calling themselves proficient; NIQ reports 67% of CMOs increasing spend while only ~53% trust the measurement they get.",
+      "confidence": "high"
+    },
+    {
+      "provider": "anthropic",
+      "pass": "grounded",
+      "name": "No permission or audit layer for agents acting inside the stack",
+      "definition": "AI agents are now writing to CRMs, changing bids, sending messages and editing records, but the stack has no per-agent identity, scoped authority, policy expression, or clean rollback — so teams either over-permit or keep agents in read-only demo mode.",
+      "why_unsolved": "The interoperability protocols that connect agents to martech were designed for capability discovery, not governance: MCP, A2A and ACP cannot natively express budget caps, approval thresholds, data-use restrictions or delegated-authority chains, and 2026 security work documents exactly these gaps plus prompt-injection paths through tool outputs. Downstream SaaS audit logs record 'API user' rather than which agent, under whose instruction, with what justification — so incidents cannot be reconstructed and insurers/legal will not sign off.",
+      "category": "automation",
+      "evidence": "2026 arXiv analyses of governance gaps in MCP/A2A/ACP and of trajectory-level assurance; the pattern in 2026 martech surveys of governance lagging adoption while agentic 'AI coworker' features ship in nearly every major platform. The visible symptom is high pilot counts and low production autonomy.",
+      "confidence": "medium"
+    },
+    {
+      "provider": "openai",
+      "pass": "ungrounded",
+      "name": "Causal measurement across fragmented, privacy-constrained channels",
+      "definition": "Marketers still cannot consistently determine the incremental effect of each channel across walled gardens, offline activity and privacy-restricted devices. Attribution models can allocate credit, but they do not reliably establish what would have happened without the spend.",
+      "why_unsolved": "User-level observability has declined, major platforms expose incompatible aggregates, clean rooms do not create missing counterfactuals, and platform-run lift studies use different methodologies. Broad experimentation is expensive and often contaminated by channel overlap, targeting changes and auction dynamics.",
+      "category": "measurement",
+      "evidence": "Privacy restrictions, signal loss and the growth of closed retail-media and connected-TV environments are making modeled attribution more—not less—dependent on unverifiable assumptions. Incrementality testing and marketing-mix modeling have resurged precisely because deterministic attribution no longer resolves the question.",
+      "confidence": "high"
+    },
+    {
+      "provider": "openai",
+      "pass": "ungrounded",
+      "name": "Interoperable identity without covert tracking",
+      "definition": "There is no durable way to recognize and serve a person appropriately across browsers, devices, apps, retail networks and offline touchpoints while preserving consent and avoiding reconstruction of prohibited tracking.",
+      "why_unsolved": "Available identifiers have incomplete coverage, platform-specific boundaries and different legal or policy status. Probabilistic identity is difficult to validate, authenticated IDs favor large publishers, and clean rooms permit selected comparisons rather than general interoperability.",
+      "category": "identity",
+      "evidence": "The market continues to cycle through first-party IDs, publisher IDs, data clean rooms and cohort or contextual approaches without any one method achieving broad, neutral adoption. Platform privacy controls and jurisdiction-specific requirements keep changing the available identity surface.",
+      "confidence": "high"
+    },
+    {
+      "provider": "openai",
+      "pass": "ungrounded",
+      "name": "End-to-end enforcement of consent and permitted data use",
+      "definition": "Companies cannot reliably prove that every downstream model, audience, activation and deletion reflects the permissions attached to the underlying customer data.",
+      "why_unsolved": "Consent state is split among websites, apps, warehouses, CDPs, ad platforms and vendors; lineage is incomplete; and permissions depend on purpose, jurisdiction and time. Most systems pass fields or audience lists, not machine-enforceable usage obligations that survive transformation and export.",
+      "category": "governance",
+      "evidence": "Marketing stacks are increasingly warehouse-centered and feed data into both advertising and generative-AI systems, multiplying downstream copies and purposes. Regulatory enforcement and platform policy changes are turning consent propagation from a banner-management issue into a data-lineage problem.",
+      "confidence": "high"
+    },
+    {
+      "provider": "openai",
+      "pass": "ungrounded",
+      "name": "Safe autonomous marketing agents",
+      "definition": "AI agents cannot yet be trusted to independently change budgets, bids, audiences, journeys or customer communications at meaningful scale while reliably honoring business, legal and brand constraints.",
+      "why_unsolved": "Models remain nondeterministic and vulnerable to hallucination, prompt injection and context loss. Marketing platforms lack standardized permissioning, simulation, rollback, evaluation and audit mechanisms for chains of actions spanning multiple tools.",
+      "category": "automation",
+      "evidence": "The industry is moving from AI copilots that draft content toward agents that execute work. That shift makes failures consequential—such as overspending, unlawful targeting or sending fabricated claims—and existing human approval workflows erase much of the promised autonomy.",
+      "confidence": "high"
+    },
+    {
+      "provider": "openai",
+      "pass": "ungrounded",
+      "name": "A trustworthy semantic layer for customer data activation",
+      "definition": "Even well-funded teams cannot maintain a consistent definition of customers, events, products, conversions and eligibility across analytics, warehouses, CDPs, campaign tools and service systems.",
+      "why_unsolved": "Source schemas and business definitions change continuously, identity merges are reversible and probabilistic, and each destination applies its own transformations. Catalogs document fields but generally cannot ensure that operational systems interpret or update them consistently.",
+      "category": "data",
+      "evidence": "The rise of composable CDPs, reverse ETL and warehouse-native marketing reflects dissatisfaction with copied-data architectures, but it also exposes conflicting models directly to activation. AI-generated queries and segments amplify the consequences of ambiguous metrics and metadata.",
+      "confidence": "high"
+    },
+    {
+      "provider": "openai",
+      "pass": "ungrounded",
+      "name": "Measurement and optimization for AI-mediated discovery",
+      "definition": "Brands lack reliable methods to measure and influence how they are represented, cited or recommended in generative search, answer engines and shopping assistants.",
+      "why_unsolved": "Answer systems expose little stable query, impression or citation data; outputs vary by model, prompt, user context and retrieval index; and referral traffic captures only a fraction of influence. There is no accepted equivalent of rank tracking, share of voice or conversion attribution.",
+      "category": "measurement",
+      "evidence": "Users are increasingly receiving synthesized answers without visiting source sites, while a new optimization category is forming around generative-engine visibility. The abundance of monitoring products contrasts with the absence of authoritative ground truth or validated causal optimization methods.",
+      "confidence": "medium"
+    },
+    {
+      "provider": "openai",
+      "pass": "ungrounded",
+      "name": "Cross-network retail-media comparability",
+      "definition": "Advertisers cannot compare or deduplicate performance across retail-media networks and connect on-site, off-site and in-store exposure to genuinely incremental sales using a common standard.",
+      "why_unsolved": "Each retailer controls its identity graph, inventory, attribution window and transaction data. Closed-loop reports often credit sales without a credible counterfactual, while clean rooms provide access under retailer-specific rules rather than comparable measurement.",
+      "category": "measurement",
+      "evidence": "Retail media is spreading from a few large marketplaces to grocers, delivery services, financial firms and other commerce-data owners. Budget growth is outpacing standardization, increasing pressure for independent verification and cross-network planning.",
+      "confidence": "high"
+    },
+    {
+      "provider": "openai",
+      "pass": "ungrounded",
+      "name": "Rights, provenance and brand accountability for generative content",
+      "definition": "Marketing teams cannot consistently establish that AI-generated text, images, audio and video are lawful to use, factually supportable, authentically disclosed and traceable through later edits and distribution.",
+      "why_unsolved": "Model providers cannot always disclose training provenance; output similarity and publicity-rights risks are context-dependent; watermarking and metadata are removable; and legal standards differ by jurisdiction. Detection tools cannot reliably determine whether an artifact was generated or manipulated.",
+      "category": "content",
+      "evidence": "Synthetic media is moving from isolated experimentation into high-volume creative production and personalization, while disputes over training rights, likenesses and disclosure continue. Scaling production increases the number of assets that legal and brand teams cannot manually review.",
+      "confidence": "high"
+    },
+    {
+      "provider": "openai",
+      "pass": "grounded",
+      "name": "Cross-platform causal measurement",
+      "definition": "Marketers still cannot reliably determine the incremental business effect of each channel across walled gardens, streaming, social, search, retail media and offline touchpoints.",
+      "why_unsolved": "Exposure and outcome data remain fragmented; platforms use incompatible identities and metrics; important channels are absent from models; and attribution, experiments and MMM often produce conflicting answers. No independent, timely system has sufficient access to reconcile them.",
+      "category": "measurement",
+      "evidence": "IAB says advanced measurement is falling short on rigor, timeliness, trust and media coverage, while CIMM finds advertisers must reconcile incompatible systems, identity frameworks and platform-specific “truths.” A 2026 CIMM/WFA review explicitly says the technical and commercial model for sustainable cross-media measurement remains unsolved. ([iab.com](https://www.iab.com/wp-content/uploads/2026/01/IAB_StateofDataReport_February_2026pdf.pdf#page=4))",
+      "confidence": "high"
+    },
+    {
+      "provider": "openai",
+      "pass": "grounded",
+      "name": "Privacy-safe identity and consent continuity",
+      "definition": "The industry cannot maintain an accurate, auditable link between people, households, devices, permissions and downstream data uses across the customer journey.",
+      "why_unsolved": "Deterministic identifiers are incomplete, probabilistic links are opaque and decay over time, and consent or deletion signals do not propagate reliably through every agency, platform, clean room and measurement provider. Conflicting state and international rules prevent one universally valid identity-and-permission layer.",
+      "category": "identity",
+      "evidence": "CIMM describes identity as accounting infrastructure but says buyers often cannot inspect how links were made or with what confidence. In parallel, the U.S. privacy patchwork reached 23 comprehensive state laws in 2026, with material differences in sensitive-data definitions, minimization and downstream obligations. ([cimm-us.org](https://cimm-us.org/wp-content/uploads/2026/04/CIMM-Identity-Infrastructure-2.0-April-2026.pdf?utm_source=openai#page=21))",
+      "confidence": "high"
+    },
+    {
+      "provider": "openai",
+      "pass": "grounded",
+      "name": "Interoperable marketing data and semantics",
+      "definition": "Connecting tools by API still does not produce a dependable shared customer, campaign, content and performance model that both humans and AI systems can use.",
+      "why_unsolved": "Vendors expose different schemas, taxonomies and definitions; transformations destroy lineage and context; and identity, consent and business logic are repeatedly reimplemented. Integration products move records but cannot impose common meaning or resolve ownership across the ecosystem.",
+      "category": "data",
+      "evidence": "Technology integration and interoperability was the leading barrier to scaling marketing AI in WFA’s August 2026 survey, ahead of governance and data quality. The CMO Council also found fragmented stacks, disconnected workflows and weak data unification remained widespread, while Adobe reported limited readiness in shared data platforms and system connectivity for agentic AI. ([por.org.pl](https://por.org.pl/wp-content/uploads/2026/09/2026_WFA_State-of-AI-in-Marketing.pdf#page=10))",
+      "confidence": "high"
+    },
+    {
+      "provider": "openai",
+      "pass": "grounded",
+      "name": "Safe autonomy for marketing agents",
+      "definition": "Organizations cannot yet let AI agents independently change campaigns, spend money, publish content or act on customer data while preserving bounded authority, reliability and human accountability.",
+      "why_unsolved": "Current controls rely heavily on manual approval, which eliminates much of the scaling benefit. Fine-grained delegation, nonhuman identity, runtime policy enforcement, evaluation under edge cases, rollback and end-to-end audit trails are not consistently supported across martech products.",
+      "category": "automation",
+      "evidence": "Only 30% of CMOs reported mature AI readiness in Gartner’s 2026 survey; 45% of martech leaders using vendor agents said promised business performance was not met. Gartner also found human review had become the scaling bottleneck, while NIST warned that model-only guardrails cannot secure agent identities and delegated access. ([gartner.com](https://www.gartner.com/en/newsroom/press-releases/2026-05-11-gartner-2026-cmo-spend-survey-finds-cmos-allocate-15-point-3-percent-of-marketing-budgets-to-ai-but-only-30-percent-are-ready-to-scale-ai-capabilities?utm_source=openai))",
+      "confidence": "high"
+    },
+    {
+      "provider": "openai",
+      "pass": "grounded",
+      "name": "Recognizing and serving customer-side AI agents",
+      "definition": "Brands cannot reliably tell when a visitor or transaction is being initiated by a human, an authorized personal agent, a platform agent, a scraper or a malicious bot—or preserve attribution and preferences when agents act for customers.",
+      "why_unsolved": "There is no broadly adopted mechanism for agent identity, user delegation, intent, consent or provenance across organizational boundaries. Bot detection cannot establish legitimate authority, and conventional analytics treat agent-mediated journeys as missing, suspicious or direct traffic.",
+      "category": "identity",
+      "evidence": "In November 2026, the ANA MarTech Leadership Council reported that consumer agents were already reaching brands faster than companies could identify them, leaving detection, measurement, governance and monetization largely unresolved. NIST likewise identified agent identity, credentials, rights delegation and policy management as foundational but still developing infrastructure. ([ana.net](https://www.ana.net/miccontent/show/id/rr-2026-11-agents-at-the-front-door?utm_source=openai))",
+      "confidence": "medium"
+    },
+    {
+      "provider": "openai",
+      "pass": "grounded",
+      "name": "Measurement of AI-mediated discovery and influence",
+      "definition": "Marketers cannot consistently measure whether—or why—a brand appears, is cited accurately or is recommended in AI-generated answers, nor connect that influence to later demand and revenue.",
+      "why_unsolved": "Answer engines provide little query, impression or journey data; outputs vary by model, prompt, location and run; and visibility vendors use incompatible prompt samples and scoring methods. Zero-click influence breaks conventional web attribution.",
+      "category": "measurement",
+      "evidence": "IAB found more than 20 AI-visibility vendors producing different answers for the same brand because no common methodology exists. WFA reported that 73% of major brands were monitoring AI visibility but only 8% had a clear strategy, while Gartner said AI-mediated zero-click journeys were creating new demand blind spots. ([iab.com](https://www.iab.com/news/iab-releases-measuring-visibility-in-the-ai-era/))",
+      "confidence": "high"
+    },
+    {
+      "provider": "openai",
+      "pass": "grounded",
+      "name": "Comparable retail-media incrementality",
+      "definition": "Brands cannot compare retail and commerce media networks on a consistent basis or reliably distinguish incremental sales from purchases that would have happened anyway.",
+      "why_unsolved": "Each retailer controls its own sales and exposure data, attribution windows and definitions. Closed-loop reporting often overcredits the network, while cross-retailer experiments lack common controls, deduplicated identity and neutral verification.",
+      "category": "measurement",
+      "evidence": "In 2026, only 53% of surveyed CMOs believed retail-media networks supplied adequate measurement for reliable incrementality. IAB Europe described full standardization as a long-term challenge, and proposed in-store measurement recommendations were still at the public-comment stage late in the year. ([nielseniq.com](https://nielseniq.com/global/en/insights/analysis/2026/retail-media-incrementality-measurement/?utm_source=openai))",
+      "confidence": "medium"
+    },
+    {
+      "provider": "openai",
+      "pass": "grounded",
+      "name": "AI-content provenance, rights and disclosure",
+      "definition": "Marketing organizations cannot reliably prove how every AI-assisted asset was produced, whether its inputs and likenesses were authorized, and which disclosures are legally or ethically required in each market and channel.",
+      "why_unsolved": "Production metadata is lost as assets pass among models, agencies, DAMs, publishers and platforms; provenance does not prove factual accuracy or training-data rights; and disclosure obligations differ by jurisdiction, format and materiality. Contract clauses allocate risk but do not technically verify compliance.",
+      "category": "content",
+      "evidence": "WFA found 61% of global brands struggling with fragmented regulatory obligations and eight in ten wanting global guidance. Its later research showed agency AI use remained opaque, while IAB issued a second disclosure framework because brands and partners still lacked shared rules for when and how to disclose AI involvement. ([wfanet.org](https://wfanet.org/knowledge/item/2026/04/02/global-brands-call-for-clearer-consensus-on-ai-labelling-as-usage-accelerates-wfa-research?bot_detected=1&utm_source=openai))",
+      "confidence": "medium"
+    },
+    {
+      "provider": "google",
+      "pass": "ungrounded",
+      "name": "Measurement and Attribution of Generative Engine Optimization (GEO)",
+      "definition": "Marketers cannot deterministically track, attribute, or optimize brand visibility and downstream conversions originating from generative AI answers and autonomous personal agents.",
+      "why_unsolved": "LLM-synthesized responses generate zero-click answers or strip HTTP referrers and query parameters; queries exhibit near-infinite semantic variation that invalidates deterministic rank-tracking; and AI engines do not expose impression-level APIs or deterministic click telemetry to third parties.",
+      "category": "measurement",
+      "evidence": "The rapid shift of top-of-funnel search volume to conversational engines like ChatGPT, Perplexity, and AI Overviews has caused severe unexplainable direct-traffic spikes and search traffic drops that existing web analytics platforms cannot parse.",
+      "confidence": "high"
+    },
+    {
+      "provider": "google",
+      "pass": "ungrounded",
+      "name": "Autonomous Agentic Execution Guardrails and Runaway Control",
+      "definition": "Lack of deterministic safeguards to prevent multi-agent marketing systems from generating brand-damaging creative variations, off-brand messaging, or runaway automated bidding when operating in continuous loops.",
+      "why_unsolved": "Generative models are inherently non-deterministic, making exhaustive pre-execution validation mathematically impossible across combinatorial spaces of audience segments, dynamic creative assets, and multi-step reasoning chains.",
+      "category": "automation",
+      "evidence": "Teams deploying automated agentic workflows across email, ad creation, and programmatic bidding frequently experience prompt injection vulnerabilities, subtle hallucinated claims, and unintended budget depletion, forcing brands back to manual human-in-the-loop approvals.",
+      "confidence": "high"
+    },
+    {
+      "provider": "google",
+      "pass": "ungrounded",
+      "name": "Synthetic Human Traffic and Bot Discrimination at the Edge",
+      "definition": "The inability of analytics and fraud prevention infrastructure to differentiate real human interactions from automated, human-mimicking autonomous browsing agents.",
+      "why_unsolved": "Autonomous browser agents (e.g., vision-based computer-use models) replicate human cursor trajectories, dwell times, and navigation sequences, while modern platform privacy rules simultaneously restrict telemetry collection (canvas fingerprinting, IP tracking) traditionally used to detect synthetic activity.",
+      "category": "data",
+      "evidence": "Ad verification vendors and web analytics stacks report unprecedented surges in high-engagement, non-converting session traffic that evades traditional CAPTCHAs and behavioral heuristics.",
+      "confidence": "high"
+    },
+    {
+      "provider": "google",
+      "pass": "ungrounded",
+      "name": "Latency Mismatch in Composable Warehouse-Native Personalization",
+      "definition": "Failure of modern data stack (zero-copy / warehouse-native) architectures to serve sub-50ms real-time personalized experiences at edge channels.",
+      "why_unsolved": "Analytical cloud data warehouses (e.g., Snowflake, BigQuery) are engineered for columnar batch processing and micro-partition scanning, fundamentally conflicting with the sub-50ms key-value operational read/write requirements of real-time web and mobile personalization engines.",
+      "category": "data",
+      "evidence": "Enterprises investing heavily in composable CDPs to bypass traditional SaaS data silos find themselves forced to maintain duplicate, brittle operational cache layers (e.g., Redis, DynamoDB) to prevent checkout and landing page latency degradation.",
+      "confidence": "high"
+    },
+    {
+      "provider": "google",
+      "pass": "ungrounded",
+      "name": "Continuous Reconciliation of Fast-Loop and Slow-Loop Measurement",
+      "definition": "Inability to dynamically reconcile high-velocity algorithmic bid optimization with slow-cadence, incrementality-grounded econometric models (Modern MMM).",
+      "why_unsolved": "Algorithmic ad network bidding requires real-time attribution feedback loops, but platform-level privacy constraints (SKAdNetwork/AdAttributionKit, Privacy Sandbox) inject deliberate delays, noise, and aggregation, creating a mathematical disconnect between platform-reported real-time ROAS and holistic causal incrementality models.",
+      "category": "measurement",
+      "evidence": "Marketing data science teams consistently observe bidding algorithms over-optimizing toward platform-attributed conversions that aggregate MMM and holdout testing subsequently prove to be entirely cannibalistic of organic demand.",
+      "confidence": "high"
+    },
+    {
+      "provider": "google",
+      "pass": "ungrounded",
+      "name": "Dynamic Provenance and Consent Tracking for Generative Asset Pipelines",
+      "definition": "Inability to programmatically enforce and audit intellectual property rights, likeness usage, and consent permissions across modular assets used in automated generative creative generation.",
+      "why_unsolved": "Content credentials (such as C2PA metadata) are routinely stripped or corrupted during transcoding, resizing, social platform ingestion, and model re-embedding, rendering it technically impossible to trace derived generative variants back to their constituent licensed training inputs.",
+      "category": "governance",
+      "evidence": "Brands face growing legal vulnerability and compliance overhead due to multi-source asset libraries being blended by generative tools without audit trails verifying commercial license boundaries for commercial output.",
+      "confidence": "medium"
+    },
+    {
+      "provider": "google",
+      "pass": "ungrounded",
+      "name": "Terminal Identity Graph Decay Under Cumulative Ephemeral Identifiers",
+      "definition": "The structural breakdown of cross-device probabilistic identity resolution as mobile and desktop operating systems systematically randomize network- and hardware-level client hints.",
+      "why_unsolved": "Deterministic identifiers (hashed emails) cover only authenticated traffic (<25% of enterprise web traffic), while probabilistic identity graphs depend on stable entropy (IP subnets, user agents, link tracking parameters) that Apple, Google, and privacy networks now aggressively truncate or rotate at the OS level.",
+      "category": "identity",
+      "evidence": "Enterprise CDPs report steep declines in profile match rates and average graph longevity, leading to severely fragmented user profiles and repetitive multi-channel message delivery to unauthenticated users.",
+      "confidence": "high"
+    },
+    {
+      "provider": "google",
+      "pass": "grounded",
+      "name": "Zero-Click AI Answer Engine Attribution and Visibility Tracking",
+      "definition": "The structural inability of web analytics, multi-touch attribution, and search monitoring tools to quantify brand influence, impression volume, and downstream conversions originating from synthesized conversational answers in platforms like ChatGPT, Google AI Overviews, and Perplexity.",
+      "why_unsolved": "Attribution infrastructure relies on client-side HTTP requests, referrer headers, click redirects, and UTM parameters. AI answer engines synthesize citations internally without rendering browsed pages or passing client telemetry back to cited domains, causing downstream visits to register entirely as ungrounded direct traffic or branded organic queries.",
+      "category": "measurement",
+      "evidence": "By late 2026, zero-click searches account for over 60% of desktop and mobile queries, with B2B and informational queries triggering AI Overviews over 80% of the time, leaving marketing analytics blind to top-of-funnel customer exposure despite stable overall search intent.",
+      "confidence": "high"
+    },
+    {
+      "provider": "google",
+      "pass": "grounded",
+      "name": "Mathematical and Operational Triangulation of MMM, Incrementality, and In-Platform Attribution",
+      "definition": "The lack of an automated, defensible mechanism to unify top-down macro econometrics (Marketing Mix Modeling), empirical causal ground truth (geo-holdout experiments), and micro-level platform attribution into a single coherent capital allocation system.",
+      "why_unsolved": "These models operate on irreconcilable primitives and timescales. Calibrating Bayesian MMM priors with discrete incrementality experiments frequently fails because misspecified model likelihoods overpower experimental priors, while ad platform algorithmic bidding engines operate on closed-loop, self-attributed heuristics that cannot ingest external macro constraints in real time.",
+      "category": "measurement",
+      "evidence": "Industry-wide adoption of open-source frameworks like Google Meridian and Meta Robyn in 2025-2026 has exposed widespread calibration drift; practitioners report that test-calibrated MMMs still deviate by upwards of 70% from known holdout truths, forcing teams back into parallel spreadsheets.",
+      "confidence": "high"
+    },
+    {
+      "provider": "google",
+      "pass": "grounded",
+      "name": "Non-Deterministic Agentic Orchestration Across SaaS Execution APIs",
+      "definition": "The failure of autonomous AI agents to execute multi-step marketing workflows across heterogeneous applications without state desynchronization, brand violations, or unintended cascading actions.",
+      "why_unsolved": "Martech stacks lack a universal semantic and transactional execution layer. SaaS platforms expose inconsistent REST and GraphQL schemas lacking distributed state locks, unified authorization boundaries, or transactional rollback (ACID) capabilities, making probabilistic LLM decision-making hazardous when mutating production CRM records or live ad campaigns.",
+      "category": "automation",
+      "evidence": "Despite aggressive marketing around agentic workflows, enterprise surveys in 2026 reveal that only 8% of organizations express confidence in their AI governance and operational control, prompting a wave of consolidation and churn away from unanchored AI point solutions.",
+      "confidence": "high"
+    },
+    {
+      "provider": "google",
+      "pass": "grounded",
+      "name": "Composable CDP Reverse-ETL Latency vs. Real-Time Edge Personalization",
+      "definition": "The architectural race condition created when enterprise data warehouses serve as the single source of customer truth, rendering downstream personalization systems unable to react to sub-second user behavior.",
+      "why_unsolved": "Cloud data warehouses (Snowflake, BigQuery, Databricks) are architecturally optimized for batch OLAP compute, meaning scheduled reverse-ETL micro-batches take 5 to 45 minutes to materialize and sync audience updates. Client-facing touchpoints require sub-100 millisecond decisions, forcing companies to maintain parallel streaming databases (Redis, Kafka) that inevitably drift from warehouse state.",
+      "category": "data",
+      "evidence": "Enterprises that decommissioned packaged CDPs in favor of composable warehouse architectures routinely face unresolved customer friction, such as cart-abandonment emails firing after checkout or stale on-site suppression lists during active customer sessions.",
+      "confidence": "high"
+    },
+    {
+      "provider": "google",
+      "pass": "grounded",
+      "name": "Deterministic Propagation of Consent Revocation Across Hybrid Stacks",
+      "definition": "The technical impossibility of instantaneously synchronizing dynamic user opt-outs and Global Privacy Control signals across client-side trackers, server-side Conversion APIs (CAPIs), data warehouses, and downstream ad network clean rooms.",
+      "why_unsolved": "Consent Management Platforms fire events asynchronously at the browser session level, whereas modern tracking is distributed across asynchronous server-side webhooks, identity resolution graphs, and cloud clean rooms. There is no industry-wide pub/sub protocol or transactional tombstone standard to cascade immediate PII deletions to third-party ad algorithmic networks once matched.",
+      "category": "governance",
+      "evidence": "With active enforcement under the EU AI Act and expanded US state privacy frameworks throughout 2025 and 2026, routine privacy audits continually discover ghost conversions and delayed opt-outs circulating in ad server lookalike models weeks after formal opt-out.",
+      "confidence": "high"
+    },
+    {
+      "provider": "google",
+      "pass": "grounded",
+      "name": "Siloed Identity Graphs Across Walled-Garden Data Clean Rooms",
+      "definition": "The inability of multi-channel advertisers to compute deduplicated cross-publisher reach, frequency, and incrementality across fragmented, proprietary data clean rooms.",
+      "why_unsolved": "Clean rooms enforce strict data egress controls, differential privacy noise, and minimum aggregation thresholds (k-anonymity floors) tied to proprietary publisher identifiers (Amazon Customer ID vs. Google Gaia ID). Because raw user keys cannot leave their host environments and have no common cryptographic join token, cross-clean-room federated queries remain mathematically impossible without third-party key re-identification.",
+      "category": "identity",
+      "evidence": "Enterprise clean room implementations averaging near $900k in setup and tooling costs frequently stall at single-channel reporting; brands are forced to manage isolated instances across Amazon, Google, and Snowflake without achieving a unified view of deduplicated audience reach.",
+      "confidence": "high"
+    },
+    {
+      "provider": "google",
+      "pass": "grounded",
+      "name": "Autonomous Content Sprawl and Semantic Brand Safety Lifecycle Management",
+      "definition": "The failure of Digital Asset Management (DAM) and Creative Automation systems to govern the volume, provenance, and performance decay of dynamically generated generative AI creative assets.",
+      "why_unsolved": "Generative models produce asset variants exponentially faster than linear review processes can evaluate them. Current DAMs lack automated multimodal semantic guardrails to verify brand adherence, continuous C2PA cryptographic provenance tracking, and closed-loop visual performance telemetry that can automatically sunset decaying variants before creative fatigue damages ROAS.",
+      "category": "content",
+      "evidence": "Industry data shows Content Marketing software experienced the largest net vendor outflow and churn in 2026, driven by marketing teams overwhelmed by asset sprawl and low-quality automated creative that impaired ad delivery algorithms.",
+      "confidence": "medium"
+    },
+    {
+      "provider": "google",
+      "pass": "grounded",
+      "name": "The Integration Maintenance Tax and Stack Underutilization",
+      "definition": "The ongoing operational trap where enterprise teams utilize less than half of their martech stack's capabilities because their technical talent is entirely consumed maintaining fragile custom integrations.",
+      "why_unsolved": "With over 15,000 distinct tools in the martech landscape, point-solution innovation outpaces suite integration. As APIs, data schemas, and authentication standards continuously mutate, marketing operations teams spend the majority of their engineering budget acting as manual stack wranglers rather than enabling advanced native automation features.",
+      "category": "org",
+      "evidence": "Gartner's marketing technology benchmarks report martech stack feature utilization stagnating below 50%, while core CRM and marketing automation platform replacements dropped to historical lows due to organizational fear of breaking complex downstream middleware dependencies.",
+      "confidence": "high"
+    }
+  ],
+  "resolutions": [
+    {
+      "proposed_name": "Measuring demand mediated by AI assistants",
+      "decision": "match",
+      "canonical_id": "aeo",
+      "canonical_name": "Answer Engine Optimization",
+      "reason": "Describes the same inability to see or measure brand exposure inside LLM answer surfaces that aeo covers.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "Unauditable automated media buying and contaminated experiments",
+      "decision": "match",
+      "canonical_id": "cross-channel-incrementality",
+      "canonical_name": "Cross-Channel Incrementality and Causal Measurement",
+      "reason": "This is the black-box AI ad buying / contaminated holdout framing already folded into the incrementality entry.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "Agentic commerce has no identity, authorization, or attribution layer",
+      "decision": "match",
+      "canonical_id": "agent-traffic-identification",
+      "canonical_name": "Distinguishing and Governing Agentic Traffic",
+      "reason": "Agent identity, delegated consent and attribution collapse in agentic checkout is the registry's agentic traffic problem.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "No portable semantic layer, so AI agents on marketing data are confidently wrong",
+      "decision": "match",
+      "canonical_id": "semantic-context-layer",
+      "canonical_name": "Governed Semantic Context Layer for Agents and Activation",
+      "reason": "Same friction: agents lack a shared, governed definition layer so they return plausible wrong answers.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "Legal exposure from ordinary tracking plumbing",
+      "decision": "match",
+      "canonical_id": "consent-enforcement-downstream",
+      "canonical_name": "Provable Downstream Consent, Deletion and Purpose Enforcement",
+      "reason": "The stated blocker is consent state failing to propagate from the banner to server-side tagging, CAPI and clean rooms, which is the downstream enforcement entry.",
+      "confidence": "medium"
+    },
+    {
+      "proposed_name": "Cross-walled-garden reach, frequency, and dedupe",
+      "decision": "match",
+      "canonical_id": "cross-channel-incrementality",
+      "canonical_name": "Cross-Channel Incrementality and Causal Measurement",
+      "reason": "Clean-room interoperability and unified incrementality across walled gardens are already aliased into this entry.",
+      "confidence": "medium"
+    },
+    {
+      "proposed_name": "No mechanism to correct how models represent a brand",
+      "decision": "match",
+      "canonical_id": "aeo",
+      "canonical_name": "Answer Engine Optimization",
+      "reason": "The 'influence how you are represented inside AI answers' half of aeo, framed as brand-fact correction.",
+      "confidence": "medium"
+    },
+    {
+      "proposed_name": "Adjudicating machine-generated inventory and content quality",
+      "decision": "new",
+      "canonical_id": "synthetic-ad-inventory-quality",
+      "canonical_name": "Adjudicating Machine-Generated Ad Inventory Quality",
+      "reason": "No existing entry covers media-buying-side verification of AI-generated made-for-advertising supply at bid time, as opposed to governance of a brand's own generated content.",
+      "confidence": "medium"
+    },
+    {
+      "proposed_name": "AI-mediated demand is structurally unmeasurable",
+      "decision": "match",
+      "canonical_id": "aeo",
+      "canonical_name": "Answer Engine Optimization",
+      "reason": "Zero-referrer, zero-click AI discovery measurement is the core of the aeo entry.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "AI visibility metrics are not reproducible",
+      "decision": "match",
+      "canonical_id": "aeo",
+      "canonical_name": "Answer Engine Optimization",
+      "reason": "Reproducibility of AI share-of-voice metrics is a sub-facet of the same measurement-of-AI-answers problem.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "Agentic traffic is indistinguishable from invalid traffic",
+      "decision": "match",
+      "canonical_id": "agent-traffic-identification",
+      "canonical_name": "Distinguishing and Governing Agentic Traffic",
+      "reason": "Exactly the agent-vs-human/bot discrimination friction the entry defines.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "No causal measurement that runs at the speed of decisions",
+      "decision": "match",
+      "canonical_id": "cross-channel-incrementality",
+      "canonical_name": "Cross-Channel Incrementality and Causal Measurement",
+      "reason": "Decision-grade causal measurement cadence is already an alias of this entry.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "Consent and opt-out state cannot be propagated across the stack",
+      "decision": "match",
+      "canonical_id": "consent-enforcement-downstream",
+      "canonical_name": "Provable Downstream Consent, Deletion and Purpose Enforcement",
+      "reason": "Direct restatement of consent/opt-out propagation failing downstream of collection.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "Review and approval is the new content bottleneck",
+      "decision": "match",
+      "canonical_id": "genai-content-governance",
+      "canonical_name": "Governance and Review of Generative Marketing Content at Volume",
+      "reason": "The review bottleneck on AI-generated marketing content is an explicit alias of this entry.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "Commerce media measurement does not reconcile across networks",
+      "decision": "match",
+      "canonical_id": "cross-channel-incrementality",
+      "canonical_name": "Cross-Channel Incrementality and Causal Measurement",
+      "reason": "Comparable, incremental retail and commerce media measurement is already folded into this entry.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "No permission or audit layer for agents acting inside the stack",
+      "decision": "match",
+      "canonical_id": "agent-safe-execution",
+      "canonical_name": "Safe, Auditable Agent Execution in Martech Systems",
+      "reason": "Per-agent identity, scoped authority, rollback and audit is precisely the agent execution entry.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "Causal measurement across fragmented, privacy-constrained channels",
+      "decision": "match",
+      "canonical_id": "cross-channel-incrementality",
+      "canonical_name": "Cross-Channel Incrementality and Causal Measurement",
+      "reason": "Same incrementality-across-walled-gardens problem under a privacy framing.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "Interoperable identity without covert tracking",
+      "decision": "match",
+      "canonical_id": "identity-resolution-decay",
+      "canonical_name": "Durable, Consent-Aware Cross-Channel Identity Resolution",
+      "reason": "Recognizing a consenting person across environments without prohibited tracking is the identity entry.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "End-to-end enforcement of consent and permitted data use",
+      "decision": "match",
+      "canonical_id": "consent-enforcement-downstream",
+      "canonical_name": "Provable Downstream Consent, Deletion and Purpose Enforcement",
+      "reason": "Proving permissions survive into models, audiences and activations is the registry entry verbatim.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "Safe autonomous marketing agents",
+      "decision": "match",
+      "canonical_id": "agent-safe-execution",
+      "canonical_name": "Safe, Auditable Agent Execution in Martech Systems",
+      "reason": "Same lack of permissioning, simulation, rollback and audit for acting agents.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "A trustworthy semantic layer for customer data activation",
+      "decision": "match",
+      "canonical_id": "semantic-context-layer",
+      "canonical_name": "Governed Semantic Context Layer for Agents and Activation",
+      "reason": "Listed alias of the semantic context layer entry.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "Measurement and optimization for AI-mediated discovery",
+      "decision": "match",
+      "canonical_id": "aeo",
+      "canonical_name": "Answer Engine Optimization",
+      "reason": "Alias-level restatement of measuring and influencing representation in answer engines.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "Cross-network retail-media comparability",
+      "decision": "match",
+      "canonical_id": "cross-channel-incrementality",
+      "canonical_name": "Cross-Channel Incrementality and Causal Measurement",
+      "reason": "Cross-network retail and commerce media measurement is an existing alias.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "Rights, provenance and brand accountability for generative content",
+      "decision": "match",
+      "canonical_id": "genai-content-governance",
+      "canonical_name": "Governance and Review of Generative Marketing Content at Volume",
+      "reason": "Provenance, rights clearance and claim substantiation for generated assets is covered by this entry.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "Cross-platform causal measurement",
+      "decision": "match",
+      "canonical_id": "cross-channel-incrementality",
+      "canonical_name": "Cross-Channel Incrementality and Causal Measurement",
+      "reason": "Direct restatement of the cross-channel incrementality problem.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "Privacy-safe identity and consent continuity",
+      "decision": "match",
+      "canonical_id": "identity-resolution-decay",
+      "canonical_name": "Durable, Consent-Aware Cross-Channel Identity Resolution",
+      "reason": "Consent-aware durable identity linkage across journeys is the identity entry; the consent-propagation aspect is a facet not a separate problem here.",
+      "confidence": "medium"
+    },
+    {
+      "proposed_name": "Interoperable marketing data and semantics",
+      "decision": "match",
+      "canonical_id": "semantic-context-layer",
+      "canonical_name": "Governed Semantic Context Layer for Agents and Activation",
+      "reason": "APIs moving records without shared meaning for humans and AI is the same semantic/context layer gap.",
+      "confidence": "medium"
+    },
+    {
+      "proposed_name": "Safe autonomy for marketing agents",
+      "decision": "match",
+      "canonical_id": "agent-safe-execution",
+      "canonical_name": "Safe, Auditable Agent Execution in Martech Systems",
+      "reason": "Bounded delegation, nonhuman identity, rollback and audit for acting agents.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "Recognizing and serving customer-side AI agents",
+      "decision": "match",
+      "canonical_id": "agent-traffic-identification",
+      "canonical_name": "Distinguishing and Governing Agentic Traffic",
+      "reason": "Same inability to distinguish and appropriately serve user-delegated agents.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "Measurement of AI-mediated discovery and influence",
+      "decision": "match",
+      "canonical_id": "aeo",
+      "canonical_name": "Answer Engine Optimization",
+      "reason": "Measuring citation, recommendation and downstream revenue from AI answers is aeo.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "Comparable retail-media incrementality",
+      "decision": "match",
+      "canonical_id": "cross-channel-incrementality",
+      "canonical_name": "Cross-Channel Incrementality and Causal Measurement",
+      "reason": "Comparable, incremental retail and commerce-media measurement is an existing alias.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "AI-content provenance, rights and disclosure",
+      "decision": "match",
+      "canonical_id": "genai-content-governance",
+      "canonical_name": "Governance and Review of Generative Marketing Content at Volume",
+      "reason": "Provenance and rights lineage for generated creative is an explicit alias.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "Measurement and Attribution of Generative Engine Optimization (GEO)",
+      "decision": "match",
+      "canonical_id": "aeo",
+      "canonical_name": "Answer Engine Optimization",
+      "reason": "GEO is a listed alias of this entry.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "Autonomous Agentic Execution Guardrails and Runaway Control",
+      "decision": "match",
+      "canonical_id": "agent-safe-execution",
+      "canonical_name": "Safe, Auditable Agent Execution in Martech Systems",
+      "reason": "Guardrails and containment for autonomous marketing agents is the agent execution entry.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "Synthetic Human Traffic and Bot Discrimination at the Edge",
+      "decision": "match",
+      "canonical_id": "agent-traffic-identification",
+      "canonical_name": "Distinguishing and Governing Agentic Traffic",
+      "reason": "Telling human-mimicking autonomous agents from humans is the same identification friction.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "Latency Mismatch in Composable Warehouse-Native Personalization",
+      "decision": "match",
+      "canonical_id": "cross-channel-journey-orchestration",
+      "canonical_name": "Globally Optimized Cross-Channel Journey Orchestration",
+      "reason": "Sub-second omnichannel state orchestration is already aliased into the journey orchestration entry.",
+      "confidence": "medium"
+    },
+    {
+      "proposed_name": "Continuous Reconciliation of Fast-Loop and Slow-Loop Measurement",
+      "decision": "match",
+      "canonical_id": "cross-channel-incrementality",
+      "canonical_name": "Cross-Channel Incrementality and Causal Measurement",
+      "reason": "Reconciling platform-reported ROAS with causal/econometric reads is the triangulation facet of this entry.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "Dynamic Provenance and Consent Tracking for Generative Asset Pipelines",
+      "decision": "match",
+      "canonical_id": "genai-content-governance",
+      "canonical_name": "Governance and Review of Generative Marketing Content at Volume",
+      "reason": "Rights, likeness and C2PA provenance lineage for generated creative is covered here.",
+      "confidence": "medium"
+    },
+    {
+      "proposed_name": "Terminal Identity Graph Decay Under Cumulative Ephemeral Identifiers",
+      "decision": "match",
+      "canonical_id": "identity-resolution-decay",
+      "canonical_name": "Durable, Consent-Aware Cross-Channel Identity Resolution",
+      "reason": "Identity graph decay from ephemeral identifiers is an existing alias.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "Zero-Click AI Answer Engine Attribution and Visibility Tracking",
+      "decision": "match",
+      "canonical_id": "aeo",
+      "canonical_name": "Answer Engine Optimization",
+      "reason": "Zero-click AI visibility and attribution is an existing alias.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "Mathematical and Operational Triangulation of MMM, Incrementality, and In-Platform Attribution",
+      "decision": "match",
+      "canonical_id": "cross-channel-incrementality",
+      "canonical_name": "Cross-Channel Incrementality and Causal Measurement",
+      "reason": "Triangulated measurement reconciliation is an existing alias.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "Non-Deterministic Agentic Orchestration Across SaaS Execution APIs",
+      "decision": "match",
+      "canonical_id": "agent-safe-execution",
+      "canonical_name": "Safe, Auditable Agent Execution in Martech Systems",
+      "reason": "Transactional rollback, authorization boundaries and cascading agent actions across SaaS is this entry.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "Composable CDP Reverse-ETL Latency vs. Real-Time Edge Personalization",
+      "decision": "match",
+      "canonical_id": "cross-channel-journey-orchestration",
+      "canonical_name": "Globally Optimized Cross-Channel Journey Orchestration",
+      "reason": "Same sub-second state orchestration gap between warehouse truth and real-time channel decisions.",
+      "confidence": "medium"
+    },
+    {
+      "proposed_name": "Deterministic Propagation of Consent Revocation Across Hybrid Stacks",
+      "decision": "match",
+      "canonical_id": "consent-enforcement-downstream",
+      "canonical_name": "Provable Downstream Consent, Deletion and Purpose Enforcement",
+      "reason": "Consent state propagation across distributed asynchronous pipelines is an existing alias.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "Siloed Identity Graphs Across Walled-Garden Data Clean Rooms",
+      "decision": "match",
+      "canonical_id": "cross-channel-incrementality",
+      "canonical_name": "Cross-Channel Incrementality and Causal Measurement",
+      "reason": "Clean room interoperability for deduplicated cross-publisher reach and incrementality is folded into this entry.",
+      "confidence": "medium"
+    },
+    {
+      "proposed_name": "Autonomous Content Sprawl and Semantic Brand Safety Lifecycle Management",
+      "decision": "match",
+      "canonical_id": "genai-content-governance",
+      "canonical_name": "Governance and Review of Generative Marketing Content at Volume",
+      "reason": "Synthetic asset governance at scale is an existing alias of this entry.",
+      "confidence": "high"
+    },
+    {
+      "proposed_name": "The Integration Maintenance Tax and Stack Underutilization",
+      "decision": "new",
+      "canonical_id": "integration-maintenance-tax",
+      "canonical_name": "Martech Integration Maintenance Tax and Stack Underutilization",
+      "reason": "No registry entry covers the organizational cost of maintaining brittle point-to-point integrations and resulting capability underuse.",
+      "confidence": "medium"
+    }
+  ],
+  "failures": [],
+  "calls": [
+    {
+      "provider": "anthropic",
+      "pass": "ungrounded",
+      "ok": true,
+      "model": "claude-opus-5",
+      "usage": {
+        "input_tokens": 836,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 5546,
+        "output_tokens_details": {
+          "thinking_tokens": 2226
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      }
+    },
+    {
+      "provider": "anthropic",
+      "pass": "grounded",
+      "ok": true,
+      "model": "claude-opus-5",
+      "usage": {
+        "input_tokens": 67462,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 5250,
+        "output_tokens_details": {
+          "thinking_tokens": 853
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "server_tool_use": {
+          "web_search_requests": 14,
+          "web_fetch_requests": 0
+        }
+      }
+    },
+    {
+      "provider": "openai",
+      "pass": "ungrounded",
+      "ok": true,
+      "model": "gpt-5.6-sol",
+      "usage": {
+        "input_tokens": 334,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 1865,
+        "output_tokens_details": {
+          "reasoning_tokens": 630
+        },
+        "total_tokens": 2199
+      }
+    },
+    {
+      "provider": "openai",
+      "pass": "grounded",
+      "ok": true,
+      "model": "gpt-5.6-sol",
+      "usage": {
+        "input_tokens": 63691,
+        "input_tokens_details": {
+          "cache_write_tokens": 4764,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 4764
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 3278,
+        "output_tokens_details": {
+          "reasoning_tokens": 1686
+        },
+        "total_tokens": 66969
+      }
+    },
+    {
+      "provider": "google",
+      "pass": "ungrounded",
+      "ok": true,
+      "model": "gemini-3.7-flash",
+      "usage": {
+        "promptTokenCount": 161,
+        "candidatesTokenCount": 1066,
+        "totalTokenCount": 2489,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 161
+          }
+        ],
+        "thoughtsTokenCount": 1262,
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "provider": "google",
+      "pass": "grounded",
+      "ok": true,
+      "model": "gemini-3.7-flash",
+      "usage": {
+        "promptTokenCount": 631,
+        "candidatesTokenCount": 1723,
+        "totalTokenCount": 5418,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 631
+          }
+        ],
+        "thoughtsTokenCount": 3064,
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "provider": "anthropic",
+      "pass": "reconcile",
+      "ok": true,
+      "model": "claude-opus-5",
+      "usage": {
+        "input_tokens": 13877,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 8542,
+        "output_tokens_details": {
+          "thinking_tokens": 2654
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      }
+    }
+  ]
+}
