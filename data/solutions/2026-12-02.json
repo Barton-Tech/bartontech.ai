@@ -1,0 +1,608 @@
+{
+  "date": "2026-12-02",
+  "month": "2026-12",
+  "board_month": "2026-12",
+  "board_rank": 11,
+  "generated_at": "2026-12-02T03:24:43.338Z",
+  "provenance": {
+    "prompt_version": "2026-11-02.1",
+    "samples_per_question": 3,
+    "harness_version": 1
+  },
+  "problem": {
+    "canonical_id": "synthetic-ad-inventory-quality",
+    "canonical_name": "Adjudicating Machine-Generated Ad Inventory Quality",
+    "plain": ""
+  },
+  "default_format": "haiku",
+  "formats": [
+    {
+      "format": {
+        "id": "cmo-memo",
+        "label": "A memo to a CMO",
+        "instruction": "Write it as a short internal memo to a chief marketing officer. Plain language, no jargon they would have to look up. Around 120 words."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Memo to CMO — machine-generated ad inventory\n\nThe obvious move is to buy an AI-detection score and blocklist whatever trips it. I'd skip that. Detection is an arms race we lose, and \"written by a machine\" isn't the thing that hurts us — worthless attention is. Plenty of synthetic pages are fine; plenty of human pages are junk.\n\nSo I'd judge supply on behavior, not origin. Start with a few hundred domains we already buy, hold out spend at the domain level, and see which ones actually move anything. Pair that with page-level attention and ad density signals we can collect ourselves.\n\nExpect trouble: domains churn faster than we can test, and sellers will spoof whatever signal we reward. Plan for a rolling allowlist, not a finished one.",
+          "first_move": "Pull our last quarter of spend by domain and pick the top few hundred for holdout testing.",
+          "hardest_part": "The supply churns and adapts faster than any measurement we can run, so any list we build is already going stale.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 634,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 564,
+            "output_tokens_details": {
+              "thinking_tokens": 204
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "To: CMO\nSubject: Machine-generated inventory quality\n\nI would not start by trying to detect every AI-made page. That will become an arms race, and machine-made does not automatically mean low quality. I would judge inventory by observable harm and advertiser outcomes: fake or recycled audiences, misleading placement, excessive ad load, brand risk, and whether exposure produces incremental results.\n\nStart with a controlled buy across suspected and known inventory. Preserve page snapshots and supply-chain records, then compare fraud, viewability, attention, conversion lift, complaints, and rapid content duplication. Use the findings to create risk tiers, spending limits, and quarantine rules—not a permanent good/bad list. Require sellers to disclose content origin and traffic sources, but verify independently.\n\nThis will remain probabilistic. Publishers and fraud operators will adapt, and strong short-term metrics can still hide long-term brand damage.",
+          "first_move": "Run a small controlled buy and preserve evidence from every impression for later comparison.",
+          "hardest_part": "The hardest part is separating genuinely useful low-cost inventory from inventory engineered to imitate good performance.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 286,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 446,
+            "output_tokens_details": {
+              "reasoning_tokens": 208
+            },
+            "total_tokens": 732
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Vendors will promise their algorithms can spot and block AI-generated junk websites. I don't believe them. The technology generating these MFA pages evolves faster than detection filters, and technically, the inventory ticks every standard box for viewability and brand safety. Instead of trying to detect how the content was made, I would evaluate where real human attention actually goes. We should ignore page-level scoring and measure downstream human friction: true dwell time, secondary site actions, and repeat visits. The catch is that our reported reach will drop and our cost per impression will jump. We will look less efficient on paper, but we will stop paying for zombie traffic that nobody is reading.",
+          "first_move": "Audit our top programmatic domains by comparing actual on-site time against exchange-reported viewability rates.",
+          "hardest_part": "Machine-made sites mimic human browsing patterns so closely that telling real user apathy from synthetic engagement requires data supply platforms refuse to share.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 154,
+            "candidatesTokenCount": 215,
+            "totalTokenCount": 1083,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 154
+              }
+            ],
+            "thoughtsTokenCount": 714,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "three-moves",
+        "label": "Three moves",
+        "instruction": "Give exactly three moves, in order. One sentence each, then one sentence on what makes that move hard. Nothing else."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Move 1: Stop trying to detect whether the content is machine-generated and instead score the page's economics and behavior — ad density, refresh cadence, paid-traffic sourcing ratio, session depth — at the URL-cluster level rather than the domain level, because provenance is cheap to disguise while the business model behind MFA is not. What makes that hard: the most diagnostic signal (how the traffic was acquired) sits with the seller, not the buyer, and any threshold you publish gets optimized against within a quarter.\n\nMove 2: Anchor those cheap signals to an expensive ground truth by running geo-holdout or PSA-holdout incrementality on a deliberately sampled set of supply segments, then train the behavioral score to predict measured outcome lift rather than to predict a human quality rating. What makes that hard: incrementality is badly underpowered at anything near domain granularity, so you are extrapolating from a few dozen well-measured segments to a long tail of millions, and that extrapolation is where the whole thing lives or dies.\n\nMove 3: Make the score price-bearing rather than binary — bid shade or fee by quality tier so low-scoring inventory stays buyable at a price that reflects it, and publish the direction of travel without publishing the features. What makes that hard: unilaterally repricing just redirects your own spend while the rest of the market keeps funding the supply, so this only works with enough collective buy-side adoption to change seller economics, and SSP incentives point the other way.",
+          "first_move": "Pull the behavioral and ad-density signals we can already see on inventory we buy, and see how much of our spend clusters into a small number of suspicious page patterns.",
+          "hardest_part": "The signals that actually separate good from bad inventory are owned by the party with the least incentive to share them, and any public standard becomes a spec for evading it.",
+          "confidence": "low",
+          "usage": {
+            "input_tokens": 624,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 1211,
+            "output_tokens_details": {
+              "thinking_tokens": 593
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Move 1: Reject “machine-generated” as the quality label and build a multidimensional benchmark covering consumer value, originality, ad-to-content ratio, attention, fraud, brand safety, provenance, and downstream advertiser outcomes.\nWhat makes this hard: Ground truth is subjective and endogenous because observed performance is confounded by targeting, creative, auction position, and advertiser mix.\nMove 2: Run controlled buying experiments using randomized spend or ghost bids while snapshotting the inventory, supply path, model signals, attention, conversions, complaints, and later content changes.\nWhat makes this hard: Inventory mutates quickly, counterfactual outcomes are sparse, and the necessary page-level and auction-level data are fragmented across parties with conflicting incentives.\nMove 3: Turn the evidence into uncertainty-aware tiers and economic controls—pricing, spend limits, audits, seller attestations, and appeals—rather than a binary allow-or-block classifier.\nWhat makes this hard: Publishers and intermediaries will optimize against any published standard, creating Goodhart effects, laundering provenance, and shifting low-quality supply into less observable channels.",
+          "first_move": "Define quality by measurable harms and value, not by whether a machine made the inventory.",
+          "hardest_part": "The hardest part is establishing causal ground truth in a changing marketplace whose participants adapt to the measurement system.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 277,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 713,
+            "output_tokens_details": {
+              "reasoning_tokens": 430
+            },
+            "total_tokens": 990
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "1. Stop analyzing the generated content and instead instrument low-level interaction dynamics like erratic cursor movement, scroll-reversal, and reading pauses. This is hard because scrapers and arbitrage networks can quickly train headless browsers to simulate stochastic human behavior at scale. 2. Tie buy-side clearing prices strictly to verified downstream commercial outcomes rather than viewability or proxy engagement metrics. This is hard because the programmatic supply chain is structurally addicted to cheap, high-volume impressions to meet arbitrary agency reach goals. 3. Mandate cryptographic provenance of content origin and publishing history directly in the bidstream rather than relying on post-bid scoring. This is hard because the open web lacks a unified identity standard, and adding attestation overhead introduces latency that ad exchanges refuse to tolerate.",
+          "first_move": "Stop inspecting the text on the page and start measuring how real visitors actually move and pause.",
+          "hardest_part": "The digital ad business relies too heavily on cheap volume for major players to have a genuine financial motive to eliminate synthetic inventory.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 143,
+            "candidatesTokenCount": 230,
+            "totalTokenCount": 1286,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 143
+              }
+            ],
+            "thoughtsTokenCount": 913,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "pseudocode",
+        "label": "Pseudocode",
+        "instruction": "Express the approach as short annotated pseudocode. The comments should carry the reasoning; the code should carry the structure. Around 15 lines."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "```\n# PREMISE: the obvious move — train an AI-text detector and blocklist domains — is the wrong\n# target. Provenance is an arms race you lose, and \"written by a model\" is not the variable\n# that predicts whether an impression was worth buying. Adjudicate ECONOMICS, not AUTHORSHIP.\n\ndefine UNIT = (domain, placement, traffic_source)   # domain alone is too coarse; one site\n                                                    # can run clean editorial and arb'd junk\n\nsignals = {\n  structural:  ads_per_viewport, refresh_rate, page_depth_vs_content_len, sitemap_velocity,\n               # cheap to measure, cheap to fake — use as PRIORS only, never as verdicts\n  acquisition: paid_social_share, session_entry_entropy, return_visitor_rate,\n               # expensive to fake: faking real returning humans costs real money.\n               # cost-asymmetric features are the only ones that survive adaptation\n  outcome:     post_click_dwell, downstream_conv, cross_advertiser_repeat_rate\n}\n\n# The core move: you cannot observe quality, so you must BUY the counterfactual.\nfor unit in supply_tail:\n    run ghost_bid_holdout(unit, budget=small, duration=weeks)   # randomized, user-level\n    delta = outcomes(exposed) - outcomes(withheld)              # NOT raw CVR — raw CVR on\n                                                                # junk looks fine because of\n                                                                # selection, that's the trap\n\n# Label what you can actually label. Human panel scores ~2k pages on \"does this page exist\n# to serve a reader or a slot?\" — use it to CALIBRATE the prior, not to train end-to-end.\nprior = model(signals.structural + signals.acquisition) calibrated_to human_panel\nposterior = bayes(prior, delta)      # delta is scarce and noisy; prior carries the long tail\n\naction = throttle(posterior) not block(posterior)   # continuous bid shading beats binary\n                                                    # blocklists: no cliff to game, and you\n                                                    # keep learning on the inventory you doubt\n\nmonitor: feature_drift(signals), prior_vs_delta_divergence   # when the prior stops predicting\n                                                             # the delta, you've been adapted to\n```\n\nWhat I expect to run into: the holdout is the whole ballgame and it's expensive — tail inventory has too little volume per unit to ever reach significance, so most of the long tail gets judged by prior alone, which is exactly where adversaries live. I'd expect to cluster units by operator fingerprint (hosting, ad stack config, CMP, template) and run the holdouts at cluster level, accepting that cluster assignment is itself attackable. Second problem: \"delta\" measured on conversions mostly flatters retargeting-shaped supply and punishes genuine reach, so the metric choice quietly encodes a media strategy. Third: nobody upstream wants this to work — the SSP, the reseller and the arbitrageur are all paid on the impression, so expect the data you need (traffic source, refresh behavior) to be withheld or misreported, and plan to infer it client-side rather than ask for it.",
+          "first_move": "Pick a few hundred suspect sites and run small randomized hold-out spend on them to see whether the ads actually change anyone's behavior.",
+          "hardest_part": "Quality is a counterfactual you can't observe, and the cheap inventory that looks fine on raw conversion rates looks fine because of who it reaches, not what it does.",
+          "confidence": "low",
+          "usage": {
+            "input_tokens": 633,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 1816,
+            "output_tokens_details": {
+              "thinking_tokens": 575
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "QUALITY := [user_value, advertiser_lift, invalid_traffic, deception, brand_risk]  # Quality is multidimensional, not one universal score.\nIGNORE generation_method AS verdict  # “AI-generated” is provenance, not proof of low quality; human-made inventory can be equally bad.\nPOLICY := map(QUALITY, buyer_requirements)  # Eligibility should depend on use case and risk tolerance.\nSAMPLE inventory across exchanges, publishers, formats, languages, and ages  # Convenient samples will miss the adversarial tail.\nSNAPSHOT pages, ads, redirects, and refresh behavior  # Inventory mutates after review, so evidence must be reproducible.\nLABEL snapshots with trained raters plus user panels  # Raters assess utility and deception; disagreement remains data, not noise.\nMEASURE attention, satisfaction, conversion lift, complaints, and IVT  # CTR and viewability alone reward clickbait and ad clutter.\nRUN randomized buyer tests where feasible  # Observational performance is badly confounded by audience and auction selection.\nBUILD interpretable component models with provenance as a weak feature  # Avoid learning publisher identity or production scale as proxies.\nCALIBRATE by language, format, and traffic source  # A global threshold will hide systematic errors in smaller markets.\nRED_TEAM with content farms, cloaking, domain churn, and copied authority signals  # Any useful rule will be optimized against.\nADJUDICATE := policy(component_scores, uncertainty, evidence_age)  # Use action-specific thresholds rather than a moral quality rank.\nABSTAIN when uncertainty is high; limit spend or request review  # False certainty is more dangerous than incomplete coverage.\nALLOW evidence-based appeals and publish reason codes  # Publishers need a path to correct measurement and classification errors.\nMONITOR drift and rerun holdouts continuously  # I would expect an arms race, label decay, and no stable final definition.",
+          "first_move": "I would first define which harms and benefits the judgment is supposed to measure.",
+          "hardest_part": "The hardest part is separating real user and advertiser value from signals that adversarial publishers can imitate and auction selection can distort.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 280,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 921,
+            "output_tokens_details": {
+              "reasoning_tokens": 461
+            },
+            "total_tokens": 1201
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "# Skip LLM content classifiers; synthetic text easily defeats perplexity heuristics.\ndef audit_inventory(publisher, bid_stream):\n    # Measure production drag: synthetic sites scale inventory exponentially with flat overhead.\n    creation_velocity = publisher.new_pages_24h / max(publisher.declared_editorial_staff, 1)\n    if creation_velocity > MAX_HUMAN_CADENCE:\n        return Action.SHADOW_BID_PENALTY\n    # Synthetic sites rely on cheap paid arbitrage rather than organic referral distribution.\n    traffic_anomaly = publisher.paid_social_inflow_ratio > 0.85 and publisher.direct_traffic < 0.05\n    # High MRC viewability paired with rapid session exit indicates engineered ad placement.\n    layout_fingerprint = bid_stream.ad_to_content_pixel_ratio > 0.40 and bid_stream.avg_dwell_time < 3.0\n    if traffic_anomaly and layout_fingerprint:\n        return Action.EXCLUDE_FROM_DEAL_ID\n    # Evaluate downstream conversion half-life across advertisers; synthetic inventory decays immediately.\n    post_click_decay = measure_cohort_conversion_rate(publisher.id, lookback_days=14)\n    return Action.DISCOUNT_CPM if post_click_decay < BASELINE_CONVERSION else Action.ACCEPT",
+          "first_move": "Compare the rate of new page creation against organic traffic sources to find sites publishing faster than humans can write.",
+          "hardest_part": "Machine-generated content looks identical to low-tier human journalism, and standard buy-side metrics like viewability actively reward the layouts built to exploit them.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 147,
+            "candidatesTokenCount": 378,
+            "totalTokenCount": 4252,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 147
+              }
+            ],
+            "thoughtsTokenCount": 3727,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "checklist",
+        "label": "A checklist",
+        "instruction": "Give a checklist someone could actually run next quarter. Each item concrete enough to be marked done or not done. Six items at most."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Checklist — runnable in one quarter, six items.\n\n1. **Build the labeled panel before buying anything.** Pull a spend-weighted sample of 500 domains/app bundles from last quarter's logs. Write a one-page rubric, have two people independently rate every one, report Cohen's kappa. Done = kappa number exists and is above 0.6. If humans can't agree on what bad inventory looks like, no vendor score and no classifier is going to be meaningful, and you've just learned the most important thing about this problem for the cost of two weeks of labor.\n\n2. **Benchmark every \"AI content detection\" vendor against that panel, not their deck.** Done = a confusion matrix per vendor on your labels. My actual expectation: they'll look fine on obvious spun garbage and fall apart on translated content, templated local news, programmatic-but-legitimate sports/finance recaps, and anything a human lightly edited. I'd disagree with the obvious move here — the industry reflex is to treat this as a provenance/detection problem (\"is this machine-generated?\") and it isn't. Plenty of machine-generated inventory is fine and plenty of human-written inventory is pure arbitrage. Provenance is the wrong axis.\n\n3. **Instrument the economic axis instead: does this page exist to serve a reader or to serve an ad request?** Collect, per domain, ad-to-content ratio in rendered DOM, refresh cadence, viewport ad share, share of sessions from paid acquisition, and repeat-visitor rate. Done = these five fields populated for 80% of your top-spend inventory, joined to bid logs. These are costly to fake *profitably*, which is the property you want. Content quality is cheap to fake now; unit economics are not.\n\n4. **Run a suppression test with a pre-registered effect size.** Block the worst decile by your composite score on 20% of spend, hold the rest. Pre-commit to the conversion-rate lift and reach loss you'd need to see before rollout. Done = the memo with the pre-registered threshold is written *before* the test starts, and the readout is filed against it. Expect the result to be ambiguous — domain-level incrementality is noisy and you may need a bigger slice or a longer window than one quarter allows. Say so in the readout rather than rounding up.\n\n5. **Quantify how much of your spend you literally cannot adjudicate.** Reconcile ads.txt/sellers.json chains and measure the share of impressions where you cannot resolve an actual page or app you could go look at — bundled IDs, subdomain sprawl, in-app webviews. Done = a single percentage on a slide. In my experience this number is embarrassing and it caps how good any quality program can get. Fix the resolution problem before tuning the classifier.\n\n6. **Stand up appeals and a refresh cadence, or the whole thing decays.** Publish the rubric to your SSPs, give a named path to contest a block, and commit to re-scoring the list weekly. Done = first appeal processed and first weekly refresh shipped. These sites mutate faster than quarterly reviews; a static blocklist is a depreciating asset, and adjudication without due process gets you into fights with partners you need.",
+          "first_move": "Pull a spend-weighted sample of 500 domains and have two people sit down and actually look at the pages.",
+          "hardest_part": "There is no stable ground truth — \"quality\" is a contested judgment made about parties who adapt to whatever you measure, so any signal that works becomes a target and stops working.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 627,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 2055,
+            "output_tokens_details": {
+              "thinking_tokens": 868
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "- [ ] **Define the adjudication target and scope.** Publish a one-page definition covering the inventory unit, formats, markets, and decision being made; explicitly state that machine generation alone is not a quality failure and that “AI detection” will not be the verdict.\n- [ ] **Create a multidimensional rubric with testable thresholds.** Score user utility, originality, deception, editorial accountability, ad-to-content ratio, navigation, policy risk, and provenance separately; document examples, red lines, and an appeal path rather than collapsing everything into one opaque quality score.\n- [ ] **Build a frozen benchmark sample.** Capture at least 1,000 stratified placements across publishers, sellers, formats, languages, and suspected generation methods, including rendered pages, ads.txt/sellers.json paths, timestamps, redirects, and known outcome data where available.\n- [ ] **Run blinded human adjudication.** Have every placement reviewed independently by at least two trained reviewers without machine-generation labels, resolve disagreements through a third reviewer, and report agreement and ambiguity rates for every rubric dimension.\n- [ ] **Evaluate signals against the benchmark and adversarial cases.** Test provenance disclosures, content and layout features, supply-chain patterns, refresh behavior, and campaign outcomes on a held-out set; publish false-positive and false-negative rates by publisher class and reject signals that merely punish scale, language, or low-cost production.\n- [ ] **Run a controlled buying pilot with monitoring and appeals.** Apply dimension-level controls—not a blanket AI exclusion—to a small set of campaigns, retain a control group, and measure suitability incidents, attention/conversion outcomes, reach, CPM, publisher concentration, evasion, and overturned decisions before considering broader use.",
+          "first_move": "I would first define which observable harms we are adjudicating instead of treating machine generation itself as the harm.",
+          "hardest_part": "The genuinely hard part is separating low-value or deceptive inventory from legitimate machine-assisted publishing when provenance is unreliable and advertiser outcomes are noisy, gameable, and campaign-specific.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 279,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 802,
+            "output_tokens_details": {
+              "reasoning_tokens": 372
+            },
+            "total_tokens": 1081
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "1. Pull the top 1,000 domains across open-web spend and calculate the ratio of paid ads to unique rendered text area per URL.\n2. Cross-reference those 1,000 domains against organic search index presence (e.g., Ahrefs or Semrush) to flag domains with high ad volume but zero organic search footprint.\n3. Deploy a lightweight creative wrapper on a 5% traffic sample to measure true human micro-interactions (e.g., cursor acceleration anomalies, touch jitter, viewport dwell vs. programmatic ad reload loops) rather than relying on standard MRC viewability.\n4. Audit SSP log-level data to map inventory provenance, tagging ad units that only appear via automated multi-hop re-sellers with domain masking.\n5. Run a two-week dark holdout blocking the top quartile of suspected synthetic domains to test whether baseline conversions drop or remain flat.\n6. Publish an internal deterministic exclusion list based purely on structural arbitrage metrics (ad-to-content ratio > 30%, domain age < 6 months, zero search referrals) and enforce it at the DSP pre-bid level.",
+          "first_move": "Pull your top 500 spend domains and manually inspect the 50 that report high viewability but zero organic search traffic.",
+          "hardest_part": "The entire supply chain—including DSPs, SSPs, and verification vendors—financially profits from the billable volume this inventory creates, so you are fighting the ecosystem's economic incentives, not just bot logic.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 145,
+            "candidatesTokenCount": 343,
+            "totalTokenCount": 1349,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 145
+              }
+            ],
+            "thoughtsTokenCount": 861,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "fifty-words",
+        "label": "Fifty words",
+        "instruction": "Fifty words or fewer. No preamble, no caveats. The compression is the point: keep only what you would keep if you could keep one thing."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Stop detecting \"AI-generated.\" Provenance is unprovable and the arms race is unwinnable. Adjudicate economically: hold out spend per domain, measure incremental outcomes, let proven-worthless inventory price itself out. Expect the hard part — holdouts are noisy at long-tail domain granularity, so cluster sites by behavioral fingerprint, not content.",
+          "first_move": "Pull our own spend logs and rank domains by incremental outcome per dollar, not viewability.",
+          "hardest_part": "Long-tail domains carry too little spend to measure incrementality cleanly, so you must cluster them without the clusters becoming the thing bad actors game.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 631,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 355,
+            "output_tokens_details": {
+              "thinking_tokens": 116
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Define quality by incremental advertiser value, user utility, and ecosystem harm—not synthetic origin. Create a provenance-aware benchmark combining blinded review, randomized lift tests, and adversarial publisher adaptation; permit abstention.",
+          "first_move": "Write falsifiable quality criteria before building classifiers.",
+          "hardest_part": "Goodhart’s law: publishers adapt faster than labels mature.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 284,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 681,
+            "output_tokens_details": {
+              "reasoning_tokens": 595
+            },
+            "total_tokens": 965
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Stop scanning content; AI text detection is an unwinnable arms race. Track economic telemetry instead: domain creation velocity, SSP rev-share volatility, and downstream attention decay. Pricing in verification latency starves the arbitrage model before the generator cashes out.",
+          "first_move": "Audit post-click attention decay on newly minted domains across our primary supply paths.",
+          "hardest_part": "Struggling human publishers already mimic algorithmic behavior to survive, making real engagement virtually indistinguishable from synthetic inventory.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 148,
+            "candidatesTokenCount": 108,
+            "totalTokenCount": 1034,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 148
+              }
+            ],
+            "thoughtsTokenCount": 778,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "haiku",
+        "label": "A haiku",
+        "instruction": "Three lines, 5-7-5 syllables. A severe constraint on a serious problem: what survives the compression is what you actually think matters most."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Don't ask who wrote it —\nfollow the money downstream.\nProvenance is noise.",
+          "first_move": "Crawl and score domains on their ad economics — ads per screen, refresh rate, how much traffic they bought — before looking at a single word of the content.",
+          "hardest_part": "\"Quality\" is a claim about intent and reader value, and every measurable proxy for it becomes a target the bad inventory optimizes against the moment you publish the threshold.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 632,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 725,
+            "output_tokens_details": {
+              "thinking_tokens": 558
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Judge outcomes, not source\nTest it against human harm\nKeep verdicts unsure",
+          "first_move": "Judge outcomes, not source.",
+          "hardest_part": "Human harm is contextual and labels will drift.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "input_tokens": 285,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 573,
+            "output_tokens_details": {
+              "reasoning_tokens": 516
+            },
+            "total_tokens": 858
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Don't inspect the text\nWatch the friction humans pay\nBoth sides want the lie",
+          "first_move": "Compare real customer sales against publisher domains to see which sites actually produce buyers.",
+          "hardest_part": "The entire ad market benefits financially from pretending cheap synthetic traffic is real human attention.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 150,
+            "candidatesTokenCount": 70,
+            "totalTokenCount": 4703,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 150
+              }
+            ],
+            "thoughtsTokenCount": 4483,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "lullaby",
+        "label": "A lullaby",
+        "instruction": "Write it as a short lullaby: three or four gentle rhyming couplets someone could actually sing. Soft on the surface, honest underneath. The problem is still unsolved when the song ends, and the song should know it."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Hush now, little bid, don't ask who held the pen;\nask who the page was made for — then ask it all again.\n\nWe'll buy a seeded sample, watch where eyes and cursors land,\ncount the ads above the fold, and the traffic that was planned.\n\nThey'll learn what we are measuring by morning, dear, they will,\nso the questions have to wander, and they'll keep on moving still.\n\nSleep now — there's no verdict, just a dial in our hand,\nand nobody who's buying wants a truth the margin couldn't stand.",
+          "first_move": "Buy a small sample of the suspect inventory myself and watch what real people actually do on those pages.",
+          "hardest_part": "Quality isn't a detectable property of the page — it's a judgment about why the page exists, which means any rule you publish immediately becomes the thing the supply optimizes against, and most of the chain is paid not to ask.",
+          "confidence": "low",
+          "usage": {
+            "input_tokens": 656,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 1922,
+            "output_tokens_details": {
+              "thinking_tokens": 1607
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Hush now, machine-made need not mean low,\nName value and harm before ratings can grow.\nTrace model and seller, each edit and chain,\nThen run clean holdouts for incremental gain.\nRed-team the signals that dashboards call bright,\nFor markets learn metrics and counterfeit light.\nReport separate scores, with uncertainty shown,\nNo final judge yet can make truth fully known.",
+          "first_move": "I would define quality separately for buyers, publishers, and audiences.",
+          "hardest_part": "Any useful quality metric will become a target that generators and sellers learn to game.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 301,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 610,
+            "output_tokens_details": {
+              "reasoning_tokens": 475
+            },
+            "total_tokens": 911
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Hush now, the crawler is spinning up pages, mimicking readers across all the stages. We set our neat filters to catch every lie, but the prompt learns to blink when the scanner walks by. A ghost buys the space where a ghost was designed, and no metric can tell you if eyes were behind. So rest while the auction hums into the deep, with a secret the market is keeping asleep.",
+          "first_move": "I would trace conversion events back to physical delivery addresses to see if a real person ever buys anything from these placements.",
+          "hardest_part": "The synthetic content is optimized to satisfy the exact mathematical definitions of quality we use to detect it.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 165,
+            "candidatesTokenCount": 158,
+            "totalTokenCount": 1442,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 165
+              }
+            ],
+            "thoughtsTokenCount": 1119,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    }
+  ]
+}
