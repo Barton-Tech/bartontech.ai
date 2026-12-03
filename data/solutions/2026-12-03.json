@@ -1,0 +1,608 @@
+{
+  "date": "2026-12-03",
+  "month": "2026-12",
+  "board_month": "2026-12",
+  "board_rank": 1,
+  "generated_at": "2026-12-03T08:06:33.847Z",
+  "provenance": {
+    "prompt_version": "2026-11-02.1",
+    "samples_per_question": 3,
+    "harness_version": 1
+  },
+  "problem": {
+    "canonical_id": "aeo",
+    "canonical_name": "Answer Engine Optimization",
+    "plain": "getting named by AI"
+  },
+  "default_format": "lullaby",
+  "formats": [
+    {
+      "format": {
+        "id": "cmo-memo",
+        "label": "A memo to a CMO",
+        "instruction": "Write it as a short internal memo to a chief marketing officer. Plain language, no jargon they would have to look up. Around 120 words."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Memo: AEO\n\nI'd start with measurement, but I'd set expectations low. Answers vary by user, phrasing, and model version, so any \"AI rank\" dashboard is a sample, not a score. We should build our own: 50 real buying questions, run weekly across the main assistants, log what's said about us and — more important — which sources it pulled from.\n\nThat source list is the actual lever. Models mostly repeat what credible third parties say: review sites, comparison pages, trade press, Reddit. Fixing our own site copy is the obvious move and the weakest one. Fixing the sources that describe us is slower and works.\n\nExpect trouble tying this to revenue. Plan on treating it like PR measurement, not search.",
+          "first_move": "Pick 50 questions real buyers ask and start logging what the assistants say back, every week.",
+          "hardest_part": "The surface is non-deterministic and personalized, so there's no stable thing to measure against, which makes it nearly impossible to prove any change we make caused any change we see.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 687,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 529,
+            "output_tokens_details": {
+              "thinking_tokens": 176
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "To: CMO\nSubject: Getting named by AI\n\nI would not start by promising an “AI ranking” dashboard. Answers vary by model, prompt, user, geography, and time, while much of the retrieval process is hidden. Any single visibility score will create false precision.\n\nStart with a repeatable question set based on real customer journeys, then sample major answer engines on a schedule. Record whether we are named, how we are described, which sources are cited, and which competitors appear. Pair that with referral traffic, surveys, and controlled content and PR tests. Change one input at a time and compare answer shifts with untouched questions.\n\nThe hard part is attribution: changes may come from model updates, not our work. Treat this as directional intelligence and experimentation, not search-style reporting, until results repeat independently.",
+          "first_move": "Build a fixed set of questions drawn from real customer journeys.",
+          "hardest_part": "The hardest part is separating the effect of our work from model updates and natural variation in AI answers.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 321,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 505,
+            "output_tokens_details": {
+              "reasoning_tokens": 279
+            },
+            "total_tokens": 826
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "The vendors selling AI optimization playbooks right now are guessing. There is no code to crack because these models synthesize answers from broad web consensus, not simple keywords. Instead of trying to trick the engines, we should focus on the sources they trust. When models answer buyer questions, they scrape third-party review sites, press coverage, and unbranded discussion forums to form an opinion. If those independent sources do not describe us accurately, the AI never will. I recommend we stop chasing AI-specific hacks and instead audit our footprint across the external sites these tools cite most. If we win the places AI learns from, the visibility will follow naturally.",
+          "first_move": "Run fifty buying queries across the major AI tools to catalog which external websites they cite when recommending products in our space.",
+          "hardest_part": "Models generate answers probabilistically, so the exact same prompt can yield completely different brand recommendations from one minute to the next with zero diagnostic data explaining why.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 190,
+            "candidatesTokenCount": 216,
+            "totalTokenCount": 1349,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 190
+              }
+            ],
+            "thoughtsTokenCount": 943,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "three-moves",
+        "label": "Three moves",
+        "instruction": "Give exactly three moves, in order. One sentence each, then one sentence on what makes that move hard. Nothing else."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Move 1: Stop trying to measure the model and start measuring the arrival — instrument every session and conversion with self-reported attribution (\"how did you hear about us\") plus referrer/UTM capture from assistant surfaces, so you have one revenue-linked ground truth before you buy any prompt-tracking dashboard. What makes it hard: self-reported data is biased and sparse, assistants strip or fake referrers, and you need months of volume before the signal separates from noise.\n\nMove 2: Map the retrieval substrate rather than the answer text — log which URLs and domains actually get cited across a few thousand category-relevant prompts, because citations are the only machine-readable, comparatively stable observable, and they almost always point at third-party sources (Reddit, review aggregators, trade press, docs) rather than your site. What makes it hard: citation behavior differs by model, by whether the query triggered retrieval at all, and a large share of influence comes from pretrained weights that leave no citation trail, so you are measuring a subset of the mechanism and can't size the rest.\n\nMove 3: Treat influence as experimentation, not optimization — pick a narrow intent cluster, change one thing in the substrate (a comparison page, a corrected Wikipedia claim, a seeded review-site presence), and measure the shift in citation share and mention rate as a distribution with confidence intervals, accepting that most tests will come back null. What makes it hard: models are stochastic and personalized, update out from under you with no changelog, and the lag between a source changing and a model reflecting it can be weeks or a full retraining cycle, which makes clean causal attribution close to impossible at the sample sizes most brands can afford.",
+          "first_move": "Add self-reported attribution to the conversion flow so we can see who arrives already primed by an AI answer.",
+          "hardest_part": "The mechanism that matters most — what the model absorbed during pretraining — leaves no observable trace and cannot be experimented on.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 677,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 1213,
+            "output_tokens_details": {
+              "thinking_tokens": 553
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Move 1: Build a longitudinal observatory that samples real customer questions across major answer engines, modes, geographies, and personas, then records brand mentions, claims, citations, sentiment, and volatility rather than pretending a single “share of AI voice” number is stable. What makes this move hard: AI answers are stochastic and personalized, while representative prompt-volume data is largely unavailable.\nMove 2: Run controlled influence experiments by changing one source class at a time—first-party content, product feeds, structured data, digital PR, or authoritative third-party coverage—and compare retrieval, citations, and claims against untreated brands or topics. What makes this move hard: model updates, unknown ingestion delays, and overlapping campaigns make causal attribution weak even with good controls.\nMove 3: Turn the evidence into a workflow that prioritizes harmful factual errors and missing source authority, recommends testable interventions, and measures business impact through lift studies instead of equating mentions with value. What makes this move hard: most AI exposure produces no click or durable identifier, so connecting representation to outcomes will remain probabilistic without platform cooperation.",
+          "first_move": "Build a representative, longitudinal measurement panel before offering optimization advice.",
+          "hardest_part": "The genuinely hard problem is separating causal influence from stochastic output, hidden retrieval systems, and simultaneous model changes.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 312,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 647,
+            "output_tokens_details": {
+              "reasoning_tokens": 366
+            },
+            "total_tokens": 959
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "1. Build an automated probe to sample hundreds of unbranded category queries across the top models daily to map which competitor entities are retrieved and cited. The problem is that non-deterministic outputs and constant hidden model updates make establishing a statistically stable baseline nearly impossible. 2. Shift the content strategy from owned-domain publishing to saturating trusted consensus sources like Reddit, Wikipedia, and trade publications that LLMs use as grounding truths. The catch is that you have zero direct control or attribution over third-party sentiment, meaning you are optimizing PR without a conversion loop. 3. Format all public-facing product specs, pricing, and comparisons into dense, plain-text semantic tables optimized for retrieval-augmented generation scrapers. What makes this brutally difficult is that the models synthesize answers across multiple competing sources, so clarity alone will not protect you from being framed unfavorably by a competitor's narrative.",
+          "first_move": "Query the top three AI models every day with hundreds of generic category questions to see who they actually recommend.",
+          "hardest_part": "You are optimizing against a proprietary, non-deterministic black box that provides no referrer data and can rewrite its internal ranking weights overnight without telling you.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 179,
+            "candidatesTokenCount": 264,
+            "totalTokenCount": 1101,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 179
+              }
+            ],
+            "thoughtsTokenCount": 658,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "pseudocode",
+        "label": "Pseudocode",
+        "instruction": "Express the approach as short annotated pseudocode. The comments should carry the reasoning; the code should carry the structure. Around 15 lines."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "# 0. Reject the obvious framing first: \"AI rank tracking\" is the demoable metric, not the useful one.\n#    Answers are stochastic, session-dependent, and prompt-space is unbounded. One pull is an anecdote.\n\nprompts = sample(buying_journey_intents, weight=commercial_value)   # not keyword volume; LLM queries are fewer, longer, intent-dense\nfor p in prompts:\n    pulls = [ask(model, p, clean_session) for _ in range(N>=20)]     # establish a noise floor BEFORE claiming any movement\n    metrics[p] = {mention_rate, position_in_set, attribute_vector, cited_urls}  # presence, framing, and provenance are three separate problems\n    baseline[p] = bootstrap_CI(metrics[p])                           # anything inside the CI is not a result, whatever the dashboard says\n\n# 1. Split the two levers. Most vendors sell one and bill for both.\nlever = CORPUS if grounded_in_live_retrieval(cited_urls) else PARAMETRIC\n#   CORPUS: addressable in weeks. PARAMETRIC: training-data memory, 6-18mo lag, that's PR and ubiquity, not optimization.\n\n# 2. Work the corpus, not your site. This is the part clients hate.\nsources = rank(aggregate(cited_urls))                                 # usually Reddit, review aggregators, listicles, docs — rarely your homepage\nfor s in top(sources): earn_inclusion(s) | correct_false_claims(s) | author_the_missing_comparison(s)\n# write for claim extractability: explicit, attributed, checkable sentences a model can lift without hedging\n\n# 3. Attribution: there is no clean click path. Stop looking for one.\ninstrument(branded_search_lift, direct_sessions, self_reported_attribution_at_checkout)\nexperiment: intervene on half of a matched source-page set, hold the other half, read mention_rate delta over 8-12wks\n#   that holdout is the only causal instrument available — you cannot geo-split a model\n\n# 4. Expect to be beaten by: model version changes resetting baselines (version-stamp every pull),\n#    personalization you can't replicate, and the honest answer staying directional for another year.\n#    Build the measurement to survive that, rather than pretending to precision you don't have.",
+          "first_move": "Ask the same fifty buying questions twenty times each and see how much the answers disagree with themselves — that disagreement is the floor on anything we can claim to measure.",
+          "hardest_part": "There is no holdout group for a language model, so separating what you did from what the model's next update did is a causal problem, not a tooling one.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 686,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 2535,
+            "output_tokens_details": {
+              "thinking_tokens": 1586
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "DEFINE outcome = {brand_presence, portrayal, citation, recommendation, answer_share}\n# This is representation measurement, not a new rank tracker; one score would hide important failures.\nBUILD prompt_panel(markets, intents, personas, journey_stages, fresh_queries)\n# Fixed prompts provide comparability; sampled real prompts reduce benchmark gaming and selection bias.\nCOLLECT repeated_answers(engines, models, modes, locations, dates, authenticated_states)\n# Outputs are stochastic and personalized, so every observation needs provenance and repetition.\nPARSE entities, claims, sentiment, comparisons, citations, omissions FROM answers\nRESOLVE brand_aliases AND LINK claims_to_supporting_sources WITH human_review\n# Entity resolution and claim attribution will fail noisily without audited ground truth.\nESTIMATE visibility_rate, portrayal_distribution, citation_share, volatility BY prompt_segment\nCOMPARE against competitors, web evidence, and conventional search visibility\n# Correlation with search rankings is diagnostic, not evidence of how an answer was produced.\nMAP recurring claims_to_sources AND identify unsupported_or_stale_representation\nRUN controlled_changes(content, structured_data, feeds, PR, authoritative_third_parties)\n# Randomize where possible and use holdouts; otherwise “optimization” will mostly be storytelling.\nMEASURE answer_changes versus untreated prompts, sources, markets, and time windows\nREPORT uncertainty, engine_coverage, reproducibility, and material business outcomes\n# Expect partial observability: model internals, retrieval paths, personalization, and updates remain hidden.",
+          "first_move": "I would first collect repeated answers to a carefully sampled set of real customer questions across the major AI products.",
+          "hardest_part": "The hardest part is establishing causality when model internals and retrieval paths are hidden, outputs vary, and every intervention also changes the wider information environment.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 315,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 647,
+            "output_tokens_details": {
+              "reasoning_tokens": 263
+            },
+            "total_tokens": 962
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "# Discard keyword rank tracking; models synthesize concepts rather than match strings\nprompt_matrix = sample_user_intents(category, variations=1000, context_depth=varied)\noutputs = run_monte_carlo(prompt_matrix, engines=[\"chatgpt\", \"claude\", \"perplexity\"], temperature=0.7)\n\n# Split retrieval (RAG web search) from weights (parametric memory)\nrag_sources, parametric_bias = disentangle_citations_vs_hallucinations(outputs)\n\n# The common trap is optimizing your own site; models favor consensus graphs, not primary claims\nconsensus_nodes = extract_frequently_cited_third_party_domains(rag_sources)\npr_and_community_focus = rank_by_citation_frequency(consensus_nodes) # e.g. Reddit, niche reviews\n\n# Measure mention probability as an entity cluster, not a position\ncurrent_visibility = measure_co_occurrence(outputs, entity=\"our_brand\", competitor_set)\n\n# Loop constantly breaks: provider model updates erase gains overnight\nwatch_for_pipeline_and_weight_shifts(outputs)",
+          "first_move": "Run a batch of fifty realistic buying questions through three top AI tools to see which third-party websites they repeatedly cite as evidence.",
+          "hardest_part": "The engines change their internal weights and retrieval logic without documentation, meaning a pattern you successfully reverse-engineer today can disappear tomorrow.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 183,
+            "candidatesTokenCount": 346,
+            "totalTokenCount": 1394,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 183
+              }
+            ],
+            "thoughtsTokenCount": 865,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "checklist",
+        "label": "A checklist",
+        "instruction": "Give a checklist someone could actually run next quarter. Each item concrete enough to be marked done or not done. Six items at most."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Six things, runnable in a quarter. The framing I'd push back on first: most AEO tooling sells you prompt rank-tracking, which is a bad analogy to SERP rank. There is no stable ranking — answers are non-deterministic, personalized, and silently re-versioned. A dashboard showing \"you were mentioned 34% of the time\" off n=1 sampling is a number with no error bar, and people will make budget decisions on it. Treat this as a corpus-influence and demand-measurement problem, not a ranking problem.\n\n1. **Separate the two mechanisms before spending a dollar.** Document, for your top 20 commercial prompts, whether the model answers from parametric memory (no citations, no retrieval) or from live grounding (citations present). Done = a table splitting prompts into \"memorized\" vs \"retrieved.\" This matters because only the retrieved half is addressable this quarter; the memorized half moves on training-cycle latency you cannot control. Most AEO vendors blur this deliberately.\n\n2. **Instrument the server side.** Parse web logs for OAI-SearchBot, GPTBot, PerplexityBot, ClaudeBot, Google-Extended, Bingbot and segment by URL; separately tag referral traffic from chatgpt.com, perplexity.ai, copilot. Done = a weekly report of (a) which of your pages AI crawlers actually fetch and (b) assisted sessions from AI surfaces. This is the only first-party ground truth in the whole space, and nobody runs it because it lives in infra, not martech.\n\n3. **Build the sampling harness, with variance stated.** 50–100 prompts, run 10+ times each, across 3 models, from clean sessions, logged weekly with confidence intervals and the model version string. Done = a time series where you can say whether a change is real or noise. If you can't afford 10 runs per prompt, run 25 prompts instead of 100. Fewer prompts measured honestly beats many measured once.\n\n4. **Audit the citation substrate, not your own site.** For every citation observed in step 3, record the domain. You will almost certainly find Reddit, YouTube, G2/Capterra, Wikipedia, and third-party listicles outranking your owned properties. Done = a ranked list of the 20 domains that actually get cited in your category, with an owner assigned to each. I'd deprioritize schema markup and llms.txt here — there's no credible evidence either moves grounding, and they're popular because they're cheap and legible to a CMO.\n\n5. **Run one real influence test on the top-cited third-party surface.** Pick the single highest-frequency citation source and change what it says — get the review-site profile refreshed, get into the listicle, get the Reddit thread answered substantively. Done = pre/post sampling on the affected prompt cluster with the CI from step 3. Expect a 6–10 week lag between the source changing and retrieval reflecting it, and expect at least one test to be confounded by a model update mid-flight. Log it as a result anyway.\n\n6. **Set the demand baseline now, while you still have one.** Add a self-reported \"how did you first hear about us\" field at the highest-intent form, and start tracking branded search volume and direct traffic weekly. Done = 12 weeks of baseline before AI displacement makes the counterfactual unrecoverable. If organic clicks fall but pipeline holds, you need the evidence to say so — otherwise you'll spend next year defending a traffic chart.\n\nWhat I expect to go wrong: the sampling time series will break when a model version ships and you'll lose comparability; vendor numbers won't reconcile with yours and the exec will believe the vendor; and attribution for the memorized half will stay dark indefinitely. The honest deliverable at end of quarter is a defensible measurement floor plus one or two real causal reads — not a channel you can forecast.",
+          "first_move": "Pull the last 90 days of web server logs and see which AI crawlers are actually fetching which pages.",
+          "hardest_part": "There's no stable ground truth — answers are non-deterministic and models get re-versioned silently, so you often can't tell a real change from sampling noise, and the part you'd most want to influence (what the model already memorized) moves slower than any planning cycle.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 680,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 2248,
+            "output_tokens_details": {
+              "thinking_tokens": 811
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "- [ ] **Weeks 1–2 — Define the observable surface.** Select 3–5 engines, 5–10 priority markets/use cases, and a fixed panel of 100–300 prompts covering discovery, comparison, recommendation, and factual questions. Record model/version when available, geography, account state, and date. Do not collapse this into one “AEO score.”\n- [ ] **Weeks 2–4 — Establish a repeatable baseline.** Run every prompt multiple times across fresh sessions and capture raw answers, citations, brand mentions, recommendation position, competitors, sentiment, and factual claims. Publish confidence intervals and inter-rater agreement for subjective labels; a single run is not a measurement.\n- [ ] **Weeks 3–5 — Create a representation standard.** Approve a machine-readable set of canonical brand facts, disputed claims, target associations, and unacceptable inaccuracies. Have legal, product, communications, and an independent reviewer sign off so “better representation” is defined before optimization begins.\n- [ ] **Weeks 4–7 — Map observable source influence.** For each answer pattern, inventory cited pages and recurring third-party sources; audit entity naming, structured data, product feeds, canonical pages, documentation, and contradictions across owned properties. Treat uncited source attribution as a hypothesis—not evidence of training-data influence.\n- [ ] **Weeks 6–11 — Run controlled interventions.** Choose 2–3 source cohorts and make one auditable change per cohort, such as correcting entity facts, improving comparison evidence, exposing structured product data, or correcting authoritative third-party records. Keep matched pages/topics unchanged, rerun the prompt panel weekly, and log model releases and other confounders. Avoid mass-producing “AI-optimized” copy; it is more likely to create noise than durable influence.\n- [ ] **Week 12 — Publish findings with explicit limits.** Report changes in mention rate, citation rate, factual accuracy, recommendation position, competitor share, and downstream AI referrals or survey-attributed discovery. Label results as causal only where controls support that claim, document failures and regressions, and choose the next experiments rather than declaring the problem solved.",
+          "first_move": "I would freeze a representative prompt panel and measure repeated answers before changing any content.",
+          "hardest_part": "The hardest part is separating real intervention effects from answer randomness, opaque retrieval and training, and unannounced model changes.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 314,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 973,
+            "output_tokens_details": {
+              "reasoning_tokens": 462
+            },
+            "total_tokens": 1287
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "1. [ ] Curate a static test suite of 50 non-branded buyer prompts and query ChatGPT Search, Perplexity, and Gemini weekly to log baseline mention frequency. 2. [ ] Scrape the source citations from those query runs to identify the top 10 third-party domains engines actually reference for your category. 3. [ ] Shift external budget to seed facts, reviews, and answers onto those specific cited third-party platforms (forums, directories, trade sites) instead of focusing on owned SEO copy. 4. [ ] Publish an owned primary dataset with distinct, highly quotable data points to test if engines absorb your numbers into their knowledge bases. 5. [ ] Configure log-level crawler monitoring for OAI-SearchBot, PerplexityBot, and Google-Extended to confirm which parts of your domain are actually being ingested. 6. [ ] Set up direct-traffic isolation dashboards for deep URLs to track zero-referrer traffic shifts as traditional organic clicks drop.",
+          "first_move": "Query Perplexity and ChatGPT Search weekly with fifty unbranded buyer questions to establish whether you exist in their answers at all.",
+          "hardest_part": "You cannot establish cause and effect because model weights and retrieval algorithms update silently without change logs or webmaster tools.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 181,
+            "candidatesTokenCount": 284,
+            "totalTokenCount": 1791,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 181
+              }
+            ],
+            "thoughtsTokenCount": 1326,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "fifty-words",
+        "label": "Fifty words",
+        "instruction": "Fifty words or fewer. No preamble, no caveats. The compression is the point: keep only what you would keep if you could keep one thing."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Stop rank-tracking prompts. Model outputs are sampled, not ranked. Measure distributions: run buying-intent prompts repeatedly, log mention share and, crucially, cited sources. Then work the corpus those citations come from — third-party reviews, Reddit, docs — not your own page. Expect no clean attribution; model updates will swamp your effects.",
+          "first_move": "Run a few hundred real buying questions repeatedly and record which sources the answers cite.",
+          "hardest_part": "There's no counterfactual: model retraining and retrieval drift move your numbers more than anything you do, so causality stays out of reach.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 684,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 428,
+            "output_tokens_details": {
+              "thinking_tokens": 207
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "I’d resist optimizing mention counts. Build a versioned, stratified prompt panel; repeatedly sample engines; record claims, citations, sentiment, and variance; then run controlled content and knowledge-graph interventions. Treat results as directional, not attribution.",
+          "first_move": "Define the brand representation failures that matter commercially.",
+          "hardest_part": "Opaque, changing, personalized models make causal lift nearly unidentifiable.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 319,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 511,
+            "output_tokens_details": {
+              "reasoning_tokens": 414
+            },
+            "total_tokens": 830
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Stop gaming answer generation; it is an opaque black box. Instead, map retrieval corpora: measure how often your brand co-occurs with category problems in unstructured web sources engines ingest. You cannot force generation, but you can become unavoidable in the pre-retrieval context that models actually consume.",
+          "first_move": "Query target models with category prompts and map which specific source URLs they cite.",
+          "hardest_part": "Models synthesize context probabilistically rather than ranking documents, so presence in the cited sources never guarantees a mention in the output.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 184,
+            "candidatesTokenCount": 118,
+            "totalTokenCount": 733,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 184
+              }
+            ],
+            "thoughtsTokenCount": 431,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "haiku",
+        "label": "A haiku",
+        "instruction": "Three lines, 5-7-5 syllables. A severe constraint on a serious problem: what survives the compression is what you actually think matters most."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Ask it ten thousand\ntimes; you cannot rank, only\nfeed the things it reads.",
+          "first_move": "Write down the fifty questions a real buyer would ask, and run them against every model every day, logging the full answer and every source it cites.",
+          "hardest_part": "The answers are nondeterministic and the models change under you, so there is no stable baseline to attribute any change to — you can never cleanly separate what you did from model drift.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 685,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 853,
+            "output_tokens_details": {
+              "thinking_tokens": 696
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Map answers, not clicks\nProbe the models for source drift\nTest what sources change",
+          "first_move": "Map answers, not clicks.",
+          "hardest_part": "Model opacity and drift make causal measurement unreliable.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 320,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 397,
+            "output_tokens_details": {
+              "reasoning_tokens": 339
+            },
+            "total_tokens": 717
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Seed third-party proof / Win consensus, not the bot / Weights will always drift",
+          "first_move": "I would ask the major engines hundreds of everyday product questions to see which websites they actually cite.",
+          "hardest_part": "You cannot reliably steer a system whose answers are probabilistic guesses synthesized from billions of shifting data points rather than a stable index.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 186,
+            "candidatesTokenCount": 95,
+            "totalTokenCount": 1838,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 186
+              }
+            ],
+            "thoughtsTokenCount": 1557,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "lullaby",
+        "label": "A lullaby",
+        "instruction": "Write it as a short lullaby: three or four gentle rhyming couplets someone could actually sing. Soft on the surface, honest underneath. The problem is still unsolved when the song ends, and the song should know it."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Hush, little brand, there's a voice in the dark;\nit names who it names, and it leaves us no mark.\n\nThe dashboards sing share-of-voice, soothing and wrong —\nask it ten thousand times, you get ten thousand songs.\n\nSo salt the old wells that the model still drinks:\nthe docs and the forums, the reviews and the links.\n\nThen count the front door — who arrived, and who stayed.\nIt still isn't attribution. Sleep anyway, babe.",
+          "first_move": "Find out which handful of sources the models actually pull from for our category, and go fix what those sources say about us.",
+          "hardest_part": "The thing we want to measure is a sampled, drifting, personalized output with no stable ground truth and no exposure log — so every number we produce is an estimate of a distribution we can't observe.",
+          "confidence": "low",
+          "usage": {
+            "input_tokens": 709,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 1443,
+            "output_tokens_details": {
+              "thinking_tokens": 1153
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Sleep, little brand, while a prompt panel grows,\nAcross models and markets, to learn what each shows.\n\nWe’ll trace claims to citations and sources in view,\nThen test pages and proof, seeing what carries through.\n\nDon’t chase mention-rate only—it glitters, then lies;\nScore accuracy, fit, and the harm it may hide.\n\nBut models drift softly, and causes stay blurred;\nWe may learn where to nudge, not command every word.",
+          "first_move": "Collect real customer questions and record how major AI tools answer them today.",
+          "hardest_part": "The hardest part is proving what caused a change when opaque models, retrieval sources, personalization, and product versions all shift together.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 336,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 617,
+            "output_tokens_details": {
+              "reasoning_tokens": 451
+            },
+            "total_tokens": 953
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Hush now, sweet brand, let your dashboards go dim, the oracle answers on whim after whim. We scatter our tokens like bread in the deep, but weights do not care what the marketers keep. So close your tired eyes while the traffic drifts low; it names who it names, and nobody will know.",
+          "first_move": "I would repeatedly ask the major models open-ended questions about our category to map who they mention and who they completely forget.",
+          "hardest_part": "You cannot reliably reverse-engineer or influence an output when the underlying associations are probabilistic, fluid, and severed from any direct index.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 201,
+            "candidatesTokenCount": 148,
+            "totalTokenCount": 1233,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 201
+              }
+            ],
+            "thoughtsTokenCount": 884,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    }
+  ]
+}
