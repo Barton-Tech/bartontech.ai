@@ -1,0 +1,608 @@
+{
+  "date": "2026-12-04",
+  "month": "2026-12",
+  "board_month": "2026-12",
+  "board_rank": 2,
+  "generated_at": "2026-12-04T15:17:09.455Z",
+  "provenance": {
+    "prompt_version": "2026-11-02.1",
+    "samples_per_question": 3,
+    "harness_version": 1
+  },
+  "problem": {
+    "canonical_id": "cross-channel-incrementality",
+    "canonical_name": "Cross-Channel Incrementality and Causal Measurement",
+    "plain": "proving which ads actually worked"
+  },
+  "default_format": "cmo-memo",
+  "formats": [
+    {
+      "format": {
+        "id": "cmo-memo",
+        "label": "A memo to a CMO",
+        "instruction": "Write it as a short internal memo to a chief marketing officer. Plain language, no jargon they would have to look up. Around 120 words."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Memo to CMO:\n\nWe will not get a clean answer on which ad caused which sale, and I'd stop paying for tools that promise one. The platforms removed the data on purpose.\n\nWhere I'd start: pick the three or four budget decisions we actually make each quarter, and build a permanent, rotating geo holdout program aimed only at those. Not one test — always on, staggered, so a read is always landing. Budget it as a fixed 3-5% cost of media.\n\nUse a mix model only to fill gaps between experiments, and judge any vendor by one test: does their model predict the next holdout's result before we run it? Most won't.\n\nExpect this to take two or three quarters before it steers anything. Smaller channels may stay unmeasurable, and I'd rather say so than fake precision.",
+          "first_move": "List the three or four spending decisions we actually re-make each quarter, so we only test things we'd act on.",
+          "hardest_part": "Most of our channels are too small for a geo test to detect a real effect, so some spend genuinely cannot be measured at the level people want.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 948,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 613,
+            "output_tokens_details": {
+              "thinking_tokens": 244
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "To: CMO\nSubject: Measuring what ads actually caused\n\nI would not start by building a “better” attribution model. Without independent variation, finer modeling creates more precise-looking guesses.\n\nInstead, I would narrow measurement to specific budget decisions: what happens if we move the next dollar between channels? Reserve a fixed testing budget and use the strongest available intervention—platform lift tests, matched-market tests, or alternating spend periods. Repeat smaller tests rather than betting on one quarterly result. Keep an independent conversion record and log every platform, campaign, and optimization change.\n\nUse marketing mix models only to combine evidence and forecast ranges, not declare truth. Validate every method against completed tests and publish disagreements rather than averaging them away.\n\nThis will not reveal which placement worked. The hardest gap remains platforms changing behavior while withholding the data needed to audit causality.",
+          "first_move": "I would choose one upcoming budget shift and design a test around that decision.",
+          "hardest_part": "The hardest part is identifying cause when the platforms both control the treatment and continuously change how it is delivered.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 464,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 639,
+            "output_tokens_details": {
+              "reasoning_tokens": 403
+            },
+            "total_tokens": 1103
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "We need to stop buying tools that promise a mathematical certainty that does not exist. The ad networks are closed systems designed to capture people already on their way to buy, then take full credit. Instead of trying to model this chaos with complex software, we should trade false precision for simple, blunt boundaries. I would carve out two mid-sized markets and systematically turn off one major channel at a time for four weeks each. It will temporarily hurt total volume in those spots, and the ad networks will tell us we are ruining their machine learning. But it is the only reliable way to expose your true sales floor when the algorithms are not allowed to claim credit for existing customers.",
+          "first_move": "Turn off all branded search and retargeting campaigns in a single mid-sized region to see what baseline sales look like without them.",
+          "hardest_part": "The ad networks constantly alter how they target behind the scenes, so what you learn today may stop working once their algorithms shift next month.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 336,
+            "candidatesTokenCount": 222,
+            "totalTokenCount": 1153,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 336
+              }
+            ],
+            "thoughtsTokenCount": 595,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "three-moves",
+        "label": "Three moves",
+        "instruction": "Give exactly three moves, in order. One sentence each, then one sentence on what makes that move hard. Nothing else."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Move 1 — Make my own spend the instrument: run permanent, always-on randomization of budget (paired geo splits plus switchback-style jitter at a magnitude finance can absorb) so unbiased reads accumulate continuously as a byproduct of buying, rather than being commissioned one question at a time; I'd skip the fashionable cross-channel unification layer first, because most of the error lives inside a single black-box channel and in regime shifts, not at the seams between channels. Hard part: the perturbation itself kicks the platform into re-optimization, so the dose changes the response function you're trying to estimate, and the jitter must be large enough to beat noise while small enough that nobody kills it in month two.\n\nMove 2 — Demote MMM from a measurement system to an interpolator between experiments, and grade every model — vendor, Meridian, Robyn, in-house — on out-of-sample prediction of experiment reads it never saw, with the scorecard published internally and the ledger of designs, powers and intervals versioned like code. Hard part: this requires experiment density most advertisers can't generate, and the benchmark rots as platform behavior drifts, so a model validated last quarter is not validated now and you need a decay rule you can't derive from theory.\n\nMove 3 — Change the decision rule rather than chasing a better number: allocate on expected marginal return with explicit intervals, and let value-of-information decide where the next test dollar goes, so the measurement program is budgeted as an investment in reducing specific decision uncertainty instead of as reporting. Hard part: this is a political problem more than a statistical one — agencies and internal teams are compensated against attributed point estimates, and \"1.8x plus or minus 1.1, and here's what we'd pay to narrow it\" is a career risk nobody is currently rewarded for taking.",
+          "first_move": "Start randomizing a slice of budget across matched geos continuously, as a standing practice, instead of running one-off tests.",
+          "hardest_part": "The system changes its own behavior in response to being measured and between measurements, so there may be no stable causal quantity to estimate in the first place.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 938,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 2396,
+            "output_tokens_details": {
+              "thinking_tokens": 1687
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "1. Define the estimand and build an independent outcome ledger, treating each platform’s opaque optimizer as the intervention rather than pretending to recover placement-level attribution. This is hard because identity loss, conversion lag, and inconsistent event definitions can corrupt the dependent variable before causal modeling begins.\n2. Run continuous, low-amplitude randomized perturbations of channel eligibility or budget across many geo-time cells, then pool them hierarchically instead of relying on occasional large holdouts. This is hard because auction spillovers, cross-cell contamination, optimizer adaptation, and weak compliance can erase the experimental signal.\n3. Fit a time-varying causal response model calibrated only by those perturbations, and judge it by prospective budget-shift predictions rather than agreement with platform reports or other MMM vendors. This is hard because the model must extrapolate beyond tested spend ranges while the treatment itself keeps changing.",
+          "first_move": "Define exactly what incremental outcome is being measured and create an independent outcome ledger.",
+          "hardest_part": "The hardest part is creating persistent randomized variation that survives platform optimization, interference, and limited budget without materially damaging performance.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 455,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 687,
+            "output_tokens_details": {
+              "reasoning_tokens": 448
+            },
+            "total_tokens": 1142
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "First, execute high-amplitude spend pulses and deliberate dark periods on individual channels to inject exogenous variance directly into company revenue. What makes that hard is convincing leadership to absorb guaranteed short-term revenue hits purely to generate readable signal. Second, starve the platform algorithms of modeled soft conversions and bid solely against delayed, profit-validated downstream customer milestones. What makes that hard is that black-box bidding algorithms lose stability and degrade volume when forced to optimize on sparse, delayed conversion signals. Third, evaluate those spend interventions using high-frequency synthetic controls built against regional store or market baselines rather than waiting for quarterly marketing mix model refits. What makes that hard is that automated black-box algorithms constantly alter targeting rules and audience overlap across platforms mid-flight, routinely violating the counterfactual stability synthetic controls require.",
+          "first_move": "Intentionally shock spending on one channel at a time to create unnatural swings in top-line revenue.",
+          "hardest_part": "Black-box ad algorithms immediately adapt to claim credit for existing baseline demand, constantly shifting their behavior the moment you test them.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 325,
+            "candidatesTokenCount": 239,
+            "totalTokenCount": 1407,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 325
+              }
+            ],
+            "thoughtsTokenCount": 843,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "pseudocode",
+        "label": "Pseudocode",
+        "instruction": "Express the approach as short annotated pseudocode. The comments should carry the reasoning; the code should carry the structure. Around 15 lines."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "# PREMISE I'd argue with: everyone wants the attribution split. It isn't identifiable\n# without platform cooperation, and you don't need it. You need dRevenue/dSpend at\n# today's spend. Estimate the slope, abandon the decomposition.\n\nbudget.reserve(0.03..0.05)          # permanent measurement tax, not a Q3 project\n\nevery_week:\n  # 1. Many weak randomizations > one powered holdout. Perturb +/-15% spend across\n  #    geo x channel x week cells, staggered + switchback. Each read is noisy;\n  #    the meta-analysis over 50 reads is what's powered, not any single test.\n  cells = randomize(geos, channels, rotating_holdout=1/8)\n\n  # 2. Treat the platform as a co-intervener, not a treatment you control.\n  tel = log(cpm, placement_mix_proxies, pacing, delivery_shift, asset_rotation)\n  regimes = changepoint(tel)        # mid-flight optimization changes are EVENTS\n\n  # 3. Never pool across a regime break. Short local models beat long global ones.\n  slopes = hierarchical_fit(cells, pool_across=geos, within=current_regime)\n\n  # 4. Demote MMM: it's an interpolator between experiments and a prior-carrier,\n  #    not a truth source. Refit hard-constrained to the slope posteriors.\n  mmm.refit(data, priors=slopes, constrain=True)\n\n  # 5. The missing benchmark, built locally: score every model/vendor on PREDICTING\n  #    the next held-out experiment, not on fit or on a plausible-looking pie chart.\n  leaderboard.score(models, next_experiments); kill(worst)\n\n  # 6. You can't audit the black box, so control it instead: change the value signal\n  #    you feed back, geo exclusions, caps -- then measure the response. Input/output\n  #    control loop replaces reporting. Steering > explaining.\n  act(reallocate, reprice_conversion_values); observe(); repeat\n\n# WHERE THIS BREAKS, honestly: the platform re-optimizes against your perturbation,\n# so the treatment itself is non-stationary and the estimand drifts under you.\n# Geo contamination and long consideration cycles blow up small-market reads.\n# And below roughly $2-5M/yr this never gets powered at any cadence -- for those\n# advertisers the right answer is a cheap, biased, consistent rule, not a causal one.",
+          "first_move": "Carve out a permanent slice of budget for always-on spend perturbation, before building any model.",
+          "hardest_part": "The platform re-optimizes in response to your experiment, so the thing you're measuring changes while you measure it.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 947,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 2359,
+            "output_tokens_details": {
+              "thinking_tokens": 1392
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "estimand = define(\"incremental business outcome per marginal dollar, by channel and horizon\")\n# Do not attempt user-level attribution; hidden delivery makes that estimand unidentified.\noutcomes = build_first_party_ledger(orders, margin, returns, leads, consent)\n# Independent outcomes are the anchor; platform conversion counts remain diagnostics only.\nstate = snapshot(budgets, bids, objectives, creatives, eligibility, platform_versions)\n# Hidden optimizer changes cannot be fixed, but observable regime changes must be logged.\nperturbations = randomize_small_budget_changes(across=\"geo × time\", continuously=True)\n# I disagree that rare, large holdouts are the default: persistent micro-tests may pool better.\nresponses = estimate_local_lift(perturbations, outcomes, controls, interference_checks=True)\n# This identifies local policy effects, not a timeless channel contribution or creative truth.\nmodel = hierarchical_dynamic_model(responses, state, allow_drift=True, partial_pooling=True)\n# Pool weak experiments while allowing effects to move when platform behavior changes.\nvalidate(model, placebo_tests, negative_controls, pretrend_tests, rare_hard_holdouts)\n# MMM is one noisy view; accept it only where experiments and falsification tests support it.\nidentified_set = triangulate(model, mmm_variants, platform_claims, sensitivity_bounds)\n# Preserve disagreement and wide bounds instead of manufacturing a single attribution number.\nsteering = optimize_budget(identified_set, downside_constraints, exploration_budget)\n# Recommend only reversible moves; re-randomize because the platform adapts to each move.\npublish(steering, uncertainty, test_power, regime_breaks, unsupported_questions)",
+          "first_move": "I would define the exact budget decision and business outcome we need to measure.",
+          "hardest_part": "The hardest part is that each platform’s hidden optimizer reacts to our tests, creating changing and interfering treatments whose causal effects may not generalize beyond the test.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 458,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 685,
+            "output_tokens_details": {
+              "reasoning_tokens": 264
+            },
+            "total_tokens": 1143
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "# 1. Stop relying on quarterly MMM; black-box algorithms shift state weekly\\nfor cohort in continuous_micro_cohorts(window_days=14):\\n    # 2. Starve the black box of retargeting and high-intent data to expose true creation vs capture\\n    campaign.exclude_lists([crm_converters_90d, high_intent_site_visitors])\\n    \\n    # 3. Run high-frequency mini spend pulses instead of multi-week geo holds to beat power constraints\\n    applied_variance = inject_spend_perturbation(channel=pmax_adv_plus, delta=+/-0.30, cadence='48h')\\n    \\n    # 4. Watch for immediate cannibalization in zero-paid baselines (direct, organic, branded query lift)\\n    spillover = measure_baseline_co_movement(organic_conversions, direct_traffic, lag=applied_variance)\\n    \\n    # 5. Fit dynamic linear model with time-varying parameters; stationarity is an illusion\\n    latent_coefficients = state_space_filter(spend=applied_variance, outcomes=spillover, allow_drift=True)\\n    \\n    # 6. Treat platform-reported incremental yield as an adversarial upper bound, never ground truth\\n    discounted_lift = latent_coefficients - estimate_credit_theft(spillover)\\n    yield discounted_lift",
+          "first_move": "Cut all 1st-party customer lists and brand search terms out of the black-box campaign assets to see if raw conversions collapse.",
+          "hardest_part": "The platform's bidding algorithm constantly changes who it targets in real time in response to your budget tests, making the underlying system you are trying to measure unstable.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 329,
+            "candidatesTokenCount": 416,
+            "totalTokenCount": 1674,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 329
+              }
+            ],
+            "thoughtsTokenCount": 929,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "checklist",
+        "label": "A checklist",
+        "instruction": "Give a checklist someone could actually run next quarter. Each item concrete enough to be marked done or not done. Six items at most."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Reframe first: stop trying to measure \"channels.\" Under a single AI-optimized objective the channel isn't a decision you control, so its incrementality isn't an estimand you can act on. The only things you actually hold are budget level, geo footprint, target CPA/ROAS, audience exclusions, and creative/feed supply. Measure the elasticity of those levers. That reframe is also where I break with the standard advice: \"run geo tests and calibrate your MMM\" is right in spirit and wrong in operations, because it assumes one clean test and a stationary model. You need many dirty tests, continuously, and a model that expects regime changes.\n\nChecklist for next quarter:\n\n1. **Power audit, published and signed.** For every channel/line item, compute the minimum detectable effect at current spend, current conversion volume, and a realistic 4-week read. Produce a three-tier list: (a) testable alone, (b) testable only by pooling repeated tests, (c) not testable at this budget, ever. For tier (c), assign an explicit decision rule now (cap at X% of budget, hold flat, or kill) and stop pretending a number is coming. Done = finance and the channel leads have seen the list and agreed to the tier-(c) rules.\n\n2. **A standing measurement budget and an always-on geo rotation.** Get 5–10% of spend ring-fenced as a permanent measurement tax, not a one-off test ask. Build matched geo cells once, then rotate holdouts on a fixed cadence (switchback-style) so a read is always 2–4 weeks away instead of a quarterly negotiation. One big clean test loses to twenty small noisy ones you can pool. Done = first three rotations executed on schedule with pre-registered analysis.\n\n3. **Surrogate calibration to shorten the read.** Using historical experiments and observational cohorts, fit and validate a short-horizon outcome (7–14 day signal) against the long-horizon outcome you care about, with an honest error band. If the surrogate doesn't hold up out-of-sample, say so and accept slower reads rather than shipping a false shortcut. Done = documented surrogate with validated mapping, or a documented failure.\n\n4. **Regime-change telemetry.** Daily monitoring of delivery composition you can still see: CPM, impression/geo spread, new-vs-existing customer mix, conversion lag distribution, share of spend by asset group or campaign type. Set change-point alarms. Every model fit and every experiment read gets annotated with the regime window it sits in, and the MMM runs with time-varying coefficients or explicit change points rather than a stationarity assumption everyone knows is false. Done = alarms firing in a dashboard and at least one read formally invalidated or re-windowed because of them.\n\n5. **A lever-elasticity calendar instead of an attribution project.** Schedule concrete, pre-registered lever tests: budget step changes of ±20–30%, geo exclusions, target ROAS shifts, existing-customer exclusion on and off, asset-group or feed splits. Each produces a local elasticity you can act on next month. This is the only steering signal left when placement and query reporting are gone. Done = at least six lever tests run and written up with effect sizes and confidence bands.\n\n6. **An internal validation standard, applied to vendors and to yourself.** Hold out experiments from model fitting and score every model (in-house, Meridian, Robyn, vendor) on out-of-sample prediction of held-out experiment lift — coverage of the interval, not just point error. Publish the scoreboard. Any vendor unwilling to be scored this way is disqualified; that single rule resolves most of the \"different answers, no benchmark\" problem internally even though the industry hasn't resolved it externally. Done = scoreboard exists with at least two models scored on at least three held-out experiments.\n\nWhat I expect to go wrong: tier (c) will be bigger than anyone wants to admit, probably most of the long tail. The geo rotation will get interrupted by a seasonal push or a platform migration. And the reflexivity problem is real — when you cut budget in a holdout geo the algorithm re-optimizes everywhere else, so your control is contaminated and your estimate drifts toward conservative. Plan to report that bias direction explicitly rather than correct it away. I'd also deprioritize MTA entirely and treat platform-run lift studies as evidence with a known, directional bias — useful for triangulation, never as the arbiter.",
+          "first_move": "Calculate, for each line of spend, the smallest effect a four-week test could actually detect — that single table tells you what is knowable and what isn't.",
+          "hardest_part": "The system re-optimizes in response to the test itself, so the thing you are measuring changes while you measure it, and \"this channel's incrementality\" isn't even well-defined when one algorithm is reallocating across all of them.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 941,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 3122,
+            "output_tokens_details": {
+              "thinking_tokens": 1482
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "- [ ] **Define the measurable decision, not “true attribution” (weeks 1–2).** Select at most three recurring decisions—such as moving 15% of budget between paid search and social—and define the estimand, outcome window, unit of randomization, minimum detectable lift, and action threshold for each. Explicitly label placement-, query-, and creative-level causal allocation as unidentifiable with current data.\n- [ ] **Build an independent measurement spine (weeks 1–4).** Reconcile first-party orders, margin, leads, cancellations, consent status, and offline outcomes to finance totals; store immutable daily platform spend, delivery, campaign settings, optimization objectives, and change histories. Mark this done only when discrepancies are quantified and every analysis can be reproduced from versioned snapshots.\n- [ ] **Create a local validation standard before selecting a model (weeks 2–5).** Pre-register scoring rules covering recovery of known lift, interval coverage, false-positive rate, stability, and decision regret. Evaluate MMM, synthetic-control, and time-series approaches against prior experiments, A/A tests, placebo dates/outcomes, negative-control geographies, and injected synthetic effects; reject methods that cannot pass agreed thresholds. I would not make adopting Meridian, Robyn, or another vendor the starting point.\n- [ ] **Launch a portfolio of small, persistent perturbations (weeks 4–10).** Randomize feasible budget or eligibility changes across matched geographies, stores, customer cohorts, or time blocks, using several staggered tests rather than one large quarterly holdout. Log platform learning periods and spillover risks, and declare tests inconclusive when power or treatment separation is inadequate rather than forcing a lift estimate.\n- [ ] **Model platform behavior as changing treatment, not a stationary channel (weeks 6–11).** Add detected or observed regime changes—objective edits, budget shocks, product releases, reporting revisions, and delivery shifts—to a time-varying model. Compare experimental estimates, quasi-experimental estimates, and calibrated MMM outputs; report a decision range and disagreement diagnostics instead of blending them into one authoritative ROAS number.\n- [ ] **Run one governed budget decision and publish the audit trail (weeks 11–13).** Apply a pre-agreed rule to one reversible allocation change, retain a control or canary where possible, and measure realized outcomes against the forecast. Deliver a versioned evidence table showing assumptions, power, uncertainty, method disagreement, platform changes, and whether the decision rule succeeded; do not claim that this establishes granular cross-channel attribution.",
+          "first_move": "Pick one budget decision and define what evidence would actually change it.",
+          "hardest_part": "The treatment itself changes as opaque platform optimizers react to budgets, users, and each other, so neither exposure nor causal effect remains stable or fully observable.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 457,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 1110,
+            "output_tokens_details": {
+              "reasoning_tokens": 516
+            },
+            "total_tokens": 1567
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "1. Strip brand search terms and high-intent customer match lists out of automated black-box campaigns (PMax, Advantage+) via account-level brand exclusions to prevent platforms from claiming pre-existing intent. 2. Build a single warehouse table joining raw, un-modeled first-party new customer revenue (from stripe/backend, no platform pixels) with daily platform spend per channel. 3. Deploy a compulsory, un-incentivized post-purchase survey on the purchase confirmation page to establish an empirical directional ceiling on self-reported channel discovery. 4. Execute a two-week aggregate budget step-down (cut automated campaign spend by 30-40% across the board) and measure the immediate slope change in total backend new-customer volume versus pre-test run rate. 5. Calculate the Platform Over-Claim Ratio by dividing sum of all platform-reported 1-day/7-day click conversions by total actual verified new customers for the same 30-day window. 6. Replace target ROAS goals with a fixed blended Customer Acquisition Cost cap tied strictly to first-party contribution margin and the aggregate spend-shock delta.",
+          "first_move": "Strip brand search terms and existing customer lists out of automated campaigns so the algorithms cannot take credit for people already searching for you.",
+          "hardest_part": "The ad platforms quietly change their underlying targeting and auction algorithms mid-flight, making it impossible to separate a genuine lift in demand from a shift in how the platform self-allocates its bids.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 327,
+            "candidatesTokenCount": 338,
+            "totalTokenCount": 1903,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 327
+              }
+            ],
+            "thoughtsTokenCount": 1238,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "fifty-words",
+        "label": "Fifty words",
+        "instruction": "Fifty words or fewer. No preamble, no caveats. The compression is the point: keep only what you would keep if you could keep one thing."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Stop auditing the black box. Treat each platform as one opaque unit and buy permanent randomized variation: always-on staggered geo switchbacks, budget shocks on a schedule, never one-off tests. That stream feeds MMM priors continuously, so drift is measured, not assumed. Expect power failures on small channels — accept channel-level truth, abandon placement-level.",
+          "first_move": "Put every market into a rotating on/off schedule so measurement runs continuously instead of as occasional tests.",
+          "hardest_part": "The platform's optimizer reacts to your experiment, so the thing you're measuring changes while you measure it.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 945,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 351,
+            "output_tokens_details": {
+              "thinking_tokens": 129
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "I’d reject a single attribution truth. Build channel lift priors from randomized perturbations, detect optimizer regime shifts continuously, and publish decision bounds: reallocations that are defensible, ambiguous, or unsafe.",
+          "first_move": "Inventory which spend can be randomized without platform cooperation.",
+          "hardest_part": "Hidden, adaptive optimizers make causal effects nonstationary and experiments mutually contaminating.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 462,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 901,
+            "output_tokens_details": {
+              "reasoning_tokens": 808
+            },
+            "total_tokens": 1363
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Stop trying to measure channels independently. Treat black boxes as non-cooperative games: run continuous, low-amplitude spend perturbations (fractional spend pulsing) at the portfolio level, measuring total revenue velocity changes against baseline drift. You optimize for marginal net profit elasticity, entirely abandoning the illusion of granular, platform-specific causal attribution.",
+          "first_move": "Deliberately cut spend on your best-performing automated campaign by twenty percent for three days to see if company revenue moves.",
+          "hardest_part": "Ad platforms optimize by claiming existing intent, making any spend cut look disastrous internally even when incremental revenue is zero.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 330,
+            "candidatesTokenCount": 132,
+            "totalTokenCount": 1458,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 330
+              }
+            ],
+            "thoughtsTokenCount": 996,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "haiku",
+        "label": "A haiku",
+        "instruction": "Three lines, 5-7-5 syllables. A severe constraint on a serious problem: what survives the compression is what you actually think matters most."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Shake the box, don't look —\nspend steps, geo-paired, always on;\ncoarse truth beats fine lies.",
+          "first_move": "Stop asking which ad worked and start permanently varying budget up and down in matched regions, so every week produces a real experiment instead of a report.",
+          "hardest_part": "The thing being measured keeps changing itself in response to being measured, so there is no stable effect to estimate — only a moving one you must re-measure forever.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 946,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 522,
+            "output_tokens_details": {
+              "thinking_tokens": 358
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Pool many holdouts\nTrack system drift, bound true lift\nNo single truth wins",
+          "first_move": "Run small, randomized ad holdouts across comparable markets.",
+          "hardest_part": "Platforms hide exposure and change optimization, so the counterfactual never stays stable.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "input_tokens": 463,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 586,
+            "output_tokens_details": {
+              "reasoning_tokens": 516
+            },
+            "total_tokens": 1049
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Turn spend off in spikes\nwatch what breaks in total sales\ntrust only the drop",
+          "first_move": "Turn off our highest-spending automated campaign for one week to see if total revenue moves at all.",
+          "hardest_part": "The platforms constantly adjust their internal bidding and targeting logic without notice, destroying any baseline before you can measure against it.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 332,
+            "candidatesTokenCount": 81,
+            "totalTokenCount": 5115,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 332
+              }
+            ],
+            "thoughtsTokenCount": 4702,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "lullaby",
+        "label": "A lullaby",
+        "instruction": "Write it as a short lullaby: three or four gentle rhyming couplets someone could actually sing. Soft on the surface, honest underneath. The problem is still unsolved when the song ends, and the song should know it."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Hush, little budget, the platform says yes —\nit modeled your conversions; the number's a guess.\n\nWe won't get the placements, the queries, the why,\nso we'll wobble your spending and watch what goes by.\n\nThey'll rewrite the engine while both of us sleep,\nso the wobble runs always — small, random, and cheap.\n\nThe bands will stay wide and the vendors disagree;\nsleep, love — just less wrong by morning. That's all this can be.",
+          "first_move": "Start permanently jiggling spend up and down a little at random, by geo and by week, before building any model at all.",
+          "hardest_part": "The decisions people actually need to make are smaller than the noise floor of the business, so honest measurement costs real money and still returns a range, not an answer.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 970,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 1848,
+            "output_tokens_details": {
+              "thinking_tokens": 1575
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Hush now, soft dashboard, self-credit’s not proof;\nWe’ll seek marginal portfolio lift, not placement-level truth.\n\nLog outcomes server-side, each budget and date;\nPre-register small holdouts, then pool what they state.\n\nLet MMM share the signal, but never let it reign;\nScore forecasts against later tests, again and again.\n\nBuild blind common benchmarks on simulated and live ground;\nYet with hidden delivery, some causes won’t be found.",
+          "first_move": "I would first define the exact decision and lift we need to measure.",
+          "hardest_part": "Hidden delivery and adaptive optimization make fine-grained effects unidentifiable, not merely noisy.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 479,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 1621,
+            "output_tokens_details": {
+              "reasoning_tokens": 1463
+            },
+            "total_tokens": 2100
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Hush now, close the dashboard view, the models claim what isn't true. We'll starve one city, watch it fade, to glimpse the difference spending made. The black box shifts beneath our hand, like water slipping through the sand. So rest your head, the charts are blind, and truth stays somewhere left behind.",
+          "first_move": "I would turn off automated campaigns entirely in a handful of balanced markets and measure total net revenue at the bank.",
+          "hardest_part": "The platforms dynamically change who they target the moment you cut or shift budget, ensuring the baseline you are trying to measure vanishes as soon as you test it.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 347,
+            "candidatesTokenCount": 155,
+            "totalTokenCount": 1551,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 347
+              }
+            ],
+            "thoughtsTokenCount": 1049,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    }
+  ]
+}
