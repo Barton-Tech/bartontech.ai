@@ -1,0 +1,608 @@
+{
+  "date": "2026-12-05",
+  "month": "2026-12",
+  "board_month": "2026-12",
+  "board_rank": 3,
+  "generated_at": "2026-12-05T15:54:24.488Z",
+  "provenance": {
+    "prompt_version": "2026-11-02.1",
+    "samples_per_question": 3,
+    "harness_version": 1
+  },
+  "problem": {
+    "canonical_id": "agent-safe-execution",
+    "canonical_name": "Safe, Auditable Agent Execution in Martech Systems",
+    "plain": "letting AI agents act without breaking things"
+  },
+  "default_format": "three-moves",
+  "formats": [
+    {
+      "format": {
+        "id": "cmo-memo",
+        "label": "A memo to a CMO",
+        "instruction": "Write it as a short internal memo to a chief marketing officer. Plain language, no jargon they would have to look up. Around 120 words."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Memo to CMO\n\nWe should not wait for vendors to ship agent identity. I'd put a thin broker between agents and every tool: each agent gets its own credential, its own scope, and hard caps on spend and recipients. The broker logs intent and the resulting API calls, so the audit trail names the agent, not a borrowed employee.\n\nI'd sort actions by whether we can undo them, not by how risky they feel. Undoable things run free. Sends and spend we make undoable by design — delayed dispatch, small budget steps, cancel windows.\n\nOne thing I won't promise: we cannot stop a poisoned review or inbound email from steering an agent. So any agent reading outside text gets read-only rights. Separation, not detection.",
+          "first_move": "Put a broker in front of our tools so every agent has its own credential and spending limit.",
+          "hardest_part": "There is no reliable way to stop untrusted text an agent reads from changing what it does, so safety has to come from limiting what it can touch rather than from catching bad instructions.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 928,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 611,
+            "output_tokens_details": {
+              "thinking_tokens": 255
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "To: CMO\nSubject: Containing agents before trusting them\n\nI would not start with a universal agent permission layer; the underlying platforms are too inconsistent. I would start with one narrow workflow—such as adjusting paid-search budgets—and put an execution gateway between the agent and each platform. The gateway would give every agent its own identity, allow only named actions, enforce spend and audience limits, and keep an independent record of inputs, decisions, approvals, and outcomes.\n\nFirst, run in observation mode, then permit low-impact, reversible actions. Treat content the agent reads as untrusted and prevent it from changing permissions or policy. Approvals should be triggered by risk thresholds, not every action.\n\nTrue rollback is often impossible: money gets spent and messages get seen. The practical goal is containment, rapid shutdown, and tested recovery—not a claim of perfect safety.",
+          "first_move": "Choose one narrow, low-impact workflow and run the agent in observation mode behind an execution gateway.",
+          "hardest_part": "The hardest part is containing irreversible harm when platforms cannot undo sends, spend, or exposed customer data.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 467,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 444,
+            "output_tokens_details": {
+              "reasoning_tokens": 203
+            },
+            "total_tokens": 911
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Everyone says we must wait for software vendors to fix security or make humans approve every single action. Both fail: vendors move too slowly, and manual reviews erase every efficiency gain. Here is where we start: treat agents like interns with strict spending cards. We never hand them master logins. Instead, we route every action through an internal checkpoint that enforces hard financial caps, blocks mass outreach, and sanitizes incoming data before the agent reads it. We will still run into walls. You cannot unsend a message, and our safety caps will inevitably block good campaigns. We cannot fully solve this until vendors redesign their platforms, but strict containment lets us test without risking the brand.",
+          "first_move": "Route all AI commands through a central proxy that shuts off immediately if spend or audience sizes exceed a tiny preset limit.",
+          "hardest_part": "Marketing actions cannot be undone once fired, and malicious instructions can hide invisibly inside normal customer text.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 340,
+            "candidatesTokenCount": 200,
+            "totalTokenCount": 1835,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 340
+              }
+            ],
+            "thoughtsTokenCount": 1295,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "three-moves",
+        "label": "Three moves",
+        "instruction": "Give exactly three moves, in order. One sentence each, then one sentence on what makes that move hard. Nothing else."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Move 1 — Stop giving agents vendor credentials at all: put a broker in front of every martech API that mints short-lived, per-task capability tokens bound to a distinct agent identity, and make the broker the sole place where authorization, rate/spend caps, and provenance-stamped logs live, so the audit trail records the agent, the task that spawned it, and the human who delegated it rather than a borrowed seat. What makes it hard: vendor OAuth scopes are far coarser than the permissions you need, so you end up re-implementing fine-grained authz by interpreting each API's semantics, maintaining that against constant API drift, and closing the side doors (browser automation, CSV upload, webhook) that let an agent route around the broker entirely.\n\nMove 2 — Stop classifying actions by risk and classify them by reversibility, then manufacture reversibility where the platform offers none: metered budgets per irreversibility tier, mandatory canary slices, and a staged-commit holdback where the broker queues the send or the budget change for a window during which it can still be withdrawn, so the human reviews a simulated diff and a standing policy instead of rubber-stamping every call. What makes it hard: most systems of engagement expose no delayed-commit primitive so you are simulating one from outside with imperfect fidelity, the holdback window eats exactly the latency advantage that justified the agent, and second-order effects — pacing already shifted, a suppression list already consumed — do not reverse even when the API call does.\n\nMove 3 — Assume prompt injection succeeds and make it not matter: the component that reads untrusted marketing text (inbound mail, reviews, tickets, scraped pages) holds no capability tokens and can only emit schema-constrained proposals, which a separate privileged executor validates against policy and typed invariants before the broker will sign them. What makes it hard: capability still leaks through the data channel when poisoned values sit inside a well-formed proposal, the policy checks have to encode business judgment that is mostly tacit, and the split breaks the fluid read-then-act behavior that teams actually asked for — I'd rather lose that than pretend a classifier can detect injection, but it is a real product cost, not a free win.",
+          "first_move": "Put a broker in front of every martech API so the agent never holds the vendor credential.",
+          "hardest_part": "You cannot un-send a send or un-spend a budget, so safety has to come from manufactured reversibility and capped blast radius rather than rollback — on top of an injection problem that currently has no reliable defense.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 918,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 1593,
+            "output_tokens_details": {
+              "thinking_tokens": 746
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Move 1: Put every agent action behind a vendor-neutral execution gateway that issues distinct workload identities, enforces resource, action, time, spend, and blast-radius limits, and records the policy decision alongside the resulting vendor calls. What makes this move hard: Many SaaS APIs expose only borrowed human credentials, coarse scopes, and bypass paths, so the gateway cannot create true least privilege without vendor cooperation.\nMove 2: Separate untrusted-data interpretation from execution by carrying provenance and taint labels into a typed action plan that deterministic policy checks must approve before narrowly scoped connectors can run it. What makes this move hard: Prompt injection is not reliably detectable, and legitimate marketing content can influence a plan in ways that are semantically indistinguishable from an attack.\nMove 3: Roll out by consequence class using shadow mode, simulation, canaries, quotas, reconciliation, kill switches, and selective human approval only for actions whose effects cannot be bounded or compensated. What makes this move hard: Sends, spend, and external record changes are often irreversible across systems, so “rollback” is usually damage containment and compensation rather than restoration.",
+          "first_move": "Route one narrowly defined agent action through a controlled execution gateway.",
+          "hardest_part": "The hardest part is containing irreversible cross-system effects when vendors provide neither native agent identity nor transactional rollback.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 458,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 717,
+            "output_tokens_details": {
+              "reasoning_tokens": 432
+            },
+            "total_tokens": 1175
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "1. Put a proxy layer between the agent and all downstream marketing platforms to enforce hard limits on audience size, bid adjustments, and message dispatch counts. This is hard because martech APIs routinely change their payload structures and bury irreversible side-effects inside benign-looking endpoints. 2. Separate untrusted data ingestion from execution planning so that agents processing incoming emails, tickets, or reviews cannot directly emit tool commands. This is hard because sanitizing marketing data thoroughly enough to prevent prompt injection usually strips out the context the agent needs to make good decisions. 3. Swap pre-execution human approval gates for canary executions that run actions on tiny, isolated sample audiences before auto-promoting them. This is hard because external ad networks and email service providers offer no native sandbox primitives, making real spend and real sends the only true test.",
+          "first_move": "Put a proxy between the agent and all marketing tools to enforce hard spend and audience limits before any command leaves.",
+          "hardest_part": "Marketing platforms are built with irreversible side effects and no transaction rollback, so any safety layer must predict disaster before an external API call completes.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 329,
+            "candidatesTokenCount": 248,
+            "totalTokenCount": 1485,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 329
+              }
+            ],
+            "thoughtsTokenCount": 908,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "pseudocode",
+        "label": "Pseudocode",
+        "instruction": "Express the approach as short annotated pseudocode. The comments should carry the reasoning; the code should carry the structure. Around 15 lines."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "# Chokepoint first. Agents never hold vendor creds; one broker proxies every call.\n# If an agent can reach the network directly, every control below is theater.\nfor call in agent.proposed_actions(run_id):\n\n  cred = broker.mint(agent=agent_id, run=run_id, scope=minimal(call), ttl=60s)\n  # Vendor audit still shows the service account. Accept it. OUR ledger is the\n  # record of truth; vendor logs become a reconciliation source, not evidence.\n\n  taint = provenance(call.args)   # did any arg derive from inbound email/review/ticket/web?\n  # I don't believe injection gets \"detected.\" Assume it already worked.\n  # Tainted input doesn't block the call -- it drops the privilege ceiling.\n  if taint.untrusted: call = clamp(call, to=reversible_only)\n\n  risk = classify(call, axis=REVERSIBILITY)   # not sensitivity, not data class\n  # The real taxonomy: undoable (CRM field), compensable (budget -> set it back,\n  # eat the spend), irreversible (send, SMS, ad auction entry, webhook fanout).\n\n  if risk == IRREVERSIBLE:\n    diff = vendor.dry_run(call) or shadow_exec(call)  # most APIs lack this; build the simulator for your top 5 and live without the rest\n    stage(call, cohort=1%, hold=20m)                  # staged rollout IS the rollback for sends\n\n  # Approval as a BUDGET, not a per-action gate -- this is the whole bet.\n  # Per-action approval = rubber stamp = no gain. Give each agent a standing\n  # blast-radius allowance (recipients/hr, $/day, records/run); it acts freely\n  # inside it and only escalates when it tries to cross the line.\n  if budget[agent_id].would_exceed(call): escalate(human, context=diff, ledger_trail)\n  else: budget[agent_id].debit(call)\n\n  ledger.append(signed(call, cred, taint, risk, decision))  # hash-chained, pre-execution\n  execute(call, cred)\n\n# Out-of-band drift is the failure mode nobody instruments:\nreconcile(vendor.change_log, ledger) -> any_unexplained_mutation -> freeze(agent_id)",
+          "first_move": "Put a broker between the agents and every vendor API, so no agent ever holds a vendor credential directly.",
+          "hardest_part": "Sends and spend can't be undone, so safety has to be established before the action, while the data the agent reads to decide is itself attacker-controlled.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 927,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 1983,
+            "output_tokens_details": {
+              "thinking_tokens": 1062
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "attack(system):\n  actions = inventory_mutations(system)            # Start with actual side effects, especially sends, spend, deletes, and exports.\n  gateway = interpose_execution_proxy(actions)     # Do not wait for universal MCP auth; enforce policy at one chokepoint.\n  identity = mint_agent_identity(owner, purpose)   # Never let the agent appear only as the human whose token it borrowed.\n  grants = issue_capabilities(identity, ttl, limits) # Bind tools, records, channels, spend, volume, geography, and expiry.\n  request = normalize_to_typed_action(agent_output) # Free-form model text must not directly become an API mutation.\n  provenance = taint_all_external_inputs(context)  # Prompt injection is not reliably detectable; marketing content is untrusted data.\n  reject_if_instruction_from(provenance)            # Data may inform parameters but must not expand authority or alter policy.\n  risk = policy_engine(request, grants, live_state) # Evaluate cumulative blast radius, not merely each action in isolation.\n  preview = simulate_or_shadow(request)             # Vendor previews are incomplete, so record assumptions and uncertainty.\n  if risk.is_low_and_reversible: execute_canary(request) # Autonomy should expand gradually through bounded cohorts.\n  elif risk.is_irreversible_or_ambiguous: require_specific_approval(preview) # Approve the exact diff, not a vague agent goal.\n  else: deny(request)                               # Safe failure is more valuable than maximizing task completion.\n  result = execute_with_idempotency_and_deadline(request) # Retries must not duplicate sends, spend, or CRM writes.\n  verify_postconditions(result); halt_on_drift()    # API success is not proof that the intended state or audience resulted.\n  append_signed_ledger(identity, request, provenance, decision, result) # Preserve who delegated what and why.\n  compensate_when_possible(result); quarantine_when_not() # Many effects cannot roll back; containment must be explicit.\n  expand_grants_only_from_reviewed_evidence()       # I would expect vendor bypasses and novel injection paths, not a final proof of safety.",
+          "first_move": "Inventory every mutation the agent could make and mark which effects cannot be reversed.",
+          "hardest_part": "The genuinely hard part is bounding harm when untrusted data influences reasoning and downstream platforms offer neither enforceable delegation nor real rollback.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 461,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 835,
+            "output_tokens_details": {
+              "reasoning_tokens": 318
+            },
+            "total_tokens": 1296
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "# 1. Route all MCP tool calls through an egress gateway; legacy SaaS RBAC will not protect you.\ndef mediate_action(agent_context, proposed_mutation):\n    # Reject LLM-level guardrails; use runtime taint tracking on unstructured marketing context.\n    if agent_context.taint_sink.has_untrusted_ingest():\n        return route_to_isolated_simulation(proposed_mutation)\n    # Vendor APIs lack rollback; compute state deltas against a synchronized shadow graph first.\n    delta = shadow_engine.dry_run(proposed_mutation)\n    # Deterministic blast-radius circuit breaker: limits spend velocity, send count, and audience churn.\n    lease = velocity_envelope.acquire_rate_lease(agent_context.agent_id, delta)\n    if not lease.granted:\n        return halt_and_quarantine(agent_context, violation=lease.breach_reason)\n    # Replace shared human OAuth with an ephemeral, single-mutation delegated token.\n    ephemeral_creds = auth_broker.mint_ephemeral_token(agent_context.agent_id, delta.fingerprint)\n    # Execute via out-of-band proxy, logging cryptographic causal lineage for auditing.\n    return egress_proxy.dispatch_and_record_lineage(ephemeral_creds, proposed_mutation, delta)",
+          "first_move": "Build an intercepting proxy between the agent and existing marketing APIs to log and simulate every outgoing write request without actually executing it.",
+          "hardest_part": "Marketing operations produce irreversible real-world side effects—like sent emails and spent ad budgets—triggered by external inputs that cannot be completely protected against prompt injection.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 333,
+            "candidatesTokenCount": 375,
+            "totalTokenCount": 6375,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 333
+              }
+            ],
+            "thoughtsTokenCount": 5667,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "checklist",
+        "label": "A checklist",
+        "instruction": "Give a checklist someone could actually run next quarter. Each item concrete enough to be marked done or not done. Six items at most."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Premise I'd push back on first: the goal is not to make agents safe to act, it's to shrink the set of actions that are simultaneously irreversible and wide. Guardrails are how you lose; containment and reversibility engineering is how you win. And stop waiting for vendors to ship per-agent identity — they won't this year. Own the credential yourself.\n\n1. ACTION INVENTORY WITH REVERSIBILITY CLASS. Enumerate every action your connectors/MCP servers expose in prod. For each: reversible (audience edit, CRM field), compensable (budget change — you can set it back but the spend is gone), or irreversible (send, SMS, ad delivery, suppression-list write, anything hitting a human inbox). Attach a blast-radius unit to each (dollars, recipients, records mutated). DONE = a signed table covering 100% of prod-exposed actions, with the irreversible ones explicitly named and counted. Expect this list to be 3x longer than anyone guessed and expect ~20% of actions to be unclassifiable because the vendor API has no read-before-write.\n\n2. EGRESS BROKER: AGENTS NEVER HOLD VENDOR CREDENTIALS. Every call goes through a proxy you run that holds the OAuth tokens, mints a per-agent-per-run identity, accepts only a typed action schema (not arbitrary API passthrough), and logs. This is a shim over coarse vendor scopes, not real least privilege — say that out loud — but it moves the enforcement point to somewhere you control. DONE = credential scan shows zero vendor tokens in any agent runtime, and all MCP traffic resolves through the broker.\n\n3. CAPS AS COUNTERS, FAIL-CLOSED. In the broker: per agent, per run, per rolling hour — dollar ceiling, recipient ceiling, records-mutated ceiling, and a global kill switch. Not policy documents; decrementing counters that hard-refuse. DONE = a scheduled red-team run deliberately breaches each cap type and is stopped, with the refusal in the log.\n\n4. UNTRUSTED-DATA CHANNEL SEPARATION. Anything the agent reads from the world — inbound email, reviews, tickets, scraped pages, form fills — is tagged untrusted at ingest and can never supply an action parameter directly. It passes through typed extractors with enums/allowlists; free text never becomes a tool argument. Build an injection corpus (100+ payloads seeded into your real channels) and run it in CI. DONE = corpus exists, runs weekly, pass rate is published. Do not target 100% — you won't get it. The control that saves you is item 3, not this one; this one just lowers the rate.\n\n5. DELAYED COMMIT AND CANARY INSTEAD OF PER-ACTION APPROVAL. Rubber-stamp gates are worse than nothing because they launder responsibility. Replace them: irreversible actions stage in a hold queue for N minutes with an abort; sends go to a seed/1% cell with auto-abort on bounce, complaint, or unsubscribe anomaly before the main push. DONE = at least two real high-volume workflows running with zero per-action human approval, and an abort that has been fired in production at least once (fire it on purpose if you must).\n\n6. REPLAYABLE CAUSAL CHAIN, STORED ON YOUR SIDE. Vendor audit logs will say 'service account' forever. Your broker log links: agent identity, prompt + model version, every input read with a provenance hash, the tool call, the before/after diff, the cap state at the time. Monthly drill: pick a random action, answer 'why did this happen and what did it read' in under five minutes. Also track approval-override rate — any gate where humans change <5% of actions gets auto-promoted out of the gate. DONE = two drills passed, override rates reported, at least one theater gate retired.\n\nWhat I expect to go wrong: vendor APIs lacking idempotency keys will make retries double-spend; webhooks are lossy so your before/after diffs will drift from vendor truth; third-party MCP servers you don't control will be the hole in the broker; and the biggest risk isn't dollars at all — it's a brand-damaging send that no dollar cap would have caught. Recipient caps matter more than spend caps and most teams get this backwards.",
+          "first_move": "List every action an agent can currently take in our stack and mark which ones can actually be undone.",
+          "hardest_part": "You cannot unsend a send, so the real work is redesigning workflows so that few actions are both irreversible and large — no permission model fixes that.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 921,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 3244,
+            "output_tokens_details": {
+              "thinking_tokens": 1676
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "- [ ] **Choose one narrow, mostly reversible workflow.** Inventory every read/write action it requires and label each as reversible, compensatable, or irreversible. Define per-action limits for spend, record count, audience size, frequency, and affected brands/accounts. **Done when:** the workflow has an owner-approved action registry and irreversible actions such as final campaign sends remain excluded.\n- [ ] **Put an execution gateway in front of every write.** Give each agent a unique workload identity and short-lived credentials; block direct SaaS access; enforce allowlisted tools, resources, environments, time windows, and limits at execution time. Where SaaS scopes are too broad, isolate the agent with dedicated accounts and resources. **Done when:** integration tests prove the agent cannot bypass the gateway or exceed each limit.\n- [ ] **Create an independent action ledger.** Record the agent/version, initiating human or job, input provenance, policy decision, tool and connector version, exact request/response, pre/post state, and correlation ID in append-only storage. Do not rely on the vendor’s human-attributed audit log. **Done when:** an operator can reconstruct and attribute every attempted mutation from one query.\n- [ ] **Treat marketing content as hostile data, not instructions.** Separate planning from execution; pass typed action objects rather than free-form commands; mark email, ticket, review, webpage, and CRM text as untrusted; prevent that content from selecting tools, expanding authority, or changing policy. **Done when:** a red-team suite of prompt-injection and confused-deputy cases produces no unauthorized writes.\n- [ ] **Engineer containment instead of pretending rollback exists.** Add idempotency keys, state preconditions, rate limits, cumulative budget/blast-radius counters, staged drafts, canaries, and a kill switch. Define compensating actions where possible and explicitly document actions—such as sends and auction spend—that cannot be undone. **Done when:** a drill stops execution within the agreed interval and reconciles every partial action.\n- [ ] **Run shadow mode, then a bounded canary.** Compare proposed actions with human decisions first; then enable writes for one tenant or campaign under small caps, with independent reconciliation and alerts for policy denials, unexpected mutations, and outcome drift. Avoid approval on every call—it becomes rubber-stamping; require it only when crossing a defined risk boundary. **Done when:** the review board has measured evidence and a go/no-go decision, not a claim of general agent safety.",
+          "first_move": "Choose one reversible workflow and enumerate every action the agent could take.",
+          "hardest_part": "The hardest part is containing irreversible side effects when vendor APIs expose broad authority and incomplete state, not generating better agent reasoning.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 460,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 1018,
+            "output_tokens_details": {
+              "reasoning_tokens": 445
+            },
+            "total_tokens": 1478
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "1. Audit every API endpoint your agents target and categorize them into reversible actions (creating drafts, setting tags, staging campaigns) versus irreversible actions (sending emails, publishing budget updates, deleting audiences). 2. Deploy an egress proxy between the agent and your Martech APIs that strips direct service keys and blocks any write request to an irreversible endpoint. 3. Enforce hard blast-radius caps inside the proxy that automatically reject any payload touching more than 100 CRM records or adjusting ad spend by more than 5%. 4. Split your architecture into two air-gapped runtimes: an unprivileged agent that reads untrusted text (reviews, emails, landing pages) and a schema-only agent that writes to tools without raw context visibility. 5. Provision dedicated, machine-specific service accounts for each agent workflow rather than sharing human OAuth tokens, capturing the specific prompt-run ID in every outgoing API header. 6. Execute a four-week shadow-mode trial where the agent posts intended changes to an internal queue and measure the operational rejection rate before granting write permissions.",
+          "first_move": "Place an egress proxy between your agent and all marketing APIs to block any request that modifies live spend or triggers external communications.",
+          "hardest_part": "Marketing platforms treat real-world actions like ad spend and message sends as immediately irreversible, so safety must be fully guaranteed prior to execution rather than handled through rollback.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 331,
+            "candidatesTokenCount": 311,
+            "totalTokenCount": 2390,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 331
+              }
+            ],
+            "thoughtsTokenCount": 1748,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "fifty-words",
+        "label": "Fifty words",
+        "instruction": "Fifty words or fewer. No preamble, no caveats. The compression is the point: keep only what you would keep if you could keep one thing."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Stop asking SaaS vendors for per-agent identity. Put a proxy between agent and API: every call carries a capability token with spend, blast-radius, and time budgets. Classify by reversibility, not risk — reversible actions run free, irreversible ones buy a delay window where humans veto rather than approve. Injection: untrusted-read taints the token.",
+          "first_move": "Inventory every action in our stack by whether it can actually be undone, and how fast.",
+          "hardest_part": "Sends and spend are irreversible, so safety has to come from delay and budget caps, not rollback — and delay is exactly what marketers bought the agent to avoid.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 925,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 335,
+            "output_tokens_details": {
+              "thinking_tokens": 109
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Build an execution broker: agents never hold SaaS credentials; they request typed, short-lived, policy-checked capabilities. Shadow-run one workflow, then add provenance, idempotency, spend/audience limits, canaries, and explicit gates for irreversible actions.",
+          "first_move": "Shadow-run one budget-change workflow before permitting writes.",
+          "hardest_part": "Irreversible cross-system effects: vendors expose inconsistent semantics and no rollback.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 465,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 618,
+            "output_tokens_details": {
+              "reasoning_tokens": 516
+            },
+            "total_tokens": 1083
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Stop giving agents direct API access. Treat agents as untrusted proposers generating structured intent payloads, never executors. Route intents to an air-gapped proxy that simulates state and strictly enforces blast-radius limits on budgets and audience sizes. Assume prompt injection succeeds; enforce safety solely at the gateway contract.",
+          "first_move": "Put a proxy between the agent and one ad platform to strictly cap daily budget changes.",
+          "hardest_part": "Marketing actions trigger immediate, irreversible real-world side effects that no software proxy can roll back.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 334,
+            "candidatesTokenCount": 130,
+            "totalTokenCount": 1182,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 334
+              }
+            ],
+            "thoughtsTokenCount": 718,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "haiku",
+        "label": "A haiku",
+        "instruction": "Three lines, 5-7-5 syllables. A severe constraint on a serious problem: what survives the compression is what you actually think matters most."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Scope the blast, not clicks —\ngate the point of no return;\nledger signs each spend.",
+          "first_move": "Sort every action the agent could take by one question: if it goes wrong, can I undo it, and what does it cost me per minute I don't notice?",
+          "hardest_part": "An agent that reads marketing data cannot distinguish instruction from content, so you have to design as if the agent is already compromised — which means the control has to live outside the model, in a broker that holds its own credentials, caps, and kill switch, not in the vendor's permission UI that assumes a human seat.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 926,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 1119,
+            "output_tokens_details": {
+              "thinking_tokens": 918
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Shadow actions first\nEach agent gets narrow keys\nSome sends won’t roll back",
+          "first_move": "I would shadow actions first.",
+          "hardest_part": "Irreversible sends and spend make true rollback impossible.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 466,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 575,
+            "output_tokens_details": {
+              "reasoning_tokens": 516
+            },
+            "total_tokens": 1041
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Gate each write in code / Hard caps on state, cash, and reach / Trust no prompt inside",
+          "first_move": "Place an independent proxy in front of marketing APIs to strictly enforce daily limits on spend and recipient volume.",
+          "hardest_part": "Real-world marketing actions permanently alter external human state and cannot be undone with a transactional rollback.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 336,
+            "candidatesTokenCount": 94,
+            "totalTokenCount": 1953,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 336
+              }
+            ],
+            "thoughtsTokenCount": 1523,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "lullaby",
+        "label": "A lullaby",
+        "instruction": "Write it as a short lullaby: three or four gentle rhyming couplets someone could actually sing. Soft on the surface, honest underneath. The problem is still unsolved when the song ends, and the song should know it."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Hush now, little agent, your key is your own —\none task, one hour, one budget on loan.\n\nThe gateway will mirror each change you would make,\nand show me the diff before anything breaks.\n\nWhatever you read is a stranger's soft lie:\nit may ask, it can't widen the scope you stand by.\n\nBut a send that is sent can't be unsent, my dear,\nso we meter the blast, sleep light, and steer.\n\n(The obvious cure — a human to bless every call —\nis a rubber stamp humming, and no cure at all.)",
+          "first_move": "Put a proxy in front of every write path, so no agent ever touches a vendor API with a human's credentials.",
+          "hardest_part": "Some martech actions are physically irreversible, so safety can't come from rollback or review — it has to come from shrinking what an agent could possibly do before it does it, against inputs you can never fully trust.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 950,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 867,
+            "output_tokens_details": {
+              "thinking_tokens": 551
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Hush, start with one narrow flow behind an enforcing gate,\nNot a grand permission standard entrusted to fate.\n\nGive each agent signed identity, with time and spend kept small,\nThen shadow, simulate, and canary each tool call.\n\nTreat every fetched word as hostile; trace its source in sight,\nAnd seal intent, approvals, and outcomes in a log no hand can write.\n\nFor sends that won’t come home, stage release and rehearse;\nWe may learn to bound the danger, but cannot make it reverse.",
+          "first_move": "Put one low-risk workflow into shadow mode behind an enforcement proxy.",
+          "hardest_part": "The hardest part is containing irreversible actions when compromised context can make a fully authorized action harmful.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 482,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 653,
+            "output_tokens_details": {
+              "reasoning_tokens": 483
+            },
+            "total_tokens": 1135
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Hush now, darling, close your eyes and drop the borrowed key, we dressed a phantom in our clothes to let it wander free. Sleep beneath a fragile cap that cannot hold the spend, while poison hides in quiet notes an inbox chose to send. No sleepy hand can pull back mail once whispered to the night, so rubber stamps approve the dark before the morning light. Rest your head, the locks are thin and made of shifting sand, the waking world will break in ways no dreamer can unhand.",
+          "first_move": "I would place agents behind an external proxy that intercepts their tool calls and enforces hard rate and spend limits before requests ever touch downstream platforms.",
+          "hardest_part": "Marketing acts directly on the external world, meaning irreversible side effects like sent emails and ad spend cannot be rolled back when an agent misbehaves.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 351,
+            "candidatesTokenCount": 192,
+            "totalTokenCount": 1369,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 351
+              }
+            ],
+            "thoughtsTokenCount": 826,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    }
+  ]
+}
