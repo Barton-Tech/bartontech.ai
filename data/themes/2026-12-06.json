@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-06",
+  "generated_at": "2026-12-06T15:56:20.168Z",
+  "provenance": {
+    "prompt_version": "2026-11-02.1",
+    "samples_per_question": 3,
+    "harness_version": 1,
+    "model": "claude-opus-5"
+  },
+  "window": {
+    "from": "2026-06-06",
+    "to": "2026-12-06",
+    "months": 6
+  },
+  "based_on": {
+    "boards": [
+      "2026-08",
+      "2026-09",
+      "2026-10",
+      "2026-11",
+      "2026-12"
+    ],
+    "solution_days": 110
+  },
+  "model": "claude-opus-5",
+  "usage": {
+    "input_tokens": 40376,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1658,
+    "output_tokens_details": {
+      "thinking_tokens": 290
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "themes": [
+    {
+      "name": "No Ground Truth to Measure Against",
+      "plain": "Most of these problems have no answer key. Nobody can confirm who is the same person, which ad caused a sale, which visitor was a machine, or what an AI assistant will say next time, so the models start by building one small set of verified cases and grading everything else against it.",
+      "evidence": "On answer engine optimization the models log repeated prompts because answers drift and there is no stable baseline; on cross-channel identity resolution they build consented truth panels; on agentic traffic today all three hunt for confirmed agent sessions in checkout and payment logs; on incrementality they run standing geo holdouts to make their own evidence.",
+      "problem_ids": [
+        "aeo",
+        "identity-resolution-decay",
+        "agent-traffic-identification",
+        "cross-channel-incrementality",
+        "b2b-buying-group-signal-loss",
+        "generative-ad-supply-integrity",
+        "synthetic-ad-inventory-quality"
+      ],
+      "trend": "steady"
+    },
+    {
+      "name": "Incentives Before Standards",
+      "plain": "Many of these problems stall because whoever holds the answer gains nothing by sharing it, and no one can force them. So the models try to make honesty pay better than hiding, or stop waiting and work with what they already own.",
+      "evidence": "On agentic traffic the models say bots gain by looking human and build fast lanes or discounts to make declaring worth it; on incrementality they note platforms control both the treatment and the evidence; on journey orchestration channel owners are paid to keep sending; on machine-generated ad inventory the market profits from cheap fake volume.",
+      "problem_ids": [
+        "agent-traffic-identification",
+        "cross-channel-incrementality",
+        "cross-channel-journey-orchestration",
+        "synthetic-ad-inventory-quality",
+        "generative-ad-supply-integrity",
+        "consent-enforcement-downstream"
+      ],
+      "trend": "rising"
+    },
+    {
+      "name": "Chokepoint Before Trust",
+      "plain": "When the models cannot trust who is acting or what happens next, they build one door they own and force every action through it. A sent email, a spent dollar, or an exported file cannot be called back, so the only real control happens before the action leaves.",
+      "evidence": "On safe agent execution all three route every write through a proxy or gateway with spend and audience caps because sends and spend cannot be rolled back; on downstream consent they funnel every data exit through a single checkpoint; on journey orchestration they build one shared contact ledger with the power to say no.",
+      "problem_ids": [
+        "agent-safe-execution",
+        "consent-enforcement-downstream",
+        "cross-channel-journey-orchestration",
+        "semantic-context-layer"
+      ],
+      "trend": "steady"
+    },
+    {
+      "name": "Judgment That Won't Compile",
+      "plain": "The hardest calls are about meaning and worth, not data: whether an image next to a headline implies a promise, whether evidence really backs a claim, what the word customer means, what a message is worth. No formula settles these, because the disagreement usually has money attached.",
+      "evidence": "On generative content governance the models say implied claims and combinations of approved claims defeat any checker; on the semantic context layer they call conflicting definitions of customer a political truce between departments; on journey orchestration they say no objective function can be politically neutral.",
+      "problem_ids": [
+        "genai-content-governance",
+        "semantic-context-layer",
+        "cross-channel-journey-orchestration",
+        "synthetic-ad-inventory-quality"
+      ],
+      "trend": "steady"
+    },
+    {
+      "name": "Nobody Can Verify Downstream",
+      "plain": "Once data, a dollar, or a message leaves your own systems, you cannot see inside the partner, ad platform, or trained model that now holds it. The best on offer is watching from outside with planted test records, short-lived lists, and contracts.",
+      "evidence": "On downstream consent and deletion the models plant canary profiles, expire uploaded audiences, and admit a trained model cannot unlearn one person; on safe agent execution they note vendors expose neither agent identity nor rollback; on identity resolution they say errors inside closed platforms stay invisible.",
+      "problem_ids": [
+        "consent-enforcement-downstream",
+        "agent-safe-execution",
+        "identity-resolution-decay",
+        "cross-channel-incrementality"
+      ],
+      "trend": "steady"
+    }
+  ]
+}

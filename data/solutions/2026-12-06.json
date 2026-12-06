@@ -1,0 +1,608 @@
+{
+  "date": "2026-12-06",
+  "month": "2026-12",
+  "board_month": "2026-12",
+  "board_rank": 4,
+  "generated_at": "2026-12-06T15:55:58.509Z",
+  "provenance": {
+    "prompt_version": "2026-11-02.1",
+    "samples_per_question": 3,
+    "harness_version": 1
+  },
+  "problem": {
+    "canonical_id": "agent-traffic-identification",
+    "canonical_name": "Distinguishing and Governing Agentic Traffic",
+    "plain": "telling AI agents apart from real people"
+  },
+  "default_format": "pseudocode",
+  "formats": [
+    {
+      "format": {
+        "id": "cmo-memo",
+        "label": "A memo to a CMO",
+        "instruction": "Write it as a short internal memo to a chief marketing officer. Plain language, no jargon they would have to look up. Around 120 words."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Memo — Agentic traffic\n\nI don't think we win by detecting agents. Spoofing beats fingerprinting, and every detector we build gets stale in a quarter. I'd rather make declaring yourself the easier path.\n\nStart by building a clean machine lane: a fast, structured endpoint with real prices, stock, returns and policy terms, available to any agent that identifies itself and names the user it acts for. Good agents will use it because it's cheaper than scraping us. That declaration becomes our signal — not a guess.\n\nThen keep agent sessions in a separate ledger. Don't force them into the human funnel; we'll corrupt both.\n\nExpect trouble: agents that lie to get the good lane, no clear legal answer on whether a user's consent travels with their agent, and our own bot vendor blocking buyers. I'd start with one category and measure honestly.",
+          "first_move": "Stand up a clean, fast data feed for agents that identify themselves, and see who shows up.",
+          "hardest_part": "We have no way to verify that an agent claiming to act for a specific person actually has that person's permission, so any identity it declares is trust, not proof.",
+          "confidence": "low",
+          "usage": {
+            "input_tokens": 967,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 631,
+            "output_tokens_details": {
+              "thinking_tokens": 236
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "To: CMO\n\nSubject: Starting point for agentic traffic\n\nI would not start by trying to detect agents from behavior; that becomes another bot-detection race and will misclassify people. I would start with a small group of commerce, identity, and agent partners and test a signed declaration containing the acting service, user authorization, allowed purposes, consent choices, and expiry. Traffic would be governed as declared agent, suspected automation, or unknown—not falsely labeled human.\n\nWe should keep agent activity separate in analytics, never count an agent-fetched ad as a human impression, and test attribution as “agent-assisted” rather than forcing existing touchpoint models. Pricing should not vary by classification until policy and legal review establish fair rules. This will only work if agents gain something from declaring themselves, such as stable access or faster checkout. Spoofing, delegation chains, revocation, and adoption will remain unresolved.",
+          "first_move": "Recruit a few trusted agent and commerce partners to create labeled test traffic.",
+          "hardest_part": "The hardest part is creating incentives for legitimate agents to identify themselves while preventing bad actors from borrowing that trust.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 486,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 487,
+            "output_tokens_details": {
+              "reasoning_tokens": 240
+            },
+            "total_tokens": 973
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "The industry is trying to solve this with smarter bot detectors. That is a dead end. Detection is an arms race we will lose, and blocking agents means turning away paying customers. Instead of trying to sniff out agents on standard web pages, we should build a separate, structured front door. We can offer commercial AI assistants a lightweight API that grants faster checkout and clean product feeds, on the strict condition that they pass signed credentials stating user identity and consent. We will not catch rogue agents this way, but legitimate assistants will take the faster, official route. We solve identification through economic incentives rather than surveillance.",
+          "first_move": "Interview the product teams building the leading shopping assistants to see what technical perks would persuade them to self-identify.",
+          "hardest_part": "Agents have an active incentive to hide their identity whenever revealing it risks higher prices, aggressive targeting, or blocked requests.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 357,
+            "candidatesTokenCount": 200,
+            "totalTokenCount": 1406,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 357
+              }
+            ],
+            "thoughtsTokenCount": 849,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "three-moves",
+        "label": "Three moves",
+        "instruction": "Give exactly three moves, in order. One sentence each, then one sentence on what makes that move hard. Nothing else."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Move 1 — Stop trying to classify and start manufacturing ground truth: run the actual agents (ChatGPT Operator, Gemini, Perplexity, Claude, the open-source browser-use stacks) against my own properties on a schedule, capture full request/render/timing telemetry, and back-label historical sessions that ended in an ACP/AP2-style mandated checkout, because the payment authorization is the only moment where agency is cryptographically asserted. What makes it hard: that labeled set is biased toward converters and toward agents that run in someone else's cloud, while the fastest-growing category is a real Chrome profile on a real residential IP being driven locally, which is network-indistinguishable from the user and will stay that way.\nMove 2 — Build a declared-agent lane that is genuinely better than scraping — clean structured product, price, inventory, policy and promo endpoints, higher rate limits, no interstitials, stable schemas — and make it conditional on presenting a signed assertion of principal plus permission scope, so declaring is cheaper than spoofing rather than merely more honest. What makes it hard: I control the carrot but not the demand, and the four or five companies whose agents matter have no commercial reason to identify their user to me; unilateral adoption gets me a well-documented API that nobody calls, so this only works as a consortium play, which brings its own standards-body timeline and antitrust caution.\nMove 3 — Re-key consent and attribution to the principal and the authorization rather than to the session: maintain a separate agent ledger where the touchpoint is \"which surface did the agent read when it formed its shortlist,\" treat agent sessions as non-personalizable and non-billable-as-impression by default, and reconcile to the human's identity only at mandate time. What makes it hard: this is a legal question wearing a technical costume — no regulator has yet said whether a delegated agent inherits the user's opt-in, and no verification vendor will certify an impression nobody's eyes saw, so I'm making a defensible internal policy choice in advance of a rule that may later contradict it.",
+          "first_move": "Point our own AI agents at our own site and record exactly what they look like, so we have real examples instead of guesses.",
+          "hardest_part": "The signal we need has to be volunteered by parties with no incentive to volunteer it, and locally-driven agents in a real browser are physically indistinguishable from the human whose machine they are running on.",
+          "confidence": "low",
+          "usage": {
+            "input_tokens": 957,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 1604,
+            "output_tokens_details": {
+              "thinking_tokens": 798
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Move 1: I would not start with a universal classifier; I would instrument consenting publishers, merchants, and controlled agents to create a shared ground-truth corpus and quantify declared, suspected, hybrid, and unknown traffic separately. What makes this hard is that the sample will be biased toward cooperative agents while the most consequential traffic may remain deliberately indistinguishable.\nMove 2: I would prototype a signed, short-lived delegation envelope carrying agent identity, user authorization, purpose, consent state, and touchpoint provenance, then test how it maps to TCF, GPC, ACP, and AP2 rather than proposing another complete standard. What makes this hard is aligning incentives without turning delegation into a persistent cross-site identifier or a new spoofable consent token.\nMove 3: I would build governance around confidence tiers, giving declared agents explicit service policies, treating uncertain traffic conservatively, and withholding human-view attribution unless independently evidenced. What makes this hard is that merchants, agents, advertisers, and users benefit from different classifications, so any routing, pricing, or attribution rule will invite gaming and may create discrimination or competition concerns.",
+          "first_move": "Instrument cooperative agents and commerce sites to build labeled traffic before attempting broad classification.",
+          "hardest_part": "The core difficulty is creating trustworthy signals when participants have conflicting incentives to reveal, hide, or misstate agency.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 477,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 732,
+            "output_tokens_details": {
+              "reasoning_tokens": 445
+            },
+            "total_tokens": 1209
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "1. Expose high-speed structured endpoints that reward agents with better catalog access only if they declare themselves via signed tokens. What makes this hard is that agent builders prefer human disguise to avoid rate limits, dynamic price markups, and site blocks. 2. Fork analytics and measurement into separate tracks for human attention and machine transactions rather than patching web sessions. What makes this hard is that digital ad contracts and revenue models are legally bound to human eyeball verification, meaning honest reporting directly shrinks sellable inventory. 3. Form bilateral verification compacts with the few major AI platform vendors rather than waiting for universal industry consensus. What makes this hard is that bilateral deals inevitably centralize power with the largest tech monopolies while leaving the long tail of open-source agents unregulated.",
+          "first_move": "I would build fast, structured data endpoints that reward agents for using a verified key instead of trying to spot disguised bots.",
+          "hardest_part": "Agents have every financial and operational incentive to pose as humans to evade scraping blocks, rate limits, and agent-specific pricing.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 346,
+            "candidatesTokenCount": 236,
+            "totalTokenCount": 2390,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 346
+              }
+            ],
+            "thoughtsTokenCount": 1808,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "pseudocode",
+        "label": "Pseudocode",
+        "instruction": "Express the approach as short annotated pseudocode. The comments should carry the reasoning; the code should carry the structure. Around 15 lines."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "```\n# Premise I'd argue with: the industry frames this as a detection problem. It's an incentive problem.\n# Detection of an adversary who benefits from hiding is a losing arms race. Make declaring cheaper than hiding.\n\nserve('/.well-known/agent-interface'):   # structured catalog, price, stock, return policy, as data not DOM\n    require(http_message_signature)      # Web Bot Auth-style key; the ONLY identity signal worth trusting\n    # honest agents take this deal because parsing your page is expensive and lossy. Identity falls out as a side effect.\n\non_request(r):\n    label = verified(r) ? DECLARED(agent_id, principal_hash, scopes) : infer(r)   # two populations, never merged\n\ninfer(r):  # probabilistic forever. Do not let a threshold turn it into a boolean for downstream systems.\n    features = [honeypot_dom_hits, timing_entropy, render_fidelity, nav_graph_shape, TLS/H2 fingerprint]\n    labels   = run_our_own_agent_fleet_against_our_own_site() + partner_cosigned_traffic()\n    # that's the only ground truth available. It's weak, it's biased toward cooperative agents, and it drifts\n    # every time a frontier model ships. Retrain in weeks, not quarters, and publish the error rate internally.\n\nconsent(label):\n    if DECLARED and token.carries_signed_principal_consent: apply it   # delegated, scoped, revocable\n    else: NO_CONSENT                     # a bot cannot consent; inherited consent is a legal fiction. Don't build on it.\n    # consequence: agent traffic is contextual-only. I think that's correct, not a loss — agents want facts, not a hero banner.\n\ndecide_serve(r):  price_and_throttle_on(cost_to_serve, expected_outcome_value)   # NOT on identity\n    # decouples the commercial decision from the unsolved classification one. You can act today without solving it.\n\nmeasure():  # stop modelling agent visits as funnels; the funnel collapsed into one retrieval step\n    track share_of_consideration via our own probe panel of buying questions, run against each agent weekly\n    report_with_confidence_bands()       # a point estimate of 'agent traffic %' is a lie told with a number\n```",
+          "first_move": "Ship a signed, structured data endpoint for agents and start logging exactly who signs into it.",
+          "hardest_part": "The agents you most need to identify are precisely the ones with no incentive to identify themselves, so no detection method survives contact with that incentive — and there is no ground-truth label set to tell you how badly you're failing.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 966,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 2426,
+            "output_tokens_details": {
+              "thinking_tokens": 1495
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "scope := separate(actor_type, user_authority, consent, provenance)  // “Agent or human?” is not one question.\nprinciple := never_infer_identity_from_traffic()                       // IPs, fingerprints, and user agents are weak evidence.\nschema := define_signed_claims(principal, agent, purpose, scopes, expiry) // Minimize claims; avoid creating a universal tracking ID.\nconsent := map_existing_choices_to_scopes(schema)                     // Delegation cannot silently override opt-outs or legal duties.\nissuer_registry := govern_trusted_issuers(revocation, audits, liability) // Signatures help only if someone is accountable for misuse.\nrequest := require_nonce_and_signed_attestation()                     // Bind authority to this merchant, action, and time; limit replay.\nstatus := verify(request, issuer_registry)                            // Return verified, invalid, or unknown—not a guessed probability.\npolicy[unknown] := allow_low_risk_without_personalization()           // Unknown should degrade safely, not equal fraud or human.\npolicy[verified] := authorize_only(request.scopes)                    // Serving, personalization, purchase, and pricing need separate grants.\nprovenance := append_signed_touchpoints(with_user_controls=true)      // Preserve evidence without pretending the agent “viewed” an ad.\nattribution := report(agent_assisted, sources, uncertainty)           // Do not force agent journeys into last-click human metrics.\nground_truth := recruit_opt_in_agents_and_merchants()                 // A controlled cohort creates labels; passive analytics cannot.\nmeasure := compare(attested, observed, outcomes, false_blocks)        // Detection remains useful for abuse, not as identity proof.\nred_team := test(spoofing, replay, delegation_chains, correlation)     // Privacy leakage and stolen authority are central failure modes.\npilot_then_standardize()                                              // Adoption incentives and governance must be proven before protocol expansion.",
+          "first_move": "I would first run a small opt-in pilot with a few agent providers and merchants to create trustworthy labeled traffic.",
+          "hardest_part": "The hardest part is aligning agents, merchants, identity providers, and regulators on accountable delegation without creating a new cross-site surveillance identifier.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 480,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 708,
+            "output_tokens_details": {
+              "reasoning_tokens": 241
+            },
+            "total_tokens": 1188
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "// Obvious answer is heuristic bot-detection; this fails because commercial agents are incentivized to simulate human jitter to avoid worse pricing or blocking.\n// Instead, treat this as an economic game: make voluntary declaration strictly faster and cheaper than browser emulation.\ndef route_request(req):\n    # 1. Offer an authenticated agent fast-lane: signed ephemeral token linking delegated user consent to session.\n    if agent_token := req.headers.get('Agent-Delegation'):\n        if verify_agent_token(agent_token):\n            record_agent_attribution(req, agent_token.declared_touchpoint)\n            return serve_tokenized_structured_payload(req) # Zero ad overhead, fast machine checkout\n    \n    # 2. Undeclared traffic: do not block (it may be a paying customer's agent), but quarantine downstream analytics.\n    signal = evaluate_interaction_physics(req) # DOM rendering necessity, focus-events, impossible read-latencies\n    if signal.synthetic_likelihood > THRESHOLD:\n        strip_attribution_and_ad_impressions(req) # Stop reporting fake human eyeball metrics to ad networks\n        return serve_standard_html(req) # Allow conversion to complete without polluting human funnel\n    \n    # 3. Build missing ground truth: backfill labels using post-purchase user confirmations.\n    return serve_standard_html_with_ground_truth_logging(req)",
+          "first_move": "Audit checkout logs for transactions completed with zero ad pixel fires or impossibly fast funnel times to measure existing undeclared agent volume.",
+          "hardest_part": "Commercial agents have an active incentive to spoof human behavior as long as websites treat human eyeballs as more valuable or privileged than synthetic shoppers.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 350,
+            "candidatesTokenCount": 404,
+            "totalTokenCount": 1956,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 350
+              }
+            ],
+            "thoughtsTokenCount": 1202,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "checklist",
+        "label": "A checklist",
+        "instruction": "Give a checklist someone could actually run next quarter. Each item concrete enough to be marked done or not done. Six items at most."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Framing first, because it changes the checklist: there are two populations, not one. Agents that want to be identified (Operator, Comet, Perplexity, retailer-partnered shopping agents, anything carrying a payment mandate) and agents that don't. The first group is solvable now with cryptographic self-identification. The second is a fraud problem and always will be — it is an arms race you manage, not a standard you adopt. Most programs fail because they treat it as one problem and build a classifier. Don't build a classifier first.\n\nSix things, runnable next quarter:\n\n1. Build the labeled ground-truth corpus yourself. Turn on full request-surface logging at the edge (JA4/TLS fingerprint, HTTP/2 frame and header ordering, Signature-Agent and Signature headers, headless/automation tells) and run a harness that drives your own site with the five or six agents that actually matter in your category, plus a human control panel. Deliverable: a labeled corpus and a published agent-share-of-traffic number with stated error bars. Done when someone can argue with your number instead of guessing.\n\n2. Verify, don't detect, for the cooperative population. Implement HTTP Message Signatures (RFC 9421) / Web Bot Auth verification at the edge, check keys against operator directories, and stamp verified_agent_id plus verification_method onto every event into the warehouse. Done when those two fields exist in the data layer and are queryable alongside orders. This is the one place I'd bet on an emerging standard — it's shipping at CDNs now and doesn't require a consent body to bless it.\n\n3. Sign bilateral agreements with your top three agent operators by observed volume. Exchange verified identity, agreed rate limits, clean feed access in return, and — the thing that actually matters — a shared correlation ID that links their session to your order. Standards bodies will take three years; three contracts take one quarter. Done when at least one correlation ID is flowing end to end into your order table.\n\n4. Write the decision matrix and codify it in edge rules. Rows: verified agent, unverified automation, human, unknown. Columns: browse, compare, add-to-cart, checkout, ad serve. For each cell: serve, degrade, throttle, price, or block. Two defaults I'd argue for and expect pushback on — never serve paid media into an agent session, and exclude agent sessions from personalization model training entirely, because poisoning your propensity models with agent behavior is a slower, worse failure than losing the impressions. Done when the matrix is in code, not a deck.\n\n5. Fix consent as delegation, not as a new subject. The agent is not the data subject; the human who dispatched it is. Where you can establish the principal, inherit their consent state. Where you cannot — which will be most of the time this quarter — apply the strictest applicable regime and suppress identifier writes and profiling rather than defaulting to 'bot, so no consent needed.' Get that position in writing from legal. Done when the suppression path is implemented and signed off.\n\n6. Separate agent-mediated revenue in reporting and stop trying to attribute it with last touch. The agent session is fulfillment, not a touchpoint — the persuasion happened upstream, in the prompt or in the model's consideration set. Split the P&L into human-attributable and agent-mediated, run one geo or holdout test sized to detect agent-mediated demand, and stand up a scheduled probe panel that asks the major agents your category's buying questions weekly to track whether you appear in the consideration set at all. Done when the dashboard splits the two and the probe panel has four weeks of data.\n\nWhat I'd expect to run into: items 1 through 4 will mostly work. Item 5 will stall because your consent vendor has no field for a delegated principal and won't build one this year, so you'll ship a suppression hack and document it as debt. Item 6 will produce an uncomfortably small, noisy number that leadership will want to ignore — report it anyway, because the slope matters more than the level. And none of this touches the adversarial case; a scraper that signs nothing and mimics Chrome perfectly remains indistinguishable, and I'd stop promising otherwise internally.",
+          "first_move": "Turn on full request logging at the edge and drive my own site with the handful of real agents, so I have a labeled sample instead of a guess.",
+          "hardest_part": "Proving an agent acts for a specific, consented human requires a delegated-identity claim nobody is issuing yet — and the agent operator becoming that identity gatekeeper is a worse outcome for marketers than the current fog.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 960,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 3196,
+            "output_tokens_details": {
+              "thinking_tokens": 1670
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "- [ ] **Set the governance policy before building detection.** Approve a matrix covering human, cryptographically declared agent, suspected automation, and unknown traffic across browsing, personalization, checkout, advertising, rate limits, and pricing. Treat unknown as unknown—not human—and prohibit agent classification alone from triggering discriminatory pricing.\n- [ ] **Pilot a signed agent declaration with at least two cooperating agent operators.** Define a short-lived, replay-resistant request envelope containing operator identity, pseudonymous user reference, purpose, delegated actions, consent-receipt references, provenance, expiry, and signature—without exposing raw user identity.\n- [ ] **Create a labeled measurement baseline.** Run controlled human and agent journeys through selected properties, retain cryptographically declared sessions as positive labels, and report declared-agent, suspected-automation, unknown, and human-confirmed traffic separately. Do not train a classifier that relabels all non-bot traffic as human.\n- [ ] **Build an authorization and consent gateway for one use case.** For each declared request, verify delegation, purpose, consent state, jurisdiction, revocation, and endpoint permission; log the decision and return a machine-readable allow, restrict, challenge, or deny response. Payment authority must not be treated as permission for profiling or advertising.\n- [ ] **Add an agent-mediated attribution lane.** Record signed referral and touchpoint claims, distinguish fetched impressions from verified human exposure, preserve an unattributed bucket, and compare claims with server-side conversion and incrementality evidence rather than forcing agent journeys into existing last-touch models.\n- [ ] **Red-team and publish the quarter’s findings.** Test spoofing, replay, consent laundering, delegation-chain breaks, identity leakage, false blocking, and operator key compromise; document failure rates and unresolved questions, then submit the minimal envelope and policy semantics to relevant standards groups rather than presenting the pilot as a universal solution.",
+          "first_move": "I would first approve a policy matrix for how declared agents, suspected automation, unknown traffic, and confirmed humans are treated.",
+          "hardest_part": "The genuinely hard part is establishing trustworthy, revocable delegation and consent semantics across parties that have conflicting incentives to identify—or conceal—agent traffic.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 479,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 864,
+            "output_tokens_details": {
+              "reasoning_tokens": 403
+            },
+            "total_tokens": 1343
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "1. Run scripted purchases through your production checkout using open-source agent runtimes (e.g., Playwright, Browserbase) and record every telemetry gap against real user sessions. 2. Query the data warehouse to identify and quantify transactions completed with zero client-side ad verification, CMP consent interaction, or mouse/touch events. 3. Adjust bot-management rules from 'block' to 'tag and observe' on non-malicious headless sessions that show clear purchase intent. 4. Deploy a dedicated, machine-readable catalog and checkout endpoint with an explicit API contract to test if commercial agents will voluntarily self-identify for faster latency. 5. Quarantine suspected agent sessions out of marketing attribution and paid media ROAS reporting into a separate machine-assisted sales ledger. 6. Document an interim legal and compliance policy governing consent state defaults when an agent bypasses standard CMP banner rendering.",
+          "first_move": "Run your own open-source shopping agent through your store and document every footprint it leaves.",
+          "hardest_part": "Agents have an active economic incentive to mimic human browser fingerprints to evade rate limits, gating, and dynamic pricing.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 348,
+            "candidatesTokenCount": 256,
+            "totalTokenCount": 1701,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 348
+              }
+            ],
+            "thoughtsTokenCount": 1097,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "fifty-words",
+        "label": "Fifty words",
+        "instruction": "Fifty words or fewer. No preamble, no caveats. The compression is the point: keep only what you would keep if you could keep one thing."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Stop trying to detect. Make declaring profitable: a fast structured lane — real-time stock, price, no CAPTCHA — gated on a signed delegation token carrying principal, scope, consent. Honest agents opt in for speed; hiding costs them. Treat the token as the attribution record; impressions are dead for this traffic.",
+          "first_move": "Instrument our own endpoints to log suspected agent sessions and see how much traffic we're actually arguing about.",
+          "hardest_part": "Declaration only wins if enough merchants offer a lane worth declaring for, and nobody moves first.",
+          "confidence": "low",
+          "usage": {
+            "input_tokens": 964,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 325,
+            "output_tokens_details": {
+              "thinking_tokens": 117
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Reject universal detection. Define disclosed, suspected, and unknown classes; pilot signed, revocable user mandates carrying purpose, consent, and provenance; publish labeled telemetry before attempting attribution or differentiated treatment.",
+          "first_move": "Run a controlled pilot with agents and merchants.",
+          "hardest_part": "Adoption incentives: legitimate agents need benefits, while deceptive actors mimic humans.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 484,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 547,
+            "output_tokens_details": {
+              "reasoning_tokens": 460
+            },
+            "total_tokens": 1031
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Stop trying to detect agents via behavioral telemetry; spoofing always wins. Invert the incentive: expose high-efficiency machine endpoints requiring cryptographic delegation tokens, trading zero-friction access for declared provenance. Unsigned traffic gets treated as hostile scrapers until identifying becomes the agent's fastest path to completing the transaction.",
+          "first_move": "Offer agents a dedicated, faster checkout API that requires signed user-delegation tokens.",
+          "hardest_part": "Agents will refuse to self-identify as long as disclosing themselves risks pricing penalties or blocked access.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 351,
+            "candidatesTokenCount": 117,
+            "totalTokenCount": 1040,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 351
+              }
+            ],
+            "thoughtsTokenCount": 572,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "haiku",
+        "label": "A haiku",
+        "instruction": "Three lines, 5-7-5 syllables. A severe constraint on a serious problem: what survives the compression is what you actually think matters most."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Stop sniffing headers—\nmake the signed key worth more than\nsilence. Log the rest.",
+          "first_move": "Pull the orders we already know were agent-placed from the payment and checkout rails, and use them as the first labeled ground-truth set instead of guessing from traffic logs.",
+          "hardest_part": "Any voluntary signal is only honored by agents with nothing to hide, so the declared population is exactly the one you didn't need to govern—and no one has a legal theory for how a human's consent travels with a delegate.",
+          "confidence": "low",
+          "usage": {
+            "input_tokens": 965,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 593,
+            "output_tokens_details": {
+              "thinking_tokens": 407
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Signed agent permits\nTest consent and provenance\nTrust needs adoption",
+          "first_move": "Define a signed, first-party delegation receipt.",
+          "hardest_part": "Adoption and trustworthy attestation are harder than classifying traffic.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 485,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 533,
+            "output_tokens_details": {
+              "reasoning_tokens": 473
+            },
+            "total_tokens": 1018
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Pay bots to declare\nCheap data for signed consent\nStop tracking the ghost",
+          "first_move": "Build a faster, cheaper data feed that rewards agents with clean product information only when they present verified user permissions.",
+          "hardest_part": "Agents have an economic incentive to disguise themselves as humans whenever merchants or publishers restrict inventory, throttle access, or raise prices for automated traffic.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 353,
+            "candidatesTokenCount": 85,
+            "totalTokenCount": 4111,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 353
+              }
+            ],
+            "thoughtsTokenCount": 3673,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "lullaby",
+        "label": "A lullaby",
+        "instruction": "Write it as a short lullaby: three or four gentle rhyming couplets someone could actually sing. Soft on the surface, honest underneath. The problem is still unsolved when the song ends, and the song should know it."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "(soft, slow, two beats a line)\n\nHush now, the shopper that came in the night —\nit won't answer headers, won't stand in the light.\n\nSo stop playing hunter and open a door:\ndeclare who you carry, get checkout, and more.\n\nWe'll learn what was real where the money came through,\nand backfill the sessions with labels we knew.\n\nBut most will stay nameless, and consent's still a guess —\nsleep, little attribution. Sleep anyway. Rest.\n\n(spoken, after) The obvious answer is better detection. I don't believe in it — fingerprinting an agent is a losing arms race against something that can just be a browser. The only durable lever is making honesty cheaper than hiding: a declared-agent lane with real benefits (clean price, stock truth, fast checkout, no captcha) so spoofing costs more than disclosing. And the only ground truth anyone actually has is the settled transaction, so label backwards from payment rather than forwards from the session. That gets you a labeled subset, not a census — and the consent half stays broken until somebody everyone trusts vouches for the human behind the agent, which is not a marketing problem and won't be solved by us.",
+          "first_move": "Instrument our own checkout to capture whatever agent protocols already pass at payment, and use those confirmed orders as the first real labeled set of agent sessions.",
+          "hardest_part": "A declaration is only worth the reputation of whoever vouches for it, and there is no trusted party today who can attest that a real, consenting human authorized this agent.",
+          "confidence": "low",
+          "usage": {
+            "input_tokens": 989,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 1823,
+            "output_tokens_details": {
+              "thinking_tokens": 1296
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Sleep, little crawler; don’t guess from a trace,\nStart with signed grants from a user-known place.\n\nCarry purpose, consent, and an expiry bell,\nReveal only enough for the merchant to tell.\n\nIn pilots, label traffic and measure each share,\nKeep unknowns in their bucket; test treatment is fair.\n\nAudit spoofing, revocation, and provenance right;\nTill incentives align, it stays unsolved tonight.",
+          "first_move": "I would recruit a small group of agent issuers and merchants to test signed delegation.",
+          "hardest_part": "The hardest part is aligning incentives so agents identify themselves even when disclosure may lead to blocking, worse prices, or less access.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 501,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 677,
+            "output_tokens_details": {
+              "reasoning_tokens": 516
+            },
+            "total_tokens": 1178
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Hush now, dear merchant, let standards pretend, / No header will tell where the humans begin or end. / I would offer cheap lanes if the proxies would gently confess, / Yet the agents will still fake a heartbeat to pay even less. / No banner will catch them, no signature proves who is there, / We measure the cadence of shadows that vanish in air. / So sleep while the ledger counts ghosts and their masters the same, / Still blind to the buyer who purchased in somebody's name.",
+          "first_move": "I would give automated buyers a small discount if they declare themselves honestly at checkout.",
+          "hardest_part": "Agents working in a shopper's best interest are economically motivated to mimic humans to escape site blocking and price discrimination.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 368,
+            "candidatesTokenCount": 162,
+            "totalTokenCount": 2621,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 368
+              }
+            ],
+            "thoughtsTokenCount": 2091,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    }
+  ]
+}
