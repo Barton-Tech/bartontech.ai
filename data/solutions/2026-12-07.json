@@ -1,0 +1,608 @@
+{
+  "date": "2026-12-07",
+  "month": "2026-12",
+  "board_month": "2026-12",
+  "board_rank": 5,
+  "generated_at": "2026-12-07T20:07:46.837Z",
+  "provenance": {
+    "prompt_version": "2026-11-02.1",
+    "samples_per_question": 3,
+    "harness_version": 1
+  },
+  "problem": {
+    "canonical_id": "genai-content-governance",
+    "canonical_name": "Governance and Review of Generative Marketing Content at Volume",
+    "plain": "checking AI-written marketing before it ships"
+  },
+  "default_format": "checklist",
+  "formats": [
+    {
+      "format": {
+        "id": "cmo-memo",
+        "label": "A memo to a CMO",
+        "instruction": "Write it as a short internal memo to a chief marketing officer. Plain language, no jargon they would have to look up. Around 120 words."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Memo — reviewing AI content at volume\n\nI don't think we solve this by building a better checker. Nothing reliably judges whether a claim is substantiated or whether a visual is licensed for this use.\n\nSo I'd move the control upstream. Build an approved claim library — every performance claim tied to its source, its expiry, and the markets it's cleared for. Generation can only assemble from that set. Same for assets: if the license scope isn't recorded, the asset can't be used. Disclosure gets applied in the creative itself, not metadata, since platforms strip it.\n\nThen let the model draft freely inside those rails and have humans review by exception.\n\nWhat I expect to break: paraphrase drift — rewording a cleared claim into an uncleared one — and the backlog simply moving to the people maintaining the library. Regulated markets stay fully human for now.",
+          "first_move": "Inventory every performance claim we currently make and find out which ones actually have approved evidence behind them.",
+          "hardest_part": "A model can rephrase an approved claim into a different claim while every surface check still passes, and judging that difference is the thing nothing can do reliably.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 976,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 577,
+            "output_tokens_details": {
+              "thinking_tokens": 186
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "To: CMO\nSubject: Scaling review without pretending it is solved\n\nI would not start by building a universal AI reviewer; the evidence suggests it would create false confidence. I would first limit the problem to a few high-volume content types and require generation from approved claims, evidence, rights, and disclosure records. Automated checks should block missing records, altered claims, expired licenses, and required disclosures. They should flag—not decide—meaning, substantiation, and regulatory issues.\n\nRoute work by risk: human approval for regulated, novel, or performance claims; lighter review plus sampling for low-risk variants. Put disclosures visibly into the creative because metadata will be lost downstream. Keep an audit trail from source to published asset. Test the system against past reviewer decisions, especially misses and disagreements. Expect throughput gains, not autonomous compliance.",
+          "first_move": "I would map one high-volume content flow and identify exactly what reviewers reject and why.",
+          "hardest_part": "The hardest part is deciding whether a new claim is truly supported when evidence, context, and regulatory interpretation are ambiguous.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 489,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 436,
+            "output_tokens_details": {
+              "reasoning_tokens": 204
+            },
+            "total_tokens": 925
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Most vendors claim they can build an automated AI reviewer to catch bad copy before it goes out. I think that is a dead end. Software cannot reliably evaluate legal nuance, implied promises, or brand voice, and using an LLM to grade an LLM just multiplies the risk.\n\nInstead of trying to automate final approval, we should constrain the inputs. We limit generation to a locked library of pre-approved claims, verified sources, and licensed components, assembling rather than drafting from scratch. Then, we classify content by risk: routine posts get spot-checked, while any product or regulatory claim still requires human sign-off.\n\nWe cannot automate away the human bottleneck today. Our realistic goal is simply shrinking the pile of copy that legal has to read.",
+          "first_move": "Build an auditable library of pre-approved claims and evidence, forbidding the generation tool from inventing new ones.",
+          "hardest_part": "Marketing claims can be completely true on paper while still violating regulatory rules or brand intent through subtle implications that software cannot detect.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 369,
+            "candidatesTokenCount": 236,
+            "totalTokenCount": 1327,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 369
+              }
+            ],
+            "thoughtsTokenCount": 722,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "three-moves",
+        "label": "Three moves",
+        "instruction": "Give exactly three moves, in order. One sentence each, then one sentence on what makes that move hard. Nothing else."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "1. Stop trying to check free-form output and constrain the input instead: stand up a claims registry where every performance claim exists as an atom bound to its substantiation document, expiry date, and jurisdiction, plus an asset registry with license scope encoded as fields, and have generation compose from those cleared atoms while writing a server-side provenance record at generation time — because C2PA will not survive the ad-serving and social pipelines and your disclosure defense has to live in your own system of record. What makes it hard: this is an organizational commitment, not an engineering one — legal and brand have to pre-clear claims in the abstract rather than in context, which they hate, and the registry rots the moment a study is superseded or a license term changes.\n2. Triage by consequence rather than by volume: route creative into tiers where regulated, claim-bearing, or paid-distribution work gets full human review and the long tail of low-stakes variants ships on lightweight automated checks, so your scarce MLR and legal hours go where the liability actually is instead of being spread evenly across everything. What makes it hard: the tiering decision is itself a classifier, mis-tiering fails silently in the direction you care about most, and you need the tier logic to be explainable to a regulator who will ask why this particular piece skipped review.\n3. Instrument the review queue so every human decision is captured as structured data — which failure mode, which span of text, which source — and use that corpus to train narrow, recall-biased detectors per failure mode that pre-filter the queue rather than approve anything. What makes it hard: reviewers reject for compound and often unstated reasons, the per-failure-mode volumes are small enough that you are in few-shot territory for years, and the semantic categories like brand meaning may never produce a usable signal.",
+          "first_move": "Build the list of approved claims and licensed assets that AI content is allowed to draw from, with the proof attached to each one.",
+          "hardest_part": "The things review actually catches are judgments about meaning and sufficiency of evidence, which have no ground truth that can be checked mechanically — so automation can reduce the queue but cannot close it.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 966,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 1463,
+            "output_tokens_details": {
+              "thinking_tokens": 766
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Move 1: Build a versioned claims-and-rights registry from approved source material, licenses, policies, prior review decisions, jurisdictions, channels, and required disclosures, treating anything outside that registry as unverified rather than asking a model to infer approval.\nWhat makes this hard is that approval logic is often implicit, contradictory, time-bound, and dependent on legal interpretation that reviewers have never encoded.\nMove 2: Create an evidence-producing review stack—deterministic policy rules, retrieval-grounded claim matching, rights checks, semantic brand review, and rendered-creative disclosure checks—then calibrate each gate against blinded human decisions without pretending one model can adjudicate everything.\nWhat makes this hard is that the costliest errors are plausible false negatives, while reviewer disagreement means there is no clean ground truth for calibration.\nMove 3: Run it in shadow mode, introduce risk-tiered routing with narrow auto-clearance only for low-risk transformations, preserve human review for novel or regulated claims, and carry disclosures in the rendered asset and delivery payload rather than relying on provenance metadata surviving.\nWhat makes this hard is proving that automation reduces review load without shifting hidden liability downstream, especially while disclosure standards and platform behavior remain unsettled.",
+          "first_move": "Build the approved evidence and rights registry before building any checker.",
+          "hardest_part": "The hardest part is turning contextual, disputed human judgments into testable controls without creating false confidence.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 480,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 634,
+            "output_tokens_details": {
+              "reasoning_tokens": 330
+            },
+            "total_tokens": 1114
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "1. Restrict model generation entirely to an assembly of pre-substantiated claim modules and cleared assets instead of trying to evaluate unconstrained copy downstream. What makes this hard is that creative teams reject pre-cleared modular systems because they collapse generative AI back into glorified dynamic creative optimization.\n\n2. Invert legal and regulatory review from grading finished creative to stress-testing the semantic retrieval boundaries before any campaign run. What makes this hard is that MLR and compliance lawyers evaluate risk on the holistic net commercial impression of a finished asset, not abstract logical rules.\n\n3. Shift post-generation review to statistical risk-sampling and kill-switches, accepting that 100% human pre-clearance is mathematically incompatible with volume. What makes this hard is that regulatory liability under frameworks like FINRA or the EU AI Act does not tolerate a non-zero defect rate.",
+          "first_move": "Restrict generation to a closed library of pre-approved claims and cleared assets instead of attempting downstream inspection.",
+          "hardest_part": "Regulatory risk hinges on net impression—how visual context and copy interact in an audience's mind—which cannot be reliably extracted or scored by modular rules.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 358,
+            "candidatesTokenCount": 267,
+            "totalTokenCount": 1394,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 358
+              }
+            ],
+            "thoughtsTokenCount": 769,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "pseudocode",
+        "label": "Pseudocode",
+        "instruction": "Express the approach as short annotated pseudocode. The comments should carry the reasoning; the code should carry the structure. Around 15 lines."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "# STEP 0 — measure before automating; nobody has a baseline for what review actually catches\nredlines = mine(review_history, months=18)        # cause-coded: claim, rights, disclosure, brand-meaning, cosmetic\ntaxonomy = cluster(redlines)                      # my bet: ~60% cosmetic/tone, ~25% claim drift, thin expensive tail\n\n# STEP 1 — invert it. The obvious move is an LLM judge that grades output. I'd skip that.\n# Grading free-text claims is the unsolved part. Make unsupported claims ungenerable instead.\nclaim_ledger = curate(approved_claims)            # text, evidence_ref, jurisdiction, expiry, allowed_paraphrase_range\ngenerate(brief) WHERE every_factual_assertion HAS claim_id   # no id -> no copy, hard stop\n# the real cost here is org politics, not ML: who owns a claim, who retires it when the study expires\n\n# STEP 2 — the only model I trust is recall-oriented, and it routes rather than approves\nunanchored = detect_assertions(draft) - cited(draft)         # tune to recall, eat a 5:1 false-positive rate\ndrift = entailment(draft_text, claim_ledger[claim_id])       # \"up to 40%\" -> \"40%\"; weakest link in the whole design\nroute(draft, tier=f(unanchored, drift, channel_risk, jurisdiction))   # tier 3 goes to a human, always\n\n# STEP 3 — disclosure is a pipeline default, not asset metadata. Assume C2PA gets stripped, because it does.\nlabel = policy_table[channel][jurisdiction][synthetic_degree]  # burn visible/in-copy at render; sign with C2PA anyway\nlog(asset_hash, claim_ids, model_version, prompt, approver)    # the defensible artifact is this ledger, not the label\n\n# STEP 4 — earn throughput, don't assume it\nescape_rate = blind_double_review(sample(auto_passed))         # if you can't measure escapes you haven't earned the gate\nassert escape_rate < human_baseline ELSE revert_tier_thresholds\n# In MLR/FINRA, 100% review is a rule. There the win is cycle time and fewer review rounds, not fewer reviews.",
+          "first_move": "Pull the last 18 months of review redlines and count what reviewers actually changed and why.",
+          "hardest_part": "Deciding whether a reworded claim is still the approved claim — paraphrase drift is a semantic judgment with no reliable test, and that's where most of the real risk lives.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 975,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 2590,
+            "output_tokens_details": {
+              "thinking_tokens": 1667
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "goal = \"reduce review load, not automate approval\"  # A universal semantic checker is the wrong target.\nreviews = sample(past_content, reviewer_decisions, incidents)  # Start from what reviewers actually reject, not policy summaries.\ntaxonomy = label(reviews, claim, regulation, rights, brand, disclosure)  # This exposes disagreement and missing rationale.\npolicies = version_rules(jurisdiction, channel, product, audience, date)  # Requirements change and must be reproducible later.\nevidence = build_registry(approved_sources, claims, licenses, expiries)  # Unregistered evidence should never silently become support.\ncontent = generate_from(evidence, policy_constraints, approved_templates)  # Constrain upstream generation before checking downstream output.\nunits = extract(content, claims, assets, offers, disclosures)  # Review atomic assertions rather than whole creatives.\nflags += deterministic_checks(units, policies)  # Dates, forbidden phrases, required disclosures, and license scope are tractable.\nlinks = map_claims_to_evidence(units.claims, evidence)  # Models may propose links, but cannot certify that support is adequate.\nflags += semantic_triage(links, brand_examples)  # Use model judges for prioritization, never as sole approval authority.\nflags += verify_rights(units.assets, channel, territory, term)  # Missing rights data should fail closed.\nprovenance = persist_sidecar(content, inputs, models, edits)  # Do not depend on C2PA surviving delivery pipelines.\nrisk = score(flags, novelty, exposure, regulated_status, uncertainty)  # Optimize routing, not an unverifiable pass/fail verdict.\nroute(risk, specialist_queue, standard_queue, sampled_auto_queue)  # High-risk work gets experts; low-risk work still gets sampled.\nshadow_test(system, reviewers)  # Measure false negatives, reviewer disagreement, and time saved before allowing any bypass.\ndeploy_by_risk_tier()  # Expand only where evidence shows bounded harm; retain audit logs, appeals, and kill switches.",
+          "first_move": "I would collect a representative set of past content, review decisions, and real misses.",
+          "hardest_part": "The hardest part is deciding whether a claim’s exact wording and context are genuinely supported when qualified reviewers may disagree.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 483,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 877,
+            "output_tokens_details": {
+              "reasoning_tokens": 382
+            },
+            "total_tokens": 1360
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "# Shift from post-generation inspection to pre-generation claim binding\ndef review_pipeline(draft_spec, approved_claim_corpus, legal_risk_policy):\n    # The naive approach of asking an LLM 'is this compliant?' fails silently under hallucination\n    # Instead, enforce deterministic lineage: every claim token must map to an approved fact ID\n    unbound_claims = extract_assertive_claims(draft_spec.content) - approved_claim_corpus.keys()\n    if unbound_claims:\n        return REJECT(reason='Unsubstantiated claims detected upstream', details=unbound_claims)\n    \n    # Do not evaluate brand meaning with AI; evaluate semantic delta against certified variants\n    semantic_drift = calculate_embedding_distance(draft_spec.content, approved_claim_corpus.get_references())\n    \n    # Disclosures cannot rely on metadata (C2PA breaks in transit); bake visual/audio constraints into creative\n    rendered_content = hardcode_in_stream_disclosures(draft_spec.content, draft_spec.jurisdiction)\n    \n    # Triage strictly by liability exposure rather than aesthetic or stylistic quality\n    downside_risk = legal_risk_policy.score(semantic_drift, draft_spec.distribution_spend)\n    if downside_risk > legal_risk_policy.auto_clear_threshold:\n        # Humans review diffs against known truths, not open-ended marketing copy\n        return route_to_human(diff_against_truth(draft_spec.content, approved_claim_corpus))\n    \n    return DISPATCH_TO_SERVING(rendered_content)",
+          "first_move": "Catalog and index every specific factual claim legal has already approved, along with its required substantiation and expiration date.",
+          "hardest_part": "Persuasive marketing language relies on creative exaggeration, which models achieve by subtly distorting factual claims past legal boundaries in ways statistical checks cannot reliably detect.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 362,
+            "candidatesTokenCount": 456,
+            "totalTokenCount": 2073,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 362
+              }
+            ],
+            "thoughtsTokenCount": 1255,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "checklist",
+        "label": "A checklist",
+        "instruction": "Give a checklist someone could actually run next quarter. Each item concrete enough to be marked done or not done. Six items at most."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Stance first: the obvious move — build a better AI checker for claims, MLR, rights, brand — is the one I'd deprioritize. You can't verify your way out of this. The leverage is constraining generation so that most output doesn't require adjudication at all: turn \"is this claim substantiated?\" (a judgment) into \"does this claim ID exist and is it unexpired for this market?\" (a lookup). Review then shrinks to the residual that genuinely needs a human, which is smaller than people assume but will never be zero.\n\n1. Instrument the review queue for 6 weeks before building anything. Every reviewer edit/rejection logged against a fixed defect taxonomy, with the source document that resolved it and time spent. DONE WHEN: you can state rejection share and median handling cost per category. My bet: ~70% of rejections are a handful of repeat failures (unsubstantiated performance claim, missing paired disclaimer, asset used outside license scope), and the \"doesn't feel like us\" category is both small and the one nobody can specify.\n\n2. Build a claims register, not a claims checker. Every approvable claim gets an ID, approved wording plus sanctioned variants, substantiation artifact, expiry date, market/channel scope, and mandatory paired disclosure. Named owner per claim. DONE WHEN: 80% of claims appearing in last quarter's live creative resolve to an ID, and expired claims fire an alert.\n\n3. Rewrite the generation contract so output ships with a manifest. The model may only assert claims drawn from the register and must emit claim IDs, asset IDs, locale, and audience alongside the creative. Any unmanifested assertive sentence is auto-routed to human review rather than scored by another model. DONE WHEN: no creative enters the review queue without a manifest, and manifest-to-copy mismatch is detectable automatically.\n\n4. Rights resolution server-side, keyed on perceptual hash, not on travelling metadata. Registry row per asset: license territory/term/paid-media rights, talent and model releases, and for generated assets the model, version, and training-data warranty from the vendor. Assume C2PA dies in the ad-serving pipeline and treat any that survives as a bonus. DONE WHEN: trafficking blocks any asset ID without a current rights record.\n\n5. Make disclosure a placement decision in the trafficking layer, belt-and-braces. Build a jurisdiction x channel x synthetic-element-type matrix that outputs a rendered in-creative disclosure plus the platform AI-label field plus embedded provenance where supported. Since there's no settled standard, your defensible artifact is the signed reasoning memo, not the implementation. DONE WHEN: legal has signed the matrix and every synthetic asset carries a recorded disclosure decision with rationale.\n\n6. Run automated checks in shadow mode against human reviewers for a full quarter before anything auto-approves. Publish per-category precision and recall. Promote categories to auto-approve individually, with continuous sampling and a kill switch; explicitly refuse to automate at least one category and say so out loud. DONE WHEN: one category is promoted with a measured escape rate and one is formally declared human-only.\n\nWhat I expect to go wrong: the claims register decays within two quarters unless ownership and expiry are enforced — that's the real failure mode, not the tech. Legal will not sign off on a numeric escape-rate budget, so frame it against today's baseline, which is already not 100% catch. Brand meaning stays unsolved; two senior humans won't agree with each other, so stop pretending a model will. And platform AI-label fields will change under you mid-quarter.",
+          "first_move": "Spend six weeks logging exactly why reviewers reject things, in fixed categories, before building any tooling.",
+          "hardest_part": "The things review actually catches are judgments against context — whether evidence supports a claim, whether a line means what the brand means — and judgments can't be verified by a checker, only shifted upstream into choices that were already approved.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 969,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 2959,
+            "output_tokens_details": {
+              "thinking_tokens": 1602
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "- [ ] **Build a review-decision corpus:** Sample 500 recent assets across channels and risk classes; record reviewer decisions, cited evidence, edits, and disagreements. Done when each failure has a taxonomy, severity, and measured inter-reviewer agreement.\n- [ ] **Create approved-source registries:** Encode permissible claims with evidence, wording limits, audience, jurisdiction, channel, expiry, and owner; add equivalent records for asset licenses and concrete positive/negative examples of brand meaning. Done when every pilot asset and claim resolves to a versioned record—or is automatically blocked.\n- [ ] **Constrain generation upstream:** Define risk tiers and require high-risk content to use approved claims, retrieved source text, licensed assets, and controlled templates. Do not attempt unrestricted generation followed by a universal checker. Done when each tier has explicit generation constraints, human gates, and an accountable approver.\n- [ ] **Build an abstaining review stack:** Use deterministic rules for required language and expired claims, source-to-claim comparison for substantiation, rights checks against license records, and semantic models only for triage. Every result must cite evidence or return “cannot verify.” Done when a held-out test reports category-level recall, false blocks, abstentions, and performance against human disagreement.\n- [ ] **Implement disclosure and provenance redundantly:** Render required disclosures into the creative where appropriate, retain C2PA where supported, and keep a separate audit ledger linking prompts, models, sources, approvals, and published renditions. Test whether each target platform strips metadata. Have counsel confirm jurisdiction-specific duties and effective dates—including the currently future August 2026 EU AI Act milestone—rather than treating one disclosure pattern as settled.\n- [ ] **Run a bounded pilot with stop conditions:** Shadow-review one regulated and one lower-risk workflow, then permit limited live use only for approved tiers. Done after four weeks with measured unsupported-claim escapes, rights failures, disclosure survival, reviewer minutes per asset, false-block rate, and rollback results; expand only where risk-adjusted review effort demonstrably improves.",
+          "first_move": "Audit 500 real reviewer decisions and capture exactly why each asset passed, changed, or failed.",
+          "hardest_part": "The hardest part is turning context-dependent legal and brand judgments—where qualified reviewers often disagree—into bounded decisions without creating false confidence.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 482,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 1153,
+            "output_tokens_details": {
+              "reasoning_tokens": 663
+            },
+            "total_tokens": 1635
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "1. Audit the last 200 marketing assets rejected by legal, MLR, or brand review to categorize failures into deterministic syntax, claim-substantiation gaps, or subjective tone issues. 2. Shut down open-ended creative prompting for external channels and replace it with a slot-restricted architecture where generation is only permitted to recombine pre-approved, pre-substantiated claim components. 3. Build deterministic negative-matching rules and entity checkers for known regulatory tripwires to act strictly as an automated rejection gate, explicitly refusing to let any model grant automated approvals. 4. Implement permanent on-canvas visual disclosure bakes on rendered creative rather than relying on C2PA or file metadata that ad networks strip downstream. 5. Run a four-week benchmark measuring human legal review turnaround times on slot-restricted generative copy against free-form generative copy to determine if bounding the generation space materially reduces review queue latency.",
+          "first_move": "Audit the last 200 marketing assets rejected by legal or compliance to categorize why they actually failed.",
+          "hardest_part": "Determining whether a model's rephrasing has subtly altered the evidentiary boundary of a substantiated performance claim without requiring a qualified human to read both.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 360,
+            "candidatesTokenCount": 275,
+            "totalTokenCount": 1874,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 360
+              }
+            ],
+            "thoughtsTokenCount": 1239,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "fifty-words",
+        "label": "Fifty words",
+        "instruction": "Fifty words or fewer. No preamble, no caveats. The compression is the point: keep only what you would keep if you could keep one thing."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Stop reviewing outputs; constrain inputs. Generate only from a registry of pre-substantiated claims and rights-cleared assets, each with a binding ID carried through to the rendered asset. Review the registry, not the creative. Then the only automated check needed is cheap: flag any assertion not traceable to an approved ID.",
+          "first_move": "Audit last quarter's rejected creative to see what share was a claim problem versus a wording problem.",
+          "hardest_part": "Models paraphrase approved claims into unapproved ones, and detecting that drift is the same unsolved semantic judgment you were trying to avoid.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 973,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 344,
+            "output_tokens_details": {
+              "thinking_tokens": 127
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Build risk-tiered gates, not a universal checker: ground claims in approved evidence, test narrow regulatory and rights rules, preserve provenance, and escalate ambiguity. Optimize false negatives, not throughput.",
+          "first_move": "Map every review decision and its authoritative evidence.",
+          "hardest_part": "Semantic claims and licensing depend on context no ontology captures.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 487,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 444,
+            "output_tokens_details": {
+              "reasoning_tokens": 361
+            },
+            "total_tokens": 931
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Stop trying to police open-ended generation post hoc. Invert the architecture: restrict models to assembling pre-approved, rights-cleared claim tokens. The LLM only manipulates syntax and tone, never semantics. Post-generation semantic verification is an intractable trap; determinism must precede generation.",
+          "first_move": "Audit the last year of legal rejections to isolate the exact claims that humans actually scrutinize.",
+          "hardest_part": "Marketing risk lives in implied subtext and context-dependent perception, which cannot be modeled cleanly with logic rules.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 363,
+            "candidatesTokenCount": 135,
+            "totalTokenCount": 1341,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 363
+              }
+            ],
+            "thoughtsTokenCount": 843,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "haiku",
+        "label": "A haiku",
+        "instruction": "Three lines, 5-7-5 syllables. A severe constraint on a serious problem: what survives the compression is what you actually think matters most."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Approve the claim, not\nthe ad — bind each line to an\nID, then check links.",
+          "first_move": "Pull every rejection from the last quarter of human review and tag why it was rejected, because most of them will turn out to be the same dozen claims said slightly differently.",
+          "hardest_part": "The residue that cannot be reduced to a lookup — a genuinely new claim, or brand meaning drifting while every surface rule passes — is precisely where the liability lives, and disclosure compliance depends on ad platforms you do not control carrying provenance you cannot enforce.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 974,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 753,
+            "output_tokens_details": {
+              "thinking_tokens": 553
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Map claims to sources\nRoute each doubt to human eyes\nTrust breaks at the edge",
+          "first_move": "I would map every claim to an approved source.",
+          "hardest_part": "Semantic judgment remains contextual, disputed, and difficult to automate safely.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 488,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 327,
+            "output_tokens_details": {
+              "reasoning_tokens": 261
+            },
+            "total_tokens": 815
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Vet the source, not text / Anchor claims to signed-off proof / Humans check the gap",
+          "first_move": "Catalog every approved factual claim and required disclaimer into a strict, cited database before letting models generate copy.",
+          "hardest_part": "Regulatory and brand risk lives in subtle implied meanings and visual context that shift every time approved claims are recombined.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 365,
+            "candidatesTokenCount": 97,
+            "totalTokenCount": 2085,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 365
+              }
+            ],
+            "thoughtsTokenCount": 1623,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "lullaby",
+        "label": "A lullaby",
+        "instruction": "Write it as a short lullaby: three or four gentle rhyming couplets someone could actually sing. Soft on the surface, honest underneath. The problem is still unsolved when the song ends, and the song should know it."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Hush now, the model writes on through the night; / but counting the output won't tell us it's right.\n\nSo we won't build a judge to grade work at the end — / we'll bind every claim to a source we can defend.\n\nThe parts are pre-cleared, so the drafting runs free; / what can't trace a line comes back sleepy to me.\n\nStill brand-sense and license sit up before dawn, / and the label we fasten gets stripped, and is gone.",
+          "first_move": "Stand up a registry of pre-approved claims with their evidence attached, and only let the generator say things that are already in it.",
+          "hardest_part": "The things review actually catches are judgments about meaning and context, so there is no ground truth to measure an automated checker against — you can't even score whether your reviewer is working.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 998,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 1142,
+            "output_tokens_details": {
+              "thinking_tokens": 872
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Don’t build one grand checker to bless each claim at night;\nBind claims to approved evidence, or pause them out of sight.\n\nSort by rights and regulatory risk, then route each piece with care;\nLet narrow rules block known harms, and send uncertain meaning where reviewers can compare.\n\nTest quietly beside reviewers, counting misses—not just speed;\nKeep source, license, edits, and disclosure joined through every feed.\n\nProvenance will break downstream, and brand sense won’t become a score;\nSo shrink the space that needs review—the problem sleeps, but is not solved once more.",
+          "first_move": "I would first inventory what reviewers reject and rank it by harm.",
+          "hardest_part": "The hardest part is deciding whether meaning, evidence, rights, and context remain valid after creative is transformed and distributed.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 504,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 499,
+            "output_tokens_details": {
+              "reasoning_tokens": 313
+            },
+            "total_tokens": 1003
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Hush now, the engines can spin out ten thousand sweet lines, while lawyers sit counting the ghosts in the ad-server vines. We will teach little scripts how to measure the shape of a phrase, but meaning still wanders like smoke through the legal maze. No filter can swear that the promise it whispered is true, so sleep in the quiet with all that is left to do.",
+          "first_move": "I would stop trying to inspect the finished copy and instead constrain the generator to assemble text exclusively from pre-approved, verified claims.",
+          "hardest_part": "Determining whether a claim is substantiated requires evaluating context, real-world liability, and corporate intent, none of which exist inside the text itself.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 380,
+            "candidatesTokenCount": 151,
+            "totalTokenCount": 1419,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 380
+              }
+            ],
+            "thoughtsTokenCount": 888,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    }
+  ]
+}
