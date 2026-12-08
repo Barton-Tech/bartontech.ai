@@ -1,0 +1,608 @@
+{
+  "date": "2026-12-08",
+  "month": "2026-12",
+  "board_month": "2026-12",
+  "board_rank": 6,
+  "generated_at": "2026-12-08T03:10:05.289Z",
+  "provenance": {
+    "prompt_version": "2026-11-02.1",
+    "samples_per_question": 3,
+    "harness_version": 1
+  },
+  "problem": {
+    "canonical_id": "consent-enforcement-downstream",
+    "canonical_name": "Provable Downstream Consent, Deletion and Purpose Enforcement",
+    "plain": "proving opt-outs are honored everywhere"
+  },
+  "default_format": "fifty-words",
+  "formats": [
+    {
+      "format": {
+        "id": "cmo-memo",
+        "label": "A memo to a CMO",
+        "instruction": "Write it as a short internal memo to a chief marketing officer. Plain language, no jargon they would have to look up. Around 120 words."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Memo to CMO\n\nWe can't make opt-outs provable by putting a consent tag on every record. Once data leaves us — Meta audiences, agency segments, co-op partners — we lose custody, and tags don't travel.\n\nSo I'd stop trying to prove it from the inside and start testing it from the outside. First, map every place a copy of a person exists and who controls deletion there. Then plant seeded identities we control, opt them out, and watch where ads still show up. That gives evidence, not attestation.\n\nModels are different. Unlearning isn't real at our scale. I'd set a fixed retrain cadence with an exclusion list and say so plainly, rather than claim removal we can't perform.\n\nExpect the gaps to be in agency-held segments.",
+          "first_move": "Make a list of every system and partner holding a copy of customer data, and who can actually delete it there.",
+          "hardest_part": "Once data leaves our systems we have no technical way to verify anyone honored the signal, so proof has to come from observing behavior rather than inspecting records.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 944,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 540,
+            "output_tokens_details": {
+              "thinking_tokens": 178
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "To: CMO\nSubject: Proving opt-outs downstream\n\nI would not start by inventing a universal consent token; adoption across ad platforms and partners is the unsolved part. I would first map every destination, copy, derived feature, audience, and accountable owner. Then build an opt-out control plane that resolves GPC and other requests to known identities, blocks future use by purpose, sends deletion commands, and records signed receipts from each system.\n\nProof should mean repeatable tests, not vendor attestations: seeded identities, timed deletion checks, audience re-queries, and exceptions visible to compliance. Destinations that cannot return evidence should be treated as unverified and restricted contractually or disconnected.\n\nFor trained models, I would be explicit: individual removal generally cannot be proven. We can suppress outputs immediately, track affected training sets, and retrain on a defined schedule while testing practical unlearning methods.",
+          "first_move": "Create a complete map of where one opted-out customer’s data and derived data actually go.",
+          "hardest_part": "The hardest part is proving deletion inside external platforms and trained models that expose neither record-level lineage nor verifiable removal.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 479,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 366,
+            "output_tokens_details": {
+              "reasoning_tokens": 114
+            },
+            "total_tokens": 845
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Vendors will promise they can govern consent everywhere. They cannot. Once a customer's information leaves our walls—pushed to ad platforms as hashed emails or baked into machine learning scores—we cannot technically prove it was wiped or ignored. Instead of chasing impossible verification across third-party tools, I propose a containment strategy. We stop syndicating persistent identifiers like emails across ad networks for general targeting, reserving direct uploads only for critical, time-limited campaigns where we accept the audit risk. Internally, we should shift our predictive algorithms to train on aggregate patterns rather than persistent individual histories, so a single opt-out doesn't force an expensive model rebuild. We survive this by sharing far less, not by pretending we can track copies.",
+          "first_move": "Map every automated sync pushing customer lists to outside platforms and turn off the feeds we cannot manually verify.",
+          "hardest_part": "Once an ad platform or an algorithm absorbs a customer's data into its internal weights, you cannot mathematically extract that influence or verify it was erased.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 357,
+            "candidatesTokenCount": 233,
+            "totalTokenCount": 1345,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 357
+              }
+            ],
+            "thoughtsTokenCount": 755,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "three-moves",
+        "label": "Three moves",
+        "instruction": "Give exactly three moves, in order. One sentence each, then one sentence on what makes that move hard. Nothing else."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Move 1 — Kill the cached copy: make consent state a single authoritative service that every outbound system must resolve at the moment of egress (not at segment build time), and emit a signed, per-record, per-destination decision receipt so the audit artifact is generated as a byproduct of sending rather than reconstructed later. What makes it hard: reverse ETL, CDP syncs, and ad platform uploads are batch and push-based by design, so you are re-architecting the hot path of every activation your revenue team depends on, and you still only ever prove what left your perimeter, not what the destination did with it.\n\nMove 2 — Stop trying to prove propagation and start proving reconciliation: plant seeded canary identities in every outbound flow, pull audience membership back wherever an API allows, and diff destination state against authoritative consent state on a fixed cadence, treating any unexplained presence as a production defect with an SLA rather than a compliance finding. What makes it hard: Meta, Google, and most co-op and agency-held partners give you little or no read-back, so canaries plus statistical inference is the ceiling for the opaque half of your stack, and you will have to be honest internally that those destinations are governed by contract and destruction clauses, not by verification.\n\nMove 3 — Abandon machine unlearning and solve the model problem with expiry: shard training data by consent cohort and time window, cap feature store and model lifetime to a retraining cadence shorter than your statutory deletion response window, and prove removal by demonstrating the artifact that contained the person no longer exists. What makes it hard: cohort sharding costs accuracy and compute, retraining cadence fights directly with model performance and cost, and lookalike models built inside ad platforms from your uploads are permanently outside this mechanism — which means the only real control there is deciding not to upload certain cohorts at all, a commercial decision disguised as an engineering one.",
+          "first_move": "Find every place a copy of customer data leaves the warehouse and make each of those exits check consent at the moment of sending, instead of trusting the list it was handed.",
+          "hardest_part": "The parts of the stack you most need to prove — ad platform audiences, co-op data, agency segments, and models trained inside those platforms — are precisely the parts that offer no read-back, so beyond your own perimeter verification degrades into contract language no matter how good your engineering is.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 934,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 1431,
+            "output_tokens_details": {
+              "thinking_tokens": 643
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Move 1: Define a narrow, versioned purpose-and-suppression contract, bind it to resolvable identity keys, and record every grant, revocation, transformation, and destination in an append-only control ledger rather than pretending a universal token already exists. What makes this hard is that GPC, CRM identities, household graphs, and partner identifiers do not map cleanly, while purpose semantics vary by jurisdiction and controller relationship. Move 2: Build enforcement adapters that push tombstones and audience removals to each system, require destination-level receipts and reconciliation tests, and quarantine any integration that cannot prove suppression within a stated service level. What makes this hard is that major ad platforms, agencies, and co-ops expose incomplete deletion APIs and rarely provide evidence that distinguishes actual downstream deletion from accepted requests. Move 3: Track provenance into features and training sets, use suppression at inference immediately, and treat retraining from consent-valid snapshots as the baseline while testing machine unlearning only where its residual influence can be measured. What makes this hard is that proving one person no longer influences a trained or platform-owned model is generally unverifiable, and available unlearning methods provide bounded evidence rather than universal erasure.",
+          "first_move": "Start by defining one enforceable consent and purpose contract for a small set of systems.",
+          "hardest_part": "The hardest part is obtaining credible proof from downstream platforms and models that do not expose their internal state.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 470,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 689,
+            "output_tokens_details": {
+              "reasoning_tokens": 386
+            },
+            "total_tokens": 1159
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "First, invert the architecture from pushing persistent copies to serving downstream consumers short-lived, signed views that automatically expire unless revalidated against current consent state. This is hard because walled-garden ad platforms fundamentally demand the ingestion and long-term storage of customer lists to function, making ephemeral access impossible across primary paid channels. Second, inject synthetic canary records into every outbound export to actively audit whether downstream APIs actually delete records when commanded to do so. This is hard because ad networks obscure individual-level match reporting and actively penalize accounts for injecting fabricated user data. Third, enforce strict time-to-live lifecycles on models trained on user features so data naturally ages out through regular retraining checkpoints rather than attempting unlearning. This is hard because frequent retraining introduces massive compute costs and performance instability that commercial teams will refuse to accept.",
+          "first_move": "Stop pushing static audience lists downstream and require tools to read from short-lived data views that expire automatically.",
+          "hardest_part": "The most important activation endpoints are third-party black boxes that will never give you cryptographic proof of what they persist, match, or delete.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 346,
+            "candidatesTokenCount": 248,
+            "totalTokenCount": 2119,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 346
+              }
+            ],
+            "thoughtsTokenCount": 1525,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "pseudocode",
+        "label": "Pseudocode",
+        "instruction": "Express the approach as short annotated pseudocode. The comments should carry the reasoning; the code should carry the structure. Around 15 lines."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "```\n# 0. REJECT the obvious answer first: a consent token that \"travels with the record\"\n#    only works inside your trust boundary. Meta, a co-op, an agency SFTP will not\n#    parse your token. So: stop trying to chase copies. Prevent and probe instead.\n\npolicy = compile(consent_events + GPC_hits, jurisdiction, purpose_taxonomy)\n  # purpose-scoped, not a boolean. \"no_sale_share\" != \"no_email\" != \"no_modeling\".\n  # GPC->CRM mapping is a probabilistic identity join. Log the confidence and the\n  # decision rule; it is a legal-risk posture, not a truth. Over-apply, don't under-.\n\nfor sink in all_egress:            # rETL, audience upload, feature store, partner drop\n    assert sink in registry        # unregistered egress = build failure, not a ticket\n    rows = materialize(query, policy_at=NOW)   # re-evaluate every run; never ship a cached list\n    manifest[sink] = {rowhash, policy_version, purpose, ttl, suppression_delta}\n  # Full-replace beats incremental everywhere. Deletion propagation is unsolvable;\n  # short-TTL rebuilds make it unnecessary. This is the single highest-leverage move.\n\nseed_identities(sink)              # canaries: synthetic people you control, opted out at T\nmonitor(inbox, ad_exposure, partner_returns)  # if a canary gets targeted, enforcement failed\n  # This is the ONLY real verification outside your walls. It's sampling, not proof.\n  # It gives you dated evidence instead of an attestation. That's the actual deliverable.\n\nmodel.train(features where policy.allows(\"modeling\"), k_anon_floor, max_influence_per_user)\nmodel.ttl = 90d                    # treat models as caches, not assets. Expiry > unlearning.\n  # Exact unlearning is not real at this scale. Bound exposure ex ante (DP-ish noise,\n  # cohort floors) and retrain on a clock. Honest framing: \"contribution is bounded and\n  # expires in <=90d\", not \"removed\". Don't let legal promise the latter.\n```",
+          "first_move": "Instrument every place customer data leaves the building so nothing can be sent without a logged manifest — you cannot enforce what you cannot enumerate.",
+          "hardest_part": "Once a record lands in an ad platform audience or a trained model, you have no read access to verify or revoke it, so enforcement outside your own systems is a contracts-and-sampling problem wearing an engineering costume.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 943,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 1752,
+            "output_tokens_details": {
+              "thinking_tokens": 826
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "scope = map_all_sources_copies_derivatives_controllers()  // Start with a data-flow inventory; unknown agency and partner copies make any global proof false.\nsubject = resolve(edge_signal, crm_ids, device_ids)         // GPC-to-CRM matching is uncertain, so preserve match evidence and confidence rather than pretending identity is universal.\npolicy = compile(signal, jurisdiction, purpose, time)       // Consent is contextual; a single global boolean cannot encode purpose, legal basis, or expiry.\nledger.append(subject, policy, signed_provenance)           // Use an append-only decision log, not a token containing reusable identity or sensitive consent state.\nfor hop in governed_data_plane:                             // I would not wait for an industry-wide traveling-token standard.\n    require(policy_check(subject, purpose, destination))    // Put enforcement at query, transformation, export, and reverse-ETL choke points.\n    propagate(labels, lineage, transformation_rules)        // Derived tables and features need inherited restrictions, with explicit rules for aggregates.\n    emit(signed_receipt(input, action, output, policy_ver)) // Receipts prove what our controls did, not what an opaque recipient actually did.\non opt_out(subject):                                        // Treat revocation as a state transition plus a durable tombstone.\n    block_future_use(subject); enumerate(lineage(subject)); enqueue(delete_jobs)\nfor external_sink in ads_partners_agencies:                 // Meta/Google APIs generally expose acknowledgments, not independently verifiable erasure.\n    submit_removal(); store_ack(); reconcile_exports(); test_with_canaries()\nfor model in affected_models(subject):                      // Exact per-person removal from arbitrary trained models remains unsolved.\n    quarantine_if_high_risk(model); retrain_without_subject(); record_residual_risk()\nauditor.verify(ledger, receipts, sink_reconciliation)        // Sample raw evidence and negative tests instead of accepting dashboard attestations.\npublish(coverage_gaps, identity_uncertainty, opaque_sinks)   // The deliverable is bounded proof plus explicit exceptions—not a claim that opt-outs are honored everywhere.",
+          "first_move": "I would first map every place personal data and its derivatives can leave or be copied.",
+          "hardest_part": "The hardest part is proving erasure after data crosses into opaque third-party systems or becomes an inseparable contribution to a trained model.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 473,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 680,
+            "output_tokens_details": {
+              "reasoning_tokens": 180
+            },
+            "total_tokens": 1153
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "// Instead of chasing copies across the ecosystem, invert to key-shredding and synthetic auditing.\\nfunction sync_to_downstream(record, consent_tokens):\\n    // Refuse stable hashed emails; derive an ephemeral, purpose-scoped alias tied to a tenant key\\n    scoped_alias = hmac(record.id, get_active_purpose_key(consent_tokens.purpose))\\n    if not is_permitted(consent_tokens, target_purpose): return drop()\\n    reverse_etl.push(destination, scoped_alias, payload=record.masked_attributes)\\n\\nfunction handle_revocation(identity, opt_out_signal):\\n    // You cannot force walled gardens to delete; destroy the derivation key so copies cannot reconcile\\n    key_management.rotate_or_burn_key(identity, opt_out_signal.scope)\\n    // ML models cannot unlearn an individual; flag dataset shards as dirty to force model lineage eviction\\n    feature_store.invalidate_shards_containing(identity)\\n    // Audit the untrusted endpoint: check if pre-planted canary profiles vanish from targeting sets\\n    verify_walled_garden_eviction(destination, identity.canary_id)",
+          "first_move": "Stop syncing permanent hashed emails and replace them with short-lived, rotatable pseudonyms keyed to specific business purposes.",
+          "hardest_part": "Ad platform walled gardens and machine learning weights destroy data lineage by design, making it mathematically impossible to verify absence from the outside.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 350,
+            "candidatesTokenCount": 336,
+            "totalTokenCount": 1773,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 350
+              }
+            ],
+            "thoughtsTokenCount": 1087,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "checklist",
+        "label": "A checklist",
+        "instruction": "Give a checklist someone could actually run next quarter. Each item concrete enough to be marked done or not done. Six items at most."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "1) Enumerate every egress path and name an owner for each. Deliverable: a signed inventory of every place a person-level record leaves the warehouse — each reverse-ETL sync, each ad account and audience, each agency seat, each partner/co-op feed, each one-off S3 drop and spreadsheet — with the identifier type used (hashed email, MAID, CRM ID, cookie) and a written answer to \"how does an opt-out reach this?\" Done = the list is published, every row has an owner, and rows with no enforcement path are explicitly labeled UNENFORCEABLE rather than left blank. Expect 3–5x more destinations than anyone believes, and expect the unenforceable tail to be the real finding. I'd skip the obvious move here — do not start by designing a consent token that travels with the record. Tokens die at the first hop you don't control; a hashed-email upload to Meta strips everything. Propagation is not winnable; reconciliation is.\n\n2) Stand up canary identities and measure time-to-honor. Seed 20–50 identities you fully control (real deliverable inboxes, real phone numbers, real browsers/devices) through normal acquisition paths into every destination from item 1. Flip them to opt-out via each capture surface, including GPC. Then observe: do emails stop, do ads stop, do they reappear in a suppression-list diff, do they resurface after the next lookalike refresh. Done = a dashboard showing, per destination, PROVEN HONORED WITHIN N HOURS / NOT HONORED / UNOBSERVABLE. This is the single thing that converts attestation into evidence, and it's cheap. It will also be embarrassing in month one.\n\n3) Make ad-platform state full-replace, and keep the receipts. Deletes do not propagate reliably through delta syncs, and partner-managed audiences drift. Switch every custom audience and customer-match list to full-list replacement on a fixed cadence (weekly or tighter), call the platforms' deletion/opt-out endpoints explicitly, and persist the raw API response payloads as your audit artifact. Done = every ad audience has a documented replace cadence, and you can produce the stored platform response for any given opt-out ID on demand.\n\n4) Write and implement the GPC-to-record mapping decision table. The honest problem is identity, not plumbing: GPC is an unauthenticated browser header. Rule set: on an authenticated session, bind to the person record and propagate to all channels; unauthenticated, bind to device/pseudonymous ID and apply at that scope only; log the raw header, timestamp, and which rule fired. Don't claim probabilistic cross-device expansion you can't defend. Done = table published, implemented, signed by legal with the scope limitation stated in writing, and verified by a canary in item 2.\n\n5) Enforce purpose at the serving layer and put a TTL on training data; stop pretending unlearning is available. Machine unlearning is not production-ready, and retraining-on-demand per DSR is not affordable. The defensible position: inventory every model trained on person-level data, give each a maximum training-data age and a fixed retrain cadence so any individual's contribution expires on a bounded clock, and hard-block suppressed individuals at scoring and activation so an opt-out can never be acted on regardless of what's in the weights. Done = each model has a documented contribution-age ceiling and a scheduled retrain, and the suppression check at serving is proven by canary, not by code review. Flag the residual exposure to your GC — FTC algorithmic disgorgement is the tail risk this does not cover, and you should say so out loud rather than let the inventory imply coverage.\n\n6) Delete destinations rather than instrumenting them. The highest-leverage control is fewer copies. Decommission the long tail from item 1: bulk raw-PII exports to agency environments, dormant syncs, legacy partner feeds. For what survives, require expiry dates on exports, API-or-clean-room access instead of file drops, and a contractual deletion-receipt obligation with a response SLA. Done = a named count of exports killed this quarter, plus zero remaining standing bulk PII exports to third-party-held environments.",
+          "first_move": "Seed a few dozen customer identities we fully control, opt them out, and watch where the emails and ads keep arriving.",
+          "hardest_part": "You cannot inspect the inside of the systems that hold your copies, so proof has to be reconstructed from outside behavior and vendor receipts — and for trained models, \"deletion\" has no agreed definition to prove against.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 937,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 3180,
+            "output_tokens_details": {
+              "thinking_tokens": 1650
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "- [ ] **Define a bounded proof target.** Select one brand, one jurisdiction, one identifier set, and 3–5 downstream destinations. Document exactly what “honored” means for collection, storage, activation, partner sharing, and model use, including deadlines and explicit exclusions. Do not claim universal enforcement.\n- [ ] **Create a canonical decision ledger.** Normalize GPC, CMP, account, CRM, and deletion signals into effective decisions by person, purpose, jurisdiction, source, and time. Resolve them across known emails, hashed emails, device IDs, customer IDs, and household IDs. Test at least 100 conflicting-signal cases. I would not start by inventing a traveling consent token: copies and aggregates will lose it; use immutable decision IDs plus a central policy decision service.\n- [ ] **Build executable lineage for the pilot.** Inventory every table, reverse-ETL job, audience, partner feed, feature set, and model receiving pilot data. For each hop, record owner, identifiers, purposes, retention, enforcement method, and available deletion/suppression receipt. Mark every unknown or unverifiable hop as such rather than treating attestation as proof.\n- [ ] **Install enforcement at controllable choke points.** Gate warehouse views, feature generation, reverse ETL, and audience uploads against the current decision ledger; maintain durable suppression lists so deleted people are not reintroduced. Run a seeded opt-out through each destination and capture API responses, audience rebuild results, timestamps, and post-enforcement membership checks.\n- [ ] **Set an honest policy for derived data and models.** Classify features and models by whether subject-level contribution can be identified. For the pilot, stop future scoring/activation for opted-out people and measure retraining without their rows. Where deletion from a trained model cannot be demonstrated—including platform lookalikes—label the control “prospective suppression/retraining,” not “deletion” or “unlearning.”\n- [ ] **Run an adversarial audit and publish the gaps.** Seed synthetic identities across all pilot paths, trigger GPC and account-level deletion separately, and verify outcomes within the promised SLA. Produce an evidence bundle containing source signals, resolved identities, policy decisions, downstream receipts, residual copies, model status, failures, and named remediation owners; require zero unexplained pilot failures before expanding scope.",
+          "first_move": "Pick one customer journey and list every place its data is copied or used.",
+          "hardest_part": "The genuinely hard part is proving that a person’s influence is gone from opaque partner systems, aggregates, and already-trained models that expose neither lineage nor deletion primitives.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 472,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 854,
+            "output_tokens_details": {
+              "reasoning_tokens": 301
+            },
+            "total_tokens": 1326
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "[ ] 1. Map every egress sync out of the warehouse and tag each downstream destination as verifiable, pollable, or an uninspectable black box. [ ] 2. Switch all ad platform audience syncs from delta deletes to rolling 14-day full refreshes so stale records expire naturally rather than relying on unprovable deletion APIs. [ ] 3. Plant synthetic canary records with dedicated tracking links into your customer match syncs to programmatically test whether suppressed IDs are still served ads. [ ] 4. Add automated pre-build assertion checks on ML feature stores that immediately fail model training pipelines if any training record contains a consent revocation timestamp older than the snapshot date. [ ] 5. Define and code a strict deterministic threshold for GPC signals that explicitly specifies when a browser-level opt-out joins to a CRM record versus remaining scoped to the cookie. [ ] 6. Draft a joint technical-legal SLA that explicitly removes model unlearning from compliance scope, defining model retraining cadences as the sole mechanism for feature purging.",
+          "first_move": "Switch all ad platform audience syncs to a 14-day hard expiration so unprovable records drop out automatically.",
+          "hardest_part": "Ad platforms are cryptographic black boxes that never confirm row-level drops, and neural network weights cannot mathematically excise a single user contribution without a full retrain.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 348,
+            "candidatesTokenCount": 289,
+            "totalTokenCount": 2051,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 348
+              }
+            ],
+            "thoughtsTokenCount": 1414,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "fifty-words",
+        "label": "Fifty words",
+        "instruction": "Fifty words or fewer. No preamble, no caveats. The compression is the point: keep only what you would keep if you could keep one thing."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Forget a universal consent token; nobody will honor it. Gate every egress through one resolution service that stamps purpose at join time, so unpermitted records can't be materialized. Verify with seeded canary identities opted out and watched for reappearance in each downstream hop. For models, abandon unlearning — buy expiry via retrain cadence.",
+          "first_move": "Inventory every path data leaves the warehouse, and seed fake opted-out people down each one.",
+          "hardest_part": "Once a copy lands in an agency segment or an ad platform's audience, you have no read access to prove what happened to it.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 941,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 316,
+            "output_tokens_details": {
+              "thinking_tokens": 108
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Scope one activation path: map identity, enforce purpose at each egress, require sink receipts, and probe with canaries. Tokens alone fail when intermediaries strip them; models require retraining or validated unlearning.",
+          "first_move": "Build the lineage ledger for one audience.",
+          "hardest_part": "Platforms expose neither durable policy propagation nor contribution-level deletion proof.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 477,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 604,
+            "output_tokens_details": {
+              "reasoning_tokens": 516
+            },
+            "total_tokens": 1081
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Stop trying to trace lineage downstream; walled gardens will never report back. I would invert it: treat consent as an egress firewall. Kill persistent audience syncs entirely, shifting to short-lived, ephemeral activations with strict time-to-live expirations, accepting that unlearning from trained weights is currently impossible.",
+          "first_move": "Find every pipeline that copies customer IDs outside your database without an automatic expiration date.",
+          "hardest_part": "Ad networks and trained models permanently absorb identity into aggregate weights and opaque proprietary graphs where individual deletion is mathematically impossible.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 351,
+            "candidatesTokenCount": 119,
+            "totalTokenCount": 972,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 351
+              }
+            ],
+            "thoughtsTokenCount": 502,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "haiku",
+        "label": "A haiku",
+        "instruction": "Three lines, 5-7-5 syllables. A severe constraint on a serious problem: what survives the compression is what you actually think matters most."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Copies never ask.\nLease, don't send—copies expire.\nRetrain on a clock.",
+          "first_move": "Inventory every place a person's record gets copied and give each copy an expiry date, instead of trying to chase opt-outs into them.",
+          "hardest_part": "Deletion in a copy-propagating stack is unenforceable after the fact, and no amount of tokens or logs fixes a model that already learned the person — only expiry and scheduled retraining make the claim verifiable.",
+          "confidence": "low",
+          "usage": {
+            "input_tokens": 942,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 583,
+            "output_tokens_details": {
+              "thinking_tokens": 410
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Trace all data hops\nBind purpose to each copy\nModels won't forget",
+          "first_move": "Trace every data hop.",
+          "hardest_part": "Derived data and trained models cannot reliably forget one person without retraining.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 478,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 486,
+            "output_tokens_details": {
+              "reasoning_tokens": 427
+            },
+            "total_tokens": 964
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Sync only on lease / Short-lived keys that must refresh / Let the untouched die",
+          "first_move": "Switch every external audience sync to auto-expire after seven days so records drop unless actively re-verified.",
+          "hardest_part": "Ad platforms and machine learning weights are irreversible black boxes that give buyers no cryptographic proof of what was actually purged.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 353,
+            "candidatesTokenCount": 79,
+            "totalTokenCount": 2463,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 353
+              }
+            ],
+            "thoughtsTokenCount": 2031,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "lullaby",
+        "label": "A lullaby",
+        "instruction": "Write it as a short lullaby: three or four gentle rhyming couplets someone could actually sing. Soft on the surface, honest underneath. The problem is still unsolved when the song ends, and the song should know it."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Hush now, the pixel is sleeping at last;\none gate for the copies, one stamp as they pass.\n\nWrite every hop down — and the guesses as well —\nso the audit's a replay, not stories we tell.\n\nShard what you train, so forgetting is cheap;\nstill the lookalike dreams of you deep in its sleep.\n\nSleep, little record. The warehouse is wide.\nWe built you a receipt, not a pair of closed eyes.\n\n(Where I'd break from the usual answer: I would not start by trying to invent a portable consent token. That's a standards fight you will lose, because Meta and Google have no reason to honor your schema. Start instead with a single egress chokepoint you actually control — every reverse-ETL sync, every audience upload, every agency extract goes through one service that checks consent at send time and writes an immutable log of what left, for whom, under what purpose. That gives you replayable evidence instead of attestation, inside your own walls. For models, give up on unlearning; use sharded training so a deletion only forces retraining of a few slices, and keep consent-fragile features out of the long-lived ones. For GPC, be honest that browser-to-CRM resolution is a probabilistic guess — log the guess and its confidence, and let the auditor see it rather than laundering it into a claim. What's left unsolved: anything already copied outward, and any partner who simply tells you it's fine.)",
+          "first_move": "Force every outbound data push through one service that checks consent at send time and logs exactly what it sent and why.",
+          "hardest_part": "Once a record leaves your perimeter — into a platform audience, a co-op, or the weights of a trained model — you can't verify anything, only ask nicely, so honest proof shrinks to proof-of-your-own-behavior.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 966,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 1880,
+            "output_tokens_details": {
+              "thinking_tokens": 1253
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "First trace every copy down each warehouse trail,\nFor a token without sink controls is dressed-up fail.\n\nMap browser choice to known accounts, with purpose, scope, and time,\nThen seek signed receipts from every tool that joins the line.\n\nKeep feature lineage; quarantine, retrain, and compare,\nBut perfect model unlearning is no promise I would dare.\n\nLet auditors replay the chain and mark each hidden seam,\nFor closed platforms may not prove it—and unsolved remains the dream.",
+          "first_move": "I would trace one real opt-out through every system and vendor.",
+          "hardest_part": "Closed platforms and trained models cannot reliably prove that a person’s data or influence is gone.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 494,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 678,
+            "output_tokens_details": {
+              "reasoning_tokens": 516
+            },
+            "total_tokens": 1172
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Hush now, darling, drop the row and wipe the primary key, / but shadows drift to walled domains across an open sea. / We sign the pledge to silence them and cleanse the daily stream, / yet model weights remember what was whispered in the dream. / Sleep beneath the audit stamp, let rest your troubled mind, / for no one knows the way to catch what's scattered far behind.",
+          "first_move": "Map every external pipe where hashed identities leave our boundary before touching consent tooling.",
+          "hardest_part": "Once user data transforms into model weights or enters partner black boxes, subtraction is mathematically impossible without starting over.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 368,
+            "candidatesTokenCount": 141,
+            "totalTokenCount": 1668,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 368
+              }
+            ],
+            "thoughtsTokenCount": 1159,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    }
+  ]
+}
