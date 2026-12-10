@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-10",
+  "generated_at": "2026-12-10T04:32:07.929Z",
+  "provenance": {
+    "prompt_version": "2026-11-02.1",
+    "samples_per_question": 3,
+    "harness_version": 1,
+    "model": "claude-opus-5"
+  },
+  "window": {
+    "from": "2026-06-10",
+    "to": "2026-12-10",
+    "months": 6
+  },
+  "based_on": {
+    "boards": [
+      "2026-08",
+      "2026-09",
+      "2026-10",
+      "2026-11",
+      "2026-12"
+    ],
+    "solution_days": 114
+  },
+  "model": "claude-opus-5",
+  "usage": {
+    "input_tokens": 41718,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1991,
+    "output_tokens_details": {
+      "thinking_tokens": 613
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "themes": [
+    {
+      "name": "No Ground Truth to Measure Against",
+      "plain": "Most of these problems have no answer key. Nobody can confirm who is the same person, which ad caused a sale, which visitor was a machine, or what an AI assistant will say next time, so the models start by building one small set of verified cases and grading everything else against it.",
+      "evidence": "Today on durable, consent-aware cross-channel identity resolution all three models start by measuring current error (a consented truth panel, written-down permitted uses, logins that disagree across devices), echoing the fixed prompt panels proposed for answer engine optimization, the labeled agent sessions proposed for distinguishing and governing agentic traffic, and the standing holdouts proposed for cross-channel incrementality.",
+      "problem_ids": [
+        "identity-resolution-decay",
+        "aeo",
+        "cross-channel-incrementality",
+        "agent-traffic-identification",
+        "b2b-buying-group-signal-loss",
+        "genai-content-governance"
+      ],
+      "trend": "rising"
+    },
+    {
+      "name": "Nobody Can Verify Downstream",
+      "plain": "Once data, a dollar, or a message leaves your own systems, you cannot see inside the partner, ad platform, or trained model that now holds it. The best on offer is watching from outside with planted test records, short-lived lists, and contracts.",
+      "evidence": "Provable downstream consent, deletion and purpose enforcement draws seeded opt-out profiles, expiring audience syncs, and the repeated point that a trained model cannot forget one person, while identity resolution and integrity of ad supply hit the same wall of closed platforms that will not let you read back what happened.",
+      "problem_ids": [
+        "consent-enforcement-downstream",
+        "identity-resolution-decay",
+        "generative-ad-supply-integrity",
+        "synthetic-ad-inventory-quality",
+        "cross-channel-incrementality"
+      ],
+      "trend": "steady"
+    },
+    {
+      "name": "Judgment That Won't Compile",
+      "plain": "The hardest calls are about meaning and money, not data: what the word customer means, whether evidence really backs a claim, what a message is worth. No formula settles these, because the disagreement usually has a budget attached.",
+      "evidence": "On the governed semantic context layer all three models call conflicting definitions a political settlement rather than a modeling gap, generative content governance keeps landing on implied claims that only a human reviewer catches, and journey orchestration stalls because no one can price a conversion against customer fatigue.",
+      "problem_ids": [
+        "semantic-context-layer",
+        "genai-content-governance",
+        "cross-channel-journey-orchestration",
+        "identity-resolution-decay"
+      ],
+      "trend": "steady"
+    },
+    {
+      "name": "Incentives Before Standards",
+      "plain": "Many of these problems stall because whoever holds the answer gains nothing by sharing it, and no one can force them. So the models try to make honesty pay better than hiding, or stop waiting and work with what they already own.",
+      "evidence": "Distinguishing and governing agentic traffic turns on fast lanes and perks that make declaring better than spoofing, identity resolution notes that device and operating system owners profit from keeping people fragmented, and adjudicating machine-generated ad inventory notes the market earns money from pretending synthetic traffic is real.",
+      "problem_ids": [
+        "agent-traffic-identification",
+        "identity-resolution-decay",
+        "synthetic-ad-inventory-quality",
+        "generative-ad-supply-integrity",
+        "cross-channel-journey-orchestration",
+        "consent-enforcement-downstream"
+      ],
+      "trend": "steady"
+    },
+    {
+      "name": "Chokepoint Before Trust",
+      "plain": "When the models cannot trust who is acting or what happens next, they build one door they own and force every action through it. A sent email, a spent dollar, or an exported file cannot be called back, so the only real control happens before the action leaves.",
+      "evidence": "Safe, auditable agent execution draws the same proxy or gateway with hard spend and audience caps from all three models, downstream consent work funnels every data exit through one checkpoint, and journey orchestration proposes one shared contact ledger every channel must check before sending.",
+      "problem_ids": [
+        "agent-safe-execution",
+        "consent-enforcement-downstream",
+        "cross-channel-journey-orchestration",
+        "semantic-context-layer"
+      ],
+      "trend": "steady"
+    }
+  ]
+}

@@ -1,0 +1,608 @@
+{
+  "date": "2026-12-10",
+  "month": "2026-12",
+  "board_month": "2026-12",
+  "board_rank": 8,
+  "generated_at": "2026-12-10T04:31:43.476Z",
+  "provenance": {
+    "prompt_version": "2026-11-02.1",
+    "samples_per_question": 3,
+    "harness_version": 1
+  },
+  "problem": {
+    "canonical_id": "identity-resolution-decay",
+    "canonical_name": "Durable, Consent-Aware Cross-Channel Identity Resolution",
+    "plain": "recognizing the same person across devices"
+  },
+  "default_format": "lullaby",
+  "formats": [
+    {
+      "format": {
+        "id": "cmo-memo",
+        "label": "A memo to a CMO",
+        "instruction": "Write it as a short internal memo to a chief marketing officer. Plain language, no jargon they would have to look up. Around 120 words."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Memo: Cross-device identity\n\nI don't think we should chase a universal ID. None will arrive, and the ones that claim to be one are quietly probabilistic anyway.\n\nInstead: treat identity as a scored link with a known error rate, and let each use case set its own bar. Suppression needs near-certainty. Frequency capping can tolerate noise. Reach estimates can tolerate a lot.\n\nTo do that we need something the industry mostly skips: a truth set. A consented panel of our own customers, a few thousand people who tell us their devices, so we can actually measure how often our matches are wrong instead of trusting a vendor's claim.\n\nBuild consent revocation in from day one. A graph that can't forget becomes a liability the moment the law moves.",
+          "first_move": "Recruit a small panel of consenting customers who tell us every device they use, so we have something true to check our matches against.",
+          "hardest_part": "There is no ground truth for who is who, so every accuracy claim in this space is unfalsifiable until you build your own answer key — and consent keeps changing underneath it.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 832,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 550,
+            "output_tokens_details": {
+              "thinking_tokens": 177
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "To: CMO\nSubject: A practical attack on cross-channel identity\n\nWe should not pursue a universal person ID; incentives, laws and platform rules make that an unstable goal. I would start with narrow, consented use cases—first suppression and frequency control, not personalization—using authenticated customer relationships where available. Consent, permitted purpose, source and expiration would travel with every link, with revocation designed in from day one.\n\nWe would test identity methods separately by channel and publish measured false-match and missed-match rates rather than hiding them behind one score. Holdout tests would determine whether each added link reduces waste without causing harmful suppression. Clean rooms can support specific partnerships, but they are plumbing, not the solution.\n\nThe likely outcome is a portfolio of limited, auditable connections—not seamless recognition. Success means known boundaries, enforceable deletion and measurable value inside them.",
+          "first_move": "Choose one suppression use case and map exactly which consented identifiers and permissions it requires.",
+          "hardest_part": "The hardest part is preserving a person’s permissions as data moves across parties whose incentives, rules and identity coverage do not align.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 398,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 414,
+            "output_tokens_details": {
+              "reasoning_tokens": 169
+            },
+            "total_tokens": 812
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Vendors keep pitching universal identity graphs or data clean rooms, but an industry-wide single customer view is dead. Apple, Google, and global regulators will continue breaking external identifiers. We should stop treating cross-device recognition as an all-or-nothing engineering puzzle. Instead, I would anchor our recognized audience strictly to logged-in moments where people have a clear reason to identify themselves, and accept that this pool will be much smaller. For everyone else, we should completely abandon cross-channel stitching and switch to broad, contextual delivery. We will immediately run into a perceived drop in addressable scale, and teams will hate losing the illusion of precision, but chasing ghost matches across fragmented channels is currently wasting our budget.",
+          "first_move": "Measure exactly how much ad spend we currently waste by bidding on low-confidence probabilistic matches across devices.",
+          "hardest_part": "The companies controlling the operating systems and walled gardens have strong business incentives to ensure third-party identity resolution never works reliably.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 266,
+            "candidatesTokenCount": 222,
+            "totalTokenCount": 1132,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 266
+              }
+            ],
+            "thoughtsTokenCount": 644,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "three-moves",
+        "label": "Three moves",
+        "instruction": "Give exactly three moves, in order. One sentence each, then one sentence on what makes that move hard. Nothing else."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Move 1 — Stop chasing one durable person ID and instead define identity per decision, with an explicit error budget for each job: suppression and legal-basis checks demand high precision at low coverage, frequency capping tolerates fuzzy household-level links, and personalization sits somewhere in between, so I would build a resolution service that returns a graded confidence and a permitted-use flag rather than a binary match. What makes this hard: every downstream system — DSPs, ESPs, CDPs, measurement — is built to consume a single ID string, so a confidence-scored identity means rewriting activation interfaces and, harder, renegotiating how agencies and clients report reach and frequency.\n\nMove 2 — Build an independently maintained ground-truth set of genuinely authenticated, multi-device people (a paid, consented, instrumented panel plus first-party login truth from a few partners) and use it to publish measured precision and recall for every graph, provider and channel, broken out by cohort rather than as one headline match rate. What makes this hard: panels skew hard toward people who will accept being watched, so the error rates you measure are themselves biased, and the vendors whose numbers you would be publishing are often the same ones you need as data partners.\n\nMove 3 — Move consent and state out of the central graph and to the edge: carry purpose and jurisdiction as a signed, verifiable token attached to whatever identifier is in play, and hold frequency counters in distributed state (on-device, publisher-side, or at the SSP) so capping works without anyone assembling a person-level profile. What makes this hard: distributed counters are easy to double-count and trivial to game, nobody currently has an incentive to honor a cap they cannot verify, and the token standard only matters if two or three of the walled gardens agree to read it — which is a commercial fight, not an engineering one.\n\nWhere I disagree with the obvious answer: clean rooms and universal IDs are both being sold as the fix, and neither addresses coverage — a clean room can only compare identities its participants already hold, and a universal ID with 40% reach just relocates the gap rather than closing it; I would rather be honest about a scored, partial graph than ship a confident one that is quietly wrong in ways nobody measures.",
+          "first_move": "Write down, for each use case, how wrong a match is allowed to be before it causes real harm.",
+          "hardest_part": "The error rates of probabilistic matching are unknown rather than merely high, and the industry has no unbiased source of truth to measure them against.",
+          "confidence": "low",
+          "usage": {
+            "input_tokens": 822,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 1178,
+            "output_tokens_details": {
+              "thinking_tokens": 345
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "1. I would reject the universal-ID goal and define a consent-scoped, purpose-specific identity graph whose links, provenance, permitted uses, expiration and deletion obligations are explicit. This is hard because consent, legal roles and platform permissions differ by jurisdiction and can change after a link is created.\n2. I would establish deterministic, consented cohorts as partial ground truth, then evaluate probabilistic links with channel-specific holdouts and measured false-merge and false-split costs rather than claiming a single match rate. This is hard because ground truth is sparse and systematically biased toward logged-in, high-engagement users.\n3. I would deploy narrowly—starting with suppression and frequency capping—with conservative thresholds, abstention, short TTLs and auditable deletion propagation before considering personalization. This is hard because participants have conflicting incentives and enforcement must survive data copies across systems they do not jointly control.",
+          "first_move": "Define a consent-scoped identity graph instead of pursuing a universal identifier.",
+          "hardest_part": "The hardest problem is proving and maintaining permissible identity links when consent, policy and data ownership keep changing.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 389,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 664,
+            "output_tokens_details": {
+              "reasoning_tokens": 427
+            },
+            "total_tokens": 1053
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "1. Stop chasing a universal spine and narrow identity resolution to high-utility direct authentication loops where clear value trades motivate consumers to log in across touchpoints. Most brands lack the utility or leverage required to convince consumers to log in everywhere. 2. Replace persistent probabilistic profiles with short-lived, temporal session clusters that expire within days rather than tracking a person indefinitely. Marketing attribution and frequency-capping incentives are economically structured around long-term tracking windows that collapse when data is treated as ephemeral. 3. Shift identity resolution and consent verification into user-owned edge hardware using cryptographic tokens rather than server-side clean rooms. Operating system gatekeepers have no commercial incentive to expose the low-level device primitives needed for independent cross-channel arbitration.",
+          "first_move": "Stop trying to construct a universal ID and map where users naturally log in across our touchpoints.",
+          "hardest_part": "The platform gatekeepers who control the operating systems profit directly from preventing third parties from bridging device boundaries.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 255,
+            "candidatesTokenCount": 222,
+            "totalTokenCount": 1588,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 255
+              }
+            ],
+            "thoughtsTokenCount": 1111,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "pseudocode",
+        "label": "Pseudocode",
+        "instruction": "Express the approach as short annotated pseudocode. The comments should carry the reasoning; the code should carry the structure. Around 15 lines."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "# Premise I'd reject: that this is an ID problem. It's a measurement-and-policy problem.\n# Nobody ships P(same human) with an error bar. Start there.\n\nedge = (idA, idB, evidence, source, consent_scope, jurisdiction, observed_at)\n\ndef score(edge):\n    p = model(evidence)                      # P(same human|evidence), not a vendor \"match confidence\"\n    p = decay(p, age, halflife[idA.type])    # IDs rot. model the rot instead of pretending durability\n    return calibrate(p, panel)               # panel = consented, cross-device, legally clean truth set\n\ndef resolve(seed, purpose, jurisdiction):\n    E = [e for e in edges if consent_permits(e, purpose, jurisdiction)]\n    # consent is a predicate on each edge, not a flag on a profile.\n    # the same person resolves to DIFFERENT clusters per purpose. that's correct, not a bug.\n    tau = threshold[purpose]                 # suppress: loose (over-suppression is cheap)\n                                             # personalize / join to PII: tight (a wrong join is a breach)\n    return cluster(E, score >= tau), expected_error(tau)   # never return a cluster without its error rate\n\ndef frequency_cap(imp):                      # heresy: don't resolve identity at all\n    # capping needs distribution control, not recognition. device-local counters plus a\n    # panel-estimated cross-device overlap lands within a few points of truth at a fraction of the risk.\n    return local_counter(device) and reach_model(panel).project(campaign)\n\nassert query_budget(requester)               # repeated differential queries rebuild the graph you refused to ship\nlog(edge.provenance)                         # deletion must propagate into derived clusters or it's pure liability\n\n# What I expect to hit: panel bias (below), buyers who want a cluster not a probability,\n# and EU counsel correctly ruling that a calibrated probabilistic link is still personal data.",
+          "first_move": "Take the identity links we already buy and act on, and measure how often they're actually wrong against a small truth set — before building anything.",
+          "hardest_part": "Everything downstream depends on a calibration panel, and the people who consent to being measured are systematically unlike the people whose identities are hardest to resolve, so the error bars are least trustworthy exactly where they matter most.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 831,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 2373,
+            "output_tokens_details": {
+              "thinking_tokens": 1542
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "attack_identity_resolution():\n  choose(use_case=\"consented suppression\", markets=2, channels=3)  # Start where false merges have bounded harm and value is measurable.\n  reject(goal=\"universal person ID\")  # Ubiquity, durability, accuracy and policy acceptability remain incompatible.\n  define_identity_scope(purpose, controller, jurisdiction, channel, expiry)  # Identity is an authorized claim, not a permanent fact.\n  build_consent_ledger(events=[grant, deny, revoke], provenance=true)  # Every activation must be reconstructible and revocable.\n  ingest_deterministic_links(login, CRM, app, transaction)  # Use strong signals, while measuring their selective and biased coverage.\n  mint_rotating_scoped_tokens()  # Avoid a reusable cross-ecosystem identifier that becomes surveillance infrastructure.\n  generate_candidate_links(within_allowed_scope=true)  # Clean rooms can execute this, but cannot create missing overlap or truth.\n  score_links(model, uncertainty, signal_age)  # Probabilistic matches should decay and retain calibrated uncertainty.\n  require_thresholds(use_case_costs) else abstain  # A suppression merge and a personalization merge need different risk tolerances.\n  propagate_revocation(tokens, links, audiences, downstream_receipts)  # Deletion without activation-side propagation is incomplete.\n  cap_frequency(expected_person_impressions)  # Use uncertainty-aware estimates rather than pretending the graph is exact.\n  test_holdouts(by_channel, coverage, cohort)  # Compare incremental waste reduction and privacy failures against no linking.\n  audit_false_merges_and_splits(panel, support_cases, synthetic_collisions)  # Ground truth is scarce, so triangulate instead of claiming precision.\n  expire_links_and_reauthorize()  # Durability should come from renewed relationships, not immortal identifiers.\n  expand_only_if(error_bounds, revocation_latency, incrementality) meet policy  # Expect partial coverage; publish abstention and blind spots.",
+          "first_move": "I would pilot consented suppression in a few channels where outcomes and matching errors can be measured.",
+          "hardest_part": "The genuinely hard part is estimating false merges and false splits for people outside observable deterministic overlap, where unbiased ground truth barely exists.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 392,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 800,
+            "output_tokens_details": {
+              "reasoning_tokens": 317
+            },
+            "total_tokens": 1192
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "# Discard the universal ID assumption; treat identity as an ephemeral, edge-weighted graph.\ndef evaluate_identity_link(touchpoint, incoming_signal, consent_token):\n    # 1. Enforce cryptographically verifiable consent before inspecting user data.\n    if not verify_consent_scope(consent_token, touchpoint.channel):\n        return route_to_cohort_only(touchpoint)\n    # 2. Prefer pairwise publisher-scoped tokens over universal plaintext or static hashes.\n    pseudonym = hmac_sha256(incoming_signal.core_id, touchpoint.domain_salt)\n    candidate_edges = graph.query_edges(pseudonym)\n    # 3. Model matching as a decaying half-life, not a persistent deterministic truth.\n    edge = select_best_edge(candidate_edges)\n    edge.weight *= time_decay(edge.last_authenticated_at, touchpoint.channel)\n    # 4. Never guess on high-stakes actions; bifurcate by task criticality.\n    if touchpoint.task == 'suppression' and edge.weight > 0.40:\n        return edge.cluster_id # Loose threshold avoids wasted spend\n    if touchpoint.task == 'personalization' and edge.weight > 0.85:\n        return edge.cluster_id # Strict threshold avoids creepy/wrong experiences\n    # 5. Gracefully degrade to differential privacy cohorts rather than bad probabilistic guesses.\n    return fall_back_to_differential_privacy_cohort(touchpoint.local_context)",
+          "first_move": "Measure how much money is actually lost from duplicate ads and broken attribution before trying to link devices.",
+          "hardest_part": "The major operating systems and browsers actively break cross-site linkages, making durable cross-device identity an adversarial problem rather than a cooperative technical one.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 259,
+            "candidatesTokenCount": 413,
+            "totalTokenCount": 2184,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 259
+              }
+            ],
+            "thoughtsTokenCount": 1512,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "checklist",
+        "label": "A checklist",
+        "instruction": "Give a checklist someone could actually run next quarter. Each item concrete enough to be marked done or not done. Six items at most."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "1) Stand up a cross-device truth set before buying or building any graph. Recruit or carve out 20–50k people who are authenticated on at least two of: web, app, CTV app, and in-store loyalty. Done when you can publish a confusion matrix — precision and recall per edge type (hashed email↔MAID, IP+UA↔login, retailer ID↔CRM) — with confidence intervals. Expect the uncomfortable finding that your vendor's 'deterministic' edges are 10–30% inferred, and that you cannot distinguish a wrong match from a shared device without a household model.\n\n2) Split the consent ledger from the identity graph as separate systems with separate owners. The ledger stores (identifier, purpose, legal basis, jurisdiction, source, timestamp, revocation). Hard rule to encode: consent does not propagate across a probabilistic edge — a match is an inference, not a permission. Done when a service can answer 'may I use edge X for purpose Y in jurisdiction Z' in under 50ms in production, and when at least one planned activation gets blocked by it.\n\n3) Publish a written tiering policy that maps match confidence to permitted action, and enforce it in the activation path. Suggested starting bands: suppression and reach dedupe at ≥0.6 (error is cheap and privacy-benign), frequency capping at ≥0.8, personalization using first-party behavioral data only on consented deterministic edges, and nothing inferred ever used for sensitive categories. Done when the tier is a field on every audience push and a non-compliant push fails rather than warns. This is where I disagree with the default framing: the industry keeps trying to build one ID good enough for the hardest use case. Most of the actual waste is in suppression and dedupe, which tolerate far sloppier matching than personalization does. Solve the cheap half properly instead of waiting for the hard half.\n\n4) Model household and individual as distinct node types and measure the conflation rate explicitly. CTV and most commerce media resolve to a household or an account, not a person. Done when every graph output carries a node-type label and you have a measured estimate of what share of 'person' matches are actually household-level, broken out by channel.\n\n5) Run one adversarial decay and deletion drill. Measure the observed half-life of each edge type over the quarter, set TTLs from the measurement rather than from the vendor's claim, then submit a real deletion request through a real front door and trace it to every downstream system including the DSP and the clean room. Done when you have a dated timeline showing full propagation, or a written list of the places it did not reach.\n\n6) Price the problem with one incrementality test rather than a platform bake-off. Pick a single cross-channel use case — existing-customer suppression across CTV plus one social platform is the usual best candidate — and run a holdout. Done when you can state incremental cost per avoided wasted impression and the reach overlap you were previously blind to. If that number is small, the honest conclusion is to stop investing in the graph and spend the money on channel-level reach planning instead; expect this to be a real possibility, not a formality.",
+          "first_move": "Recruit a few tens of thousands of people who are logged in on more than one device so you have something true to measure your matching against.",
+          "hardest_part": "There is no ground truth for cross-device identity, so every accuracy claim in the market is unfalsifiable — and permission, unlike an identifier, genuinely cannot be inferred across a probabilistic link without creating the exact privacy harm the system is meant to avoid.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 825,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 2301,
+            "output_tokens_details": {
+              "thinking_tokens": 1127
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "- [ ] **Choose one bounded use case and corridor.** Select a single outcome—such as suppressing recent purchasers across CRM, one browser environment and one CTV partner—and document included jurisdictions, channels and partners. Explicitly reject “universal person ID” as the quarter’s goal.\n- [ ] **Build a purpose-specific permission ledger.** For every identifier and event, record consent purpose, source, timestamp, jurisdiction, allowed destinations, expiry and revocation status. Pass tests proving that missing, expired or conflicting permission defaults to no linkage or activation.\n- [ ] **Inventory identity signals and establish deterministic truth sets.** Classify each signal by provenance, coverage, expected lifetime and platform restrictions. Create consented validation sets from authenticated accounts or research participants; do not treat vendor graph outputs as ground truth.\n- [ ] **Implement a resolver that can abstain.** Produce time-limited, use-case-specific link claims rather than a permanent master ID. Attach method, confidence, provenance and allowed purposes; support negative evidence and revocation. Set precision thresholds in advance, with probabilistic links excluded where the harm from a false match is unacceptable.\n- [ ] **Run a controlled cross-channel pilot.** Use holdouts to measure incremental duplicate-reach reduction, over-suppression, under-suppression, frequency-cap accuracy and reachable consented coverage. Report confidence intervals and performance separately by channel and signal type; do not collapse them into one match-rate metric.\n- [ ] **Test failure and deletion paths before scaling.** Demonstrate end-to-end revocation and deletion within a defined SLA, then simulate stale consent, identifier recycling, shared devices, household/person confusion and loss of a major partner signal. Produce a go/no-go review listing where the system must continue to abstain.",
+          "first_move": "Pick one narrow suppression use case and document exactly where permission exists.",
+          "hardest_part": "The hardest part is obtaining representative ground truth for false matches without creating a more invasive identity dataset than the system is meant to avoid.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 391,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 736,
+            "output_tokens_details": {
+              "reasoning_tokens": 306
+            },
+            "total_tokens": 1127
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "1. Audit internal deterministic match reality: Calculate the exact percentage of active users who authenticate across both mobile app and web properties within 60 days, excluding all vendor-modeled matches. 2. Deploy event-driven consent revocation: Build automated webhook-based suppression that pushes opt-outs from your consent management tool directly to ad platform exclusion audiences within 60 minutes of capture. 3. Benchmark partner clean room match decay: Execute a deterministic join test with one commerce media or walled garden partner using only direct first-party hashed identifiers to measure actual match rates against pitch-deck estimates. 4. Shift CTV from person to household logic: Remove attempts to bind individual person IDs to CTV devices and implement deterministic household-level frequency caps based strictly on local IP and exposure windows. 5. Quantify over-suppression error rates: Audit current probabilistic suppression audiences against known buyers to measure how many active customers are wrongly suppressed by low-confidence graph edges. 6. Strip non-consented third-party graph edges: Deprecate third-party probabilistic bridge IDs and device graphs from production targeting feeds, restricting outbound activation to direct first-party deterministic identifiers.",
+          "first_move": "Audit the true overlap of your own authenticated customer logins across web, app, and offline transactions instead of trusting vendor graph estimates.",
+          "hardest_part": "Operating systems and walled gardens deliberately alter platform boundaries to destroy persistent links faster than marketers can re-engineer them.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 257,
+            "candidatesTokenCount": 317,
+            "totalTokenCount": 2018,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 257
+              }
+            ],
+            "thoughtsTokenCount": 1444,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "fifty-words",
+        "label": "Fifty words",
+        "instruction": "Fifty words or fewer. No preamble, no caveats. The compression is the point: keep only what you would keep if you could keep one thing."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Stop chasing a universal ID. Build a probabilistic graph where every edge carries a calibrated match probability and its own consent/jurisdiction state, both decaying over time. Then tier use cases by error tolerance: frequency capping survives 80% confidence, personalization and suppression don't. The hard part is proving calibration, continuously, against truth sets nobody owns.",
+          "first_move": "Measure how wrong our current matches actually are, using a small panel where we know the real answer.",
+          "hardest_part": "There's no ground truth at scale to calibrate against, so error rates stay estimates and consent state drifts the moment you stop looking.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 829,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 339,
+            "output_tokens_details": {
+              "thinking_tokens": 116
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Reject universal identity. Build consent-scoped, use-case-specific links: deterministic first; probabilistic only with calibrated uncertainty, abstention, expiry, and independent error audits. Propagate revocation; enforce caps locally.",
+          "first_move": "Set the maximum acceptable rate of wrongly linking people.",
+          "hardest_part": "Obtaining unbiased ground truth across closed platforms while consent changes.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 396,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 681,
+            "output_tokens_details": {
+              "reasoning_tokens": 591
+            },
+            "total_tokens": 1077
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Stop chasing a universal graph. Bind decentralized consent receipts to ephemeral keys minted only at verified authentication touchpoints, falling back to aggregate Bayesian reach curves elsewhere. Treat cross-channel identity as a transient, multi-party computation negotiated per transaction rather than a durable profile you own.",
+          "first_move": "Map where authenticated customer touchpoints naturally overlap across your estate without third-party enrichment.",
+          "hardest_part": "Platform gatekeepers will deliberately break any independent cross-device signal that threatens their closed ecosystems.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 260,
+            "candidatesTokenCount": 108,
+            "totalTokenCount": 858,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 260
+              }
+            ],
+            "thoughtsTokenCount": 490,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "haiku",
+        "label": "A haiku",
+        "instruction": "Three lines, 5-7-5 syllables. A severe constraint on a serious problem: what survives the compression is what you actually think matters most."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Stop chasing one key —\neach use bounds its own error;\nconsent rides each link.",
+          "first_move": "Build a small panel of people whose real device graph we actually know, and use it to measure how wrong our current matches are.",
+          "hardest_part": "There is no ground truth for \"same person,\" so match accuracy is essentially unfalsifiable — and everyone in the supply chain is paid to overstate it.",
+          "confidence": "low",
+          "usage": {
+            "input_tokens": 830,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 656,
+            "output_tokens_details": {
+              "thinking_tokens": 508
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Start with consent logs\nTest each link against ground truth\nErrors still may hide",
+          "first_move": "I would first define valid consent in each channel.",
+          "hardest_part": "Reliable cross-channel ground truth scarcely exists, so false matches can remain invisible.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 397,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 428,
+            "output_tokens_details": {
+              "reasoning_tokens": 361
+            },
+            "total_tokens": 825
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Stop chasing one key\nAnchor trust to local state\nBound the noise instead",
+          "first_move": "Measure where people actually sign in across our direct channels, and stop trying to stitch the rest.",
+          "hardest_part": "The dominant platform gatekeepers have direct financial incentives to break any cross-channel bridge they do not own.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 262,
+            "candidatesTokenCount": 92,
+            "totalTokenCount": 1019,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 262
+              }
+            ],
+            "thoughtsTokenCount": 665,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "lullaby",
+        "label": "A lullaby",
+        "instruction": "Write it as a short lullaby: three or four gentle rhyming couplets someone could actually sing. Soft on the surface, honest underneath. The problem is still unsolved when the song ends, and the song should know it."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Hush now — no one key opens every closed door,\nso stop the long hunt for one ID more.\n\nWe'll carry a guess with its error spelled out,\nand let every use say how much it can doubt.\n\nSuppression wants certain, a banner may stray,\nand consent rides along with the match either way.\n\nSleep, little graph — the gaps stay just as wide;\nwe don't close them, love. We just stop letting them hide.",
+          "first_move": "Pick one concrete use case — suppression — and measure how often our current matching gets it wrong, with real error bars.",
+          "hardest_part": "Identity is inherently uncertain, but the systems that consume it (caps, suppression, consent) are built to demand a yes or no, and the legal exposure lands on the wrong answer, not the honest uncertainty.",
+          "confidence": "low",
+          "usage": {
+            "input_tokens": 854,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 927,
+            "output_tokens_details": {
+              "thinking_tokens": 646
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Hush now, record each person’s choice by purpose, place, and time,\nAnd let each link expire when laws or wishes chime.\n\nBegin with proven logins; test each channel’s thread,\nKeep guesses out of personalization, and count the reach instead.\n\nFor caps and suppression, weigh each false match and miss,\nUse holdouts, deletion drills, and audits partner by partner on the list.\n\nNo graph will cross each garden, law, and screen in perfect light,\nWe’ll build a governed map of doubt—but not solve identity tonight.",
+          "first_move": "Write down exactly which uses each person agreed to, where, and for how long.",
+          "hardest_part": "The hardest part is measuring matching errors across closed platforms without creating the privacy risk the system is meant to reduce.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 413,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 559,
+            "output_tokens_details": {
+              "reasoning_tokens": 375
+            },
+            "total_tokens": 972
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Hush now, we stitch up the threads that we see, though browsers forget what a person might be. Close your eyes softly, clean rooms cannot tell, if two different shadows are sleeping as well. We whisper of consent while walled gardens grow, and guess in the dark what we never will know. Sleep now, my darling, the graph drifts away, still broken and scattered at break of the day.",
+          "first_move": "I would measure how often our simplest direct logins silently disagree across a phone and a laptop before paying for another identity vendor.",
+          "hardest_part": "The platform giants who control the physical hardware and operating systems profit directly from keeping identities fragmented outside their own walls.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 277,
+            "candidatesTokenCount": 162,
+            "totalTokenCount": 1315,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 277
+              }
+            ],
+            "thoughtsTokenCount": 876,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    }
+  ]
+}
