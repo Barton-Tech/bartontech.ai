@@ -1,0 +1,608 @@
+{
+  "date": "2026-12-11",
+  "month": "2026-12",
+  "board_month": "2026-12",
+  "board_rank": 9,
+  "generated_at": "2026-12-11T06:47:32.573Z",
+  "provenance": {
+    "prompt_version": "2026-11-02.1",
+    "samples_per_question": 3,
+    "harness_version": 1
+  },
+  "problem": {
+    "canonical_id": "cross-channel-journey-orchestration",
+    "canonical_name": "Globally Optimized Cross-Channel Journey Orchestration",
+    "plain": "coordinating messages across every channel"
+  },
+  "default_format": "cmo-memo",
+  "formats": [
+    {
+      "format": {
+        "id": "cmo-memo",
+        "label": "A memo to a CMO",
+        "instruction": "Write it as a short internal memo to a chief marketing officer. Plain language, no jargon they would have to look up. Around 120 words."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Memo: Global journey orchestration\n\nThe obvious move is to buy a central decision engine and let it pick the next best action everywhere. I'd push back. Channel feedback is too slow and uneven to train one brain, and no channel owner will hand over execution rights on day one.\n\nI'd start smaller and from the negative side: a shared contact and offer ledger every channel writes to, plus a veto layer that blocks contradictions and over-contact. Suppression is easier to agree on than optimization, and it buys most of the harm reduction.\n\nThen force one uncomfortable conversation: what are we actually maximizing, and who eats the loss when a channel's numbers drop so the customer's experience improves? That's a budget decision, not a model.\n\nExpect the ledger's data quality, not the math, to be the long pole.",
+          "first_move": "Get every channel to log what it sent to whom, into one shared place.",
+          "hardest_part": "Agreeing on a single goal means some channel owner has to accept worse numbers on purpose, and nobody's budget is structured to absorb that.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 850,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 478,
+            "output_tokens_details": {
+              "thinking_tokens": 109
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "To: CMO\nSubject: Starting cross-channel coordination\n\nI would not begin by building a universal decision engine. The data, channel controls and business incentives are too uneven, and a single score for “customer value” would hide real trade-offs.\n\nStart with one journey where channel conflict is measurable—such as acquisition through first purchase—and give a small central team authority over contact limits, offer eligibility and suppression across three major channels. Establish a few explicit outcomes: profit, conversion, complaints, opt-outs and repeat purchase. Run controlled tests against today’s channel-led approach, including holdout groups that receive fewer messages.\n\nThen expand only where we can reliably identify customers, act quickly and measure downstream effects. I would expect the hardest work to be governance: channel teams must surrender some budget control, while finance and service agree on trade-offs that no model can settle for them.",
+          "first_move": "Choose one high-volume journey and measure where its channels currently conflict.",
+          "hardest_part": "The hardest part is getting channel owners to accept shared goals and give up some control.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 404,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 336,
+            "output_tokens_details": {
+              "reasoning_tokens": 102
+            },
+            "total_tokens": 740
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "The software industry promises a central brain that decides every customer interaction, but that dream always fails. Channel tools report data too late, and your teams are rewarded for blasting their own channels regardless of overall harm. I would not try to pick the single best next action. Instead, I would build a universal suppression layer: a shared ruleset whose only job is to cancel planned outreach when another team just made contact or when a customer has an open service issue. To make this stick, we must first change how channel managers are compensated. If their bonuses depend on claiming credit for sales, they will always find ways to bypass the system.",
+          "first_move": "Pool the channel incentives and evaluate every marketing team against a single holdout group of customers who receive no outbound touches.",
+          "hardest_part": "You cannot write a formula for the perfect customer experience when short-term sales targets mathematically conflict with long-term brand goodwill, and no two leaders agree on the tradeoff.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 274,
+            "candidatesTokenCount": 217,
+            "totalTokenCount": 1521,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 274
+              }
+            ],
+            "thoughtsTokenCount": 1030,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "three-moves",
+        "label": "Three moves",
+        "instruction": "Give exactly three moves, in order. One sentence each, then one sentence on what makes that move hard. Nothing else."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Move 1: Instead of the obvious unified real-time decision engine over a CDP — which I think is where most of these programs die — build a thin arbitration layer that leaves every channel's optimizer intact but requires each to register intent against a shared customer contact ledger and honor global vetoes on frequency, offer conflict and service state (e.g. don't upsell someone with an open complaint). What makes it hard: half the channels never ask permission in time — ad platforms take audiences in batches, ESPs lock sends hours ahead — so the veto has to become pre-committed eligibility windows, which is strictly weaker than real-time arbitration and will quietly drift out of sync with reality.\n\nMove 2: Establish person-level global holdouts — customers suppressed from everything, not per-channel control groups — so every channel's claimed contribution is denominated in the same incrementality currency, which is the prerequisite for any objective function rather than the result of one. What makes it hard: global holdouts are contaminated by lookalike targeting and organic touches you don't control, they're politically unpopular because every channel owner loses measured credit, and the long-horizon outcomes you most care about (fatigue, LTV) have terrible statistical power at the sample sizes a single brand can hold out.\n\nMove 3: Once there's a shared currency, convert the constraint layer into a scarce-resource allocator — a weekly attention and margin budget per customer that channels bid into with calibrated incrementality estimates, scored over time so persistent over-bidders lose allocation. What makes it hard: channels are rationally incentivized to inflate bids, calibration scoring takes quarters to bite, and the moment allocation starts moving real money the blocker stops being technical and becomes whether a CMO will let channel budgets float against a model's output.",
+          "first_move": "Build a shared contact ledger that every channel must write to before it messages someone, and start enforcing a small number of hard vetoes.",
+          "hardest_part": "There is no shared measurement currency, so no channel can be told its locally good decision was globally bad in terms it accepts.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 840,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 1384,
+            "output_tokens_details": {
+              "thinking_tokens": 688
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Move 1: Establish a cross-functional control group and define a small, explicit objective function with hard constraints for consent, fatigue, margin, service risk, and channel eligibility, then run it in shadow mode. What makes this hard is that the weights encode contested business priorities, and long-term customer value cannot be observed quickly or cleanly. Move 2: Build a canonical, time-aware customer state and a minimal decision-and-feedback contract for each channel, treating missing identity, delayed outcomes, and execution failures as uncertainty rather than hiding them. What makes this hard is that identity resolution is probabilistic, APIs are asymmetric, and no technical layer can manufacture feedback that channels do not expose. Move 3: Test constrained policies on a few high-volume journeys using holdouts and incrementality measurement, preserve channel vetoes and contact caps, and expand control only where the evidence beats channel-local optimization. What makes this hard is that exploration can harm customers, off-policy evaluation is fragile, and independent budgets give teams incentives to resist globally beneficial decisions.",
+          "first_move": "Create a cross-functional control group and agree on objectives and hard customer constraints.",
+          "hardest_part": "The hardest part is securing agreement on trade-offs when outcomes are delayed and channel owners are rewarded locally.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 395,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 531,
+            "output_tokens_details": {
+              "reasoning_tokens": 264
+            },
+            "total_tokens": 926
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "First, instead of trying to choose the optimal action across every touchpoint, implement a centralized suppression layer that only has the authority to cancel outgoing messages based on global fatigue and negative signals. What makes this hard is that channel teams will actively resist a system whose primary observable effect is depressing their locally reported conversion metrics. Second, narrow the problem to arbitrating between just two overlapping channels—such as email and paid retargeting—using a shared definition of incremental margin rather than channel-specific attribution. What makes this hard is that reconciling real-time margin against the delayed, mismatched feedback loops of ad platforms requires causal modeling the industry still fakes with heuristic attribution. Third, strip journey logic out of the channel platforms and treat them strictly as dumb execution endpoints driven by an external customer state engine. What makes this hard is that major channel ecosystems, especially walled gardens, are commercially designed to resist being treated as dumb pipes and actively reward marketers for using their native optimization algorithms.",
+          "first_move": "I would deploy a shared suppression service that blocks outgoing communications across channels without trying to pick the winning content.",
+          "hardest_part": "Marketing teams and their vendors are economically measured on siloed channel metrics, so global optimization requires people to accept lower local numbers for an invisible aggregate gain.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 263,
+            "candidatesTokenCount": 278,
+            "totalTokenCount": 1614,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 263
+              }
+            ],
+            "thoughtsTokenCount": 1073,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "pseudocode",
+        "label": "Pseudocode",
+        "instruction": "Express the approach as short annotated pseudocode. The comments should carry the reasoning; the code should carry the structure. Around 15 lines."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "# Premise I'd reject: that this needs a central brain that picks the next best action.\n# Nobody will ever agree on one scalar objective, and no channel team will cede the serve-time call.\n# So: centralize scarcity, not decisions. The center sets prices; channels keep their models.\n\nevery 15m:                                  # cadence = slowest channel's feedback loop, not the fastest\n  S = merge(profile, exposures, tickets)    # accept staleness; stamp every field as_of, never pretend fresh\n  lambda = solve_duals(constraints=[max_touches(S), offer_exclusivity, margin_floor])\n      # lambda = price of one more touch / one more promise to THIS person.\n      # Constraints are things a VP can defend in a room. A utility weight is not.\n      # This is the political trick: arguing about caps is tractable, arguing about weights is not.\n\nat serve time, per channel c:\n  score = local_model[c].rank(candidates, S)  # channel owns its model and its budget, unchanged\n  pick  = argmax(score - lambda.touch - lambda.offer[c])   # center taxes, never decides\n  if is_async(c):                             # paid media, batch sends: no real-time arbitration exists\n     emit suppression + pre-commit list       # honest control surface for ~2/3 of channels\n  if is_service_or_transactional(c): bypass   # or fatigue pricing will quietly strangle support\n\nnightly:\n  lambda.update(outcomes, forced_holdout)     # 3-5% get randomized contact caps, permanently\n      # this holdout IS the program. The fatigue externality is unidentifiable from observational logs\n      # because contact volume is endogenous to intent. Everything else is plumbing.\n  log(wanted_vs_fired per channel)            # the tax only survives if you can show each owner its P&L\n\n# Where I expect this to break: lambda is only as good as a long-horizon fatigue estimate,\n# and the experiment that identifies it costs real in-quarter revenue to run. Also, the first time\n# the price suppresses a channel's best-performing send, you get an attribution fight, not a modeling problem.",
+          "first_move": "Run one randomized contact-cap holdout so we can actually price what an extra message costs us.",
+          "hardest_part": "The cost of an extra message is a long-horizon, cross-channel counterfactual that can't be read off historical logs, and the experiment that would reveal it means deliberately under-contacting paying customers.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 849,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 2387,
+            "output_tokens_details": {
+              "thinking_tokens": 1527
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "scope = select(journey, 2_to_3_channels, measurable_harm)       # “All channels” is not a credible starting boundary.\nauthority = map_decision_rights(scope)                           # If teams cannot cede control, optimization remains advisory.\noutcomes = define_vector(conversion, margin, fatigue, service, LTV) # I would not force disputed goals into one universal score.\nconstraints = agree(hard_caps, exclusions, budgets, SLAs)        # Encode policy and customer protections before preferences.\nstate = build_time_ordered_event_log(scope)                      # Preserve source, latency and uncertainty instead of inventing completeness.\nactions = normalize(channel_actions, costs, eligibility, expiry) # Uneven APIs require a small common execution contract.\nunknowns = represent_missing_state_explicitly()                   # Missing data is risk, not a neutral customer attribute.\nbaseline = log(current_policies, propensities, overrides)         # Counterfactual learning is impossible without exposure context.\neffects = estimate_incremental_effects(actions, outcomes, horizon) # Predict response lift, not merely likelihood to respond.\npolicy = optimize_under_constraints(effects, uncertainty)         # Prefer robust Pareto choices over a brittle weighted objective.\npolicy = add_contact_pressure_and_holdout_actions(policy)         # Silence must be a first-class action, not execution failure.\nshadow = replay_and_score(policy, historical_plus_live_traffic)   # First expose contradictions and unsafe recommendations without control.\nexperiment = randomize_safe_decision_margins(shadow)              # Exploration should be bounded, reviewed and reversible.\nmonitor = track(outcomes, guardrails, drift, channel_overrides)    # Delayed harm and manual leakage can invalidate apparent gains.\nrollback_if(guardrail_breach OR uncertainty_spike)                 # Local channel rules remain the safety fallback.\nexpand_only_if(causal_gain AND governance_holds)                   # Scale one channel or journey at a time; expect the objective to stay contested.",
+          "first_move": "Choose one high-volume journey where two or three channels are visibly working against each other.",
+          "hardest_part": "The hardest part is identifying long-term causal tradeoffs while stakeholders disagree about which customer and business outcomes may be sacrificed.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 398,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 833,
+            "output_tokens_details": {
+              "reasoning_tokens": 353
+            },
+            "total_tokens": 1231
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "// Central brains picking exact messages fail on latency and politics; run an internal shadow-tax economy instead.\nglobal_shadow_prices = learn_opportunity_costs(churn_risk, fatigue_decay, channel_budgets)\n\ndef handle_channel_trigger(customer_id, channel_id, proposed_action):\n    # Accept that state will always be partially stale and fragmented across platform APIs\n    state = read_approximate_state(customer_id)\n    expected_gain = proposed_action.estimate_local_lift(state)\n    \n    # Tax the channel for consuming this customer's finite attention quota\n    cross_channel_tax = global_shadow_prices.get_marginal_cost(customer_id, proposed_action.type)\n    if expected_gain < cross_channel_tax:\n        return NO_OP // Doing nothing is the most undervalued action in marketing tech\n    \n    # Avoid distributed two-phase commits across SaaS tools; grant a short lease and fire locally\n    acquire_short_lease(customer_id, proposed_action.type)\n    dispatched = channel_id.dispatch(proposed_action)\n    \n    # Async feedback adjusts customer-level shadow prices without blocking execution\n    queue_price_adjustment(customer_id, dispatched, decay_curve)",
+          "first_move": "Measure how often two different channels contact the same customer within two hours, and calculate the resulting opt-out rate.",
+          "hardest_part": "Channel teams have independent budgets and revenue targets, so they actively resist any system that can silently suppress their campaigns.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 267,
+            "candidatesTokenCount": 369,
+            "totalTokenCount": 1905,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 267
+              }
+            ],
+            "thoughtsTokenCount": 1269,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "checklist",
+        "label": "A checklist",
+        "instruction": "Give a checklist someone could actually run next quarter. Each item concrete enough to be marked done or not done. Six items at most."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "My main disagreement with the standard answer: don't start by building a decision layer that picks the next best action globally. Start by building a veto layer and a measurement spine. Negative control is politically obtainable; positive control is not, and until you can measure a global effect you have no evidence to win the positive-control fight with. Everything below is sequenced on that premise.\n\n**1. Stand up a single outbound/inbound touch ledger before anything else.**\nDone = append-only event log, person-keyed, containing every outbound message and every inbound response across at least email, push/SMS, web, app, and service contacts, with send timestamp and ingest latency recorded as a field. Publish a weekly completeness report: % of sends represented, median and p95 ingest lag per channel. Target something like 95% coverage at <15 min for owned channels. You will discover that two or three channels literally cannot emit a send event in near-real-time (batch ESP exports, agency-run paid, a legacy IVR). Write that down as a known blind spot rather than papering over it. Paid media should be scoped out of per-person arbitration entirely for now — it is audience-based, delayed, and privacy-constrained; treat it as suppression-list-only.\n\n**2. Ship a service-state veto in week one of having the ledger.**\nDone = anyone with an open high-severity ticket, an active return/dispute, or a failed delivery is suppressed from promotional sends across all owned channels, enforced centrally, with an override path. This is the cheapest, least contested win available and it establishes the precedent that a central layer can say no. Measure it: complaint rate and unsubscribe rate in the affected cohort, pre/post.\n\n**3. Establish a permanent person-level global holdout that every channel honors.**\nDone = 1–3% of the base, randomized at person level, excluded from all owned marketing, with a documented read-out cadence and a named owner who can refuse channel requests to borrow it. This is the single most valuable asset in the program and the one every channel team will try to kill at planning time. Without it, every channel claims the same conversion and no cross-channel claim is falsifiable. Expect to lose a quarter arguing about its size and about whether it 'wastes' revenue.\n\n**4. Get a constraint set signed, not an objective function.**\nDone = a one-page document, signed by channel owners and finance, specifying hard constraints: max promotional contacts per person per week across all channels; minimum gap between contacts; no two live discount depths on the same SKU for the same person; no promotional contact during an open service event. I think the industry's search for an agreed objective function is partly a category error — it's a governance negotiation dressed as a math problem, and long-term value in particular cannot be estimated causally well enough to carry a weight in a loss function. Put CLV in as a monitored constraint read off the global holdout, not as a term you optimize against. Agreeing on what you will never do is tractable in a quarter; agreeing on a weighting is not.\n\n**5. Run the arbitration engine in shadow mode against the constraint set for a full quarter.**\nDone = every pending candidate message is scored by the central layer, a decision is logged, and the channel's actual send is also logged — with a weekly divergence report. You are looking for two numbers: how often the central layer would have vetoed, and how often channel models disagree in a way that reveals they aren't comparable. The latter is the real finding. Each channel's propensity score is trained on its own self-selected population, so the bids are not on a common scale; you cannot rank an email score against a push score without a calibration step. Plan to spend most of this quarter building per-channel calibration against a common outcome measured on holdout traffic, and expect the calibration to drift.\n\n**6. Convert the veto into arbitration via budget-preserving bidding, not budget confiscation.**\nDone = at least two channels submitting bids in a shared currency (expected incremental margin per contact) into a central contact quota, with their budgets still owned by them. The central layer sets the reserve price and the fatigue quota; it does not take the money. This is the design choice that makes the org chart survivable — you are not asking anyone to give up a P&L line, you are asking them to compete for a scarce resource you now measure.\n\nWhat I expect to go wrong and would not pretend otherwise: delayed feedback breaks any bandit you want to run (email response windows are days, bandits want hours), so you'll need surrogate rewards recalibrated against true outcomes quarterly, and surrogate gaming is a real failure mode. Credit assignment over sequences stays unsolved — the global holdout tells you the aggregate effect of the whole system, not which touch mattered. And you should assume at least one channel will quietly route around the veto layer; detect it in the ledger rather than trusting the policy.",
+          "first_move": "Build one shared log of every message sent and every response received, per person, across all owned channels — and publish how complete and how late it is.",
+          "hardest_part": "The global optimum is defined over message sequences you never observe, so the only honest measurement is an expensive person-level holdout that every channel team has an incentive to erode.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 843,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 2965,
+            "output_tokens_details": {
+              "thinking_tokens": 1269
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "- [ ] Pick one customer journey, two channels, one market and a 90-day decision horizon; document which decisions the orchestration layer may make and which remain owned by channel teams.\n- [ ] Create a decision-time state contract covering identity confidence, consent, recent contacts, active offers, purchases, service cases and channel eligibility; measure field completeness, latency and identity-match error on real traffic.\n- [ ] Agree on a deliberately imperfect scorecard: incremental margin, conversions, contact volume, opt-outs, complaints and service escalations; set hard guardrails before combining metrics into any objective function.\n- [ ] Instrument every eligible action with decision ID, alternatives considered, propensity or randomization probability, execution result, cost and delayed outcomes; verify that records reconcile across decisioning, delivery and outcome systems.\n- [ ] Run a shadow policy plus a small randomized holdout against existing channel rules; do not start with reinforcement learning—the immediate goal is to estimate cross-channel interference and determine whether effects are identifiable with available data.\n- [ ] Review results with channel, finance, service, privacy and experimentation owners; mark the quarter successful only if they approve one limited live test, its budget-transfer rules, stop conditions and a named owner empowered to resolve channel conflicts.",
+          "first_move": "I would narrow the problem to one journey and two channels where conflicting decisions are already measurable.",
+          "hardest_part": "The hardest part is securing a shared, enforceable objective when channel owners bear different costs and receive different credit.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 397,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 406,
+            "output_tokens_details": {
+              "reasoning_tokens": 85
+            },
+            "total_tokens": 803
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "1. Deploy a shared suppression table across email, push, and paid ad audiences to enforce one basic rule: silence all outbound marketing within 48 hours of an open high-priority customer service ticket. 2. Build a unified touchpoint ledger for a random 5% customer cohort, joining outbound event timestamps from the ESP, push platform, SMS gateway, and web personalization engine into a single log. 3. Measure the exact collision rate in that cohort: quantify the percentage of customers who received two or more outbound communications across separate systems within any 4-hour window. 4. Strip send-time decision authority away from push and email schedulers by routing triggers through a single, synchronous priority broker that returns either an approved send token or a drop signal. 5. Run a 30-day experiment forcing a global frequency cap across push, email, and SMS combined, holding out a control group running the standard channel-level caps. 6. Secure written sign-off from CRM and paid media owners on a shared tradeoff table defining the exact margin threshold where a paid retargeting impression should be killed in favor of an unpaid email or push message.",
+          "first_move": "Map every automated message a customer receives across all channel tools in a single week to see where they clash.",
+          "hardest_part": "Channels generate value on fundamentally incompatible timeframes, so optimization models inevitably favor immediate email clicks over slow-burning brand fatigue and churn.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 265,
+            "candidatesTokenCount": 318,
+            "totalTokenCount": 1455,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 265
+              }
+            ],
+            "thoughtsTokenCount": 872,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "fifty-words",
+        "label": "Fifty words",
+        "instruction": "Fifty words or fewer. No preamble, no caveats. The compression is the point: keep only what you would keep if you could keep one thing."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Don't build a global optimizer; build a global constraint. One contact-rights ledger every channel must debit before sending — attention as scarce budget, holdouts priced in long-term value. Channels keep their own models and owners. Expect the fight over who gets the budget, not the math.",
+          "first_move": "Instrument every outbound touch into one log so we can see total contact per person before changing anything.",
+          "hardest_part": "The objective function is a political settlement between budget owners, not a modeling problem, so no amount of data forces agreement.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 847,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 306,
+            "output_tokens_details": {
+              "thinking_tokens": 122
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Start with one journey and a controller above channels, not universal orchestration. Define trade-offs, randomized holdouts, contact limits, and state; optimize incrementally, preserving channel autonomy until evidence earns control.",
+          "first_move": "Align owners on one measurable journey objective and its guardrails.",
+          "hardest_part": "Long-term effects remain weakly observed, confounded, and politically contested organizationally.",
+          "confidence": "high",
+          "sources": [],
+          "usage": {
+            "input_tokens": 402,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 1011,
+            "output_tokens_details": {
+              "reasoning_tokens": 916
+            },
+            "total_tokens": 1413
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Abandon central journey planning; it dies on org politics and data latency. Treat channels as independent bidders competing for customer attention against an enforced cross-channel fatigue budget. You cannot centrally optimize value across siloed budgets, but you can enforce global message suppression based on simple contact economics.",
+          "first_move": "Put a single hard cap on total weekly touches across all tools.",
+          "hardest_part": "Channel owners will fight to protect their localized conversion metrics over holistic customer health.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 268,
+            "candidatesTokenCount": 102,
+            "totalTokenCount": 1431,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 268
+              }
+            ],
+            "thoughtsTokenCount": 1061,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "haiku",
+        "label": "A haiku",
+        "instruction": "Three lines, 5-7-5 syllables. A severe constraint on a serious problem: what survives the compression is what you actually think matters most."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "One contact ledger\nno brain yet; let channels bid\nscarcity is truth",
+          "first_move": "Build a single read-only log of every message every channel sent to a person, with no authority to stop any of it.",
+          "hardest_part": "There is no neutral global objective — any weighting of margin, fatigue and lifetime value is a political decision wearing math as a costume, and the long-term term is unobservable on the timescale the decision gets made.",
+          "confidence": "low",
+          "usage": {
+            "input_tokens": 848,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 862,
+            "output_tokens_details": {
+              "thinking_tokens": 700
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Join state, then observe\nShadow one cross-channel goal\nExpect power fights",
+          "first_move": "Join customer state and observe outcomes before attempting control.",
+          "hardest_part": "The hardest part is agreeing on tradeoffs and authority across channels, not building the optimizer.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 403,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 503,
+            "output_tokens_details": {
+              "reasoning_tokens": 434
+            },
+            "total_tokens": 906
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Do not build one brain / Pay each team to stay silent / Let restraint compete",
+          "first_move": "Put a strict weekly limit on the total number of messages any single customer can receive across all channels.",
+          "hardest_part": "Teams will not surrender their short-term sales targets for long-term customer goodwill that someone else gets credit for.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 270,
+            "candidatesTokenCount": 78,
+            "totalTokenCount": 3400,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 270
+              }
+            ],
+            "thoughtsTokenCount": 3052,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "format": {
+        "id": "lullaby",
+        "label": "A lullaby",
+        "instruction": "Write it as a short lullaby: three or four gentle rhyming couplets someone could actually sing. Soft on the surface, honest underneath. The problem is still unsolved when the song ends, and the song should know it."
+      },
+      "answers": [
+        {
+          "provider": "anthropic",
+          "label": "Claude",
+          "model": "claude-opus-5",
+          "approach": "Hush now, the channels all sing out of tune,\nemail by midnight, the push by the noon.\n\nI'd not build the brain that decides every send —\nfirst build the ledger that knows where you've been.\nOne log of each touch, one clock we agree,\nand a budget of patience, not frequency.\n\nLet each channel still choose, but bid for the right:\na shared cost of contact, a shadow-price light.\nI'd skip the one objective the committee can't write\nand govern by veto — suppress, don't unite.\n\nThe feedback comes late and the state's always thin,\nand the budgets have owners who won't let us in.\nSo sleep, little journey, half-coordinated, free —\nwe moved the floor up; the ceiling's still sea.",
+          "first_move": "Build a single shared record of every message a customer has already received, with one agreed timestamp across all systems.",
+          "hardest_part": "There is no honest way to write one objective function that trades conversion against fatigue, margin, and lifetime value, because the people who own those numbers are paid on different ones.",
+          "confidence": "medium",
+          "usage": {
+            "input_tokens": 872,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 366,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        },
+        {
+          "provider": "openai",
+          "label": "ChatGPT",
+          "model": "gpt-5.6-sol",
+          "approach": "Hush, start with one cohort, two channels, go slow;\nShare consent, contacts, costs, and the outcomes we know.\nLet shadow decisions whisper, with holdouts kept bright;\nMeasure lift, margin, fatigue, and service each night.\nSeek no single grand score where trade-offs are made;\nSet firm safety bounds, then let choices be weighed.\nYet APIs lag, and channel chiefs still hold sway;\nWe may chart a less harmful path—not solve it today.",
+          "first_move": "Pick one customer group and two channels, then record every contact, cost, consent signal, and outcome together.",
+          "hardest_part": "The hardest part is agreeing on legitimate trade-offs and giving one decision layer authority despite incomplete, delayed feedback and competing channel incentives.",
+          "confidence": "medium",
+          "sources": [],
+          "usage": {
+            "input_tokens": 419,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 970,
+            "output_tokens_details": {
+              "reasoning_tokens": 796
+            },
+            "total_tokens": 1389
+          }
+        },
+        {
+          "provider": "google",
+          "label": "Gemini",
+          "model": "gemini-3.7-flash",
+          "approach": "Hush now, be still, let the message queues sleep, while siloed incentives run stubborn and deep. Each channel claims victory, counting its prize, while half of your story is hidden from eyes. We will quiet the sirens and stitch what we may, but the master conductor is still far away. Close your eyes softly while blind models fight, for the whole of the journey remains out of sight.",
+          "first_move": "Cap the total number of times any single person can be messaged each week across all departments and tools.",
+          "hardest_part": "Different business units have competing financial incentives, so no shared metric exists to decide whose message should yield to another.",
+          "confidence": "low",
+          "sources": [],
+          "usage": {
+            "promptTokenCount": 285,
+            "candidatesTokenCount": 158,
+            "totalTokenCount": 1504,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 285
+              }
+            ],
+            "thoughtsTokenCount": 1061,
+            "serviceTier": "standard"
+          }
+        }
+      ],
+      "failures": []
+    }
+  ]
+}
