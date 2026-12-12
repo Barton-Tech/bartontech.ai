@@ -19,6 +19,18 @@ The Martech problem index. See README.md for architecture and workflows.
 - Model id changes ship as PRs via the weekly model-refresh workflow. Do not
   hand-edit ids without checking the provider still serves them.
 
+## Landing changes
+
+- Nothing pushes to main: the Branch Protection ruleset requires a PR approved
+  by wjbarton's team. Bot workflows open their PR as the bot GitHub App via
+  `.github/scripts/open-bot-pr.sh`, and `land-bot-pr.yml` approves it as
+  wjbarton and merges it. Its checks (App author, `bot/` branch, allowed
+  paths) are the only thing standing in for a human review: never widen a
+  caller's `allowed-paths` beyond what that workflow writes, and never route
+  the model refresh through it.
+- Never open a bot PR with the workflow token: wjbarton could approve it, but
+  it would start no CodeQL or code quality run, and the ruleset would block it.
+
 ## Site invariants
 
 - Single theme; no dark mode, no toggle. The dark hero band is a design

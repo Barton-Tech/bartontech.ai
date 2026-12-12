@@ -1,0 +1,139 @@
+name: land bot PR
+
+# Reusable: each bot workflow calls this after open-bot-pr.sh opens its PR.
+#
+# The Branch Protection ruleset requires every change to main to arrive by
+# pull request with an approval from the team wjbarton is in. This job
+# approves the bot's PR with wjbarton's token and merges it, so the record
+# keeps landing on schedule with nobody at the keyboard.
+#
+# wjbarton's approval is the gate, so this approves only what a bot run could
+# have written: an open PR into main, opened by the bot App, from a bot/
+# branch of this repository, that changes nothing outside the caller's
+# allowed paths. Anything else fails here and waits for a person. The weekly
+# model refresh never comes through here: pricing feeds the spend guard, so a
+# person reviews it.
+#
+# Setup is in the README under "Bot pull requests".
+
+on:
+  workflow_call:
+    inputs:
+      pr:
+        description: Number of the PR to land.
+        required: true
+        type: string
+      allowed-paths:
+        description: >-
+          Space-separated paths the PR may change. An entry ending in / allows
+          everything under it; any other entry allows that one file.
+        required: true
+        type: string
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  land:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    # Holds PR_APPROVER_TOKEN. Limit the environment to main so a workflow
+    # edited on another branch cannot reach the token.
+    environment: pr-approval
+    steps:
+      - uses: actions/create-github-app-token@v2
+        id: app
+        with:
+          app-id: ${{ vars.BOT_APP_ID }}
+          private-key: ${{ secrets.BOT_APP_PRIVATE_KEY }}
+
+      - name: check the PR is a bot change to allowed paths
+        id: pr
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          PR: ${{ inputs.pr }}
+          ALLOWED: ${{ inputs.allowed-paths }}
+          BOT: ${{ steps.app.outputs.app-slug }}[bot]
+        run: |
+          fail() { echo "::error::PR #$PR $1. Not approving; it needs a person."; exit 1; }
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" > "$RUNNER_TEMP/pr.json"
+          field() { jq -r "$1 // \"\"" "$RUNNER_TEMP/pr.json"; }
+
+          [ "$(field .state)" = open ] || fail "is not open"
+          [ "$(field .base.ref)" = main ] || fail "does not target main"
+          [ "$(field .head.repo.full_name)" = "$GITHUB_REPOSITORY" ] || fail "comes from another repository"
+          case "$(field .head.ref)" in bot/*) ;; *) fail "is not from a bot/ branch" ;; esac
+          [ "$(field .user.login)" = "$BOT" ] || fail "was opened by $(field .user.login), not $BOT"
+
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" \
+            --jq '.[] | .filename, (.previous_filename // empty)' > "$RUNNER_TEMP/files.txt"
+          [ -s "$RUNNER_TEMP/files.txt" ] || fail "changes no files"
+          while IFS= read -r f; do
+            ok=
+            for a in $ALLOWED; do
+              case "$a" in
+                */) [[ "$f" == "$a"* ]] && ok=1 ;;
+                *)  [[ "$f" == "$a" ]] && ok=1 ;;
+              esac
+            done
+            [ -n "$ok" ] || fail "changes $f, outside the allowed paths ($ALLOWED)"
+          done < "$RUNNER_TEMP/files.txt"
+
+          echo "PR #$PR: $(wc -l < "$RUNNER_TEMP/files.txt") file(s), all under $ALLOWED"
+          echo "sha=$(field .head.sha)" >> "$GITHUB_OUTPUT"
+          echo "head=$(field .head.ref)" >> "$GITHUB_OUTPUT"
+
+      # The approval names the commit checked above, and the merge below
+      # refuses any other head, so a push after the check cannot ride along.
+      - name: approve as wjbarton
+        env:
+          GH_TOKEN: ${{ secrets.PR_APPROVER_TOKEN }}
+          PR: ${{ inputs.pr }}
+          SHA: ${{ steps.pr.outputs.sha }}
+          ALLOWED: ${{ inputs.allowed-paths }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::PR_APPROVER_TOKEN is not set. Add wjbarton's token to the pr-approval environment."
+            exit 1
+          fi
+          echo "approving $SHA as $(gh api user --jq .login)"
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pulls/$PR/reviews" --silent \
+            -f commit_id="$SHA" -f event=APPROVE \
+            -f body="Approved automatically by land-bot-pr.yml: opened by the bot App from a bot/ branch, and changes only $ALLOWED."
+
+      # Rebase keeps the bot's own commit and message ("answers: <day>") as
+      # the commit on main, the same history the direct pushes used to make.
+      # The ruleset also waits on CodeQL and code quality results for the head
+      # commit, so keep retrying while those run instead of failing at once.
+      - name: merge once the ruleset allows it
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          PR: ${{ inputs.pr }}
+          SHA: ${{ steps.pr.outputs.sha }}
+          HEAD_REF: ${{ steps.pr.outputs.head }}
+        run: |
+          deadline=$((SECONDS + 1800))
+          until out=$(gh api --method PUT "repos/$GITHUB_REPOSITORY/pulls/$PR/merge" \
+                        -f merge_method=rebase -f sha="$SHA" 2>&1); do
+            case "$out" in
+              *"not allowed"*|*"was modified"*)
+                echo "$out"; echo "::error::PR #$PR cannot be merged this way; it stays open for a person."; exit 1 ;;
+            esac
+            if [ "$SECONDS" -ge "$deadline" ]; then
+              echo "$out"
+              gh pr view "$PR" --repo "$GITHUB_REPOSITORY" \
+                --json mergeStateStatus,reviewDecision,statusCheckRollup
+              echo "::error::PR #$PR is approved but still blocked after 30 minutes. It stays open for a person to merge."
+              exit 1
+            fi
+            echo "not mergeable yet: $(tail -n 1 <<< "$out")"
+            sleep 30
+          done
+          echo "merged PR #$PR"
+          # Fails while the ruleset restricts deletions on every branch, which
+          # only leaves the branch behind.
+          gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$HEAD_REF" --silent \
+            || echo "::warning::could not delete $HEAD_REF; the ruleset restricts branch deletion"

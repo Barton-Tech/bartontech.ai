@@ -21,13 +21,18 @@ concurrency:
   group: daily
   cancel-in-progress: false
 
+# The workflow token only reads. The bot App pushes the branch and opens the
+# PR, and land-bot-pr.yml approves and merges it (README, "Bot pull requests").
 permissions:
-  contents: write
+  contents: read
+  pull-requests: read
 
 jobs:
   collect:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      pr: ${{ steps.open.outputs.pr }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -57,6 +62,23 @@ jobs:
           echo "day=$day" >> "$GITHUB_OUTPUT"
           echo "answering for $day"
 
+      # An earlier run may have opened the day's PR and not merged it (checks
+      # still running, or a failed approval). Building on its branch makes
+      # both scripts no-op, so this run retries the merge instead of paying
+      # for the day twice.
+      - name: pick up the day's unmerged PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: bot/answers-${{ steps.day.outputs.day }}
+        run: |
+          pr=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --base main \
+                 --state open --json number --jq '.[0].number // empty')
+          if [ -n "$pr" ]; then
+            git fetch --quiet origin "refs/heads/$BRANCH"
+            git checkout --quiet FETCH_HEAD
+            echo "building on $BRANCH, PR #$pr"
+          fi
+
       - run: npm ci
       # Rotates one problem off the board each day and asks all three models
       # how they would attack it. Cheap (~$0.08/day) and independent of the
@@ -75,20 +97,26 @@ jobs:
           DAY: ${{ steps.day.outputs.day }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 
-      - name: commit results
+      # Minted after the npm steps, so dependency code never runs with it.
+      - uses: actions/create-github-app-token@v2
+        id: app
+        with:
+          app-id: ${{ vars.BOT_APP_ID }}
+          private-key: ${{ secrets.BOT_APP_PRIVATE_KEY }}
+
+      - name: open the PR
+        id: open
         env:
-          DAY: ${{ steps.day.outputs.day }}
-        run: |
-          git config user.name  'bartontech-bot'
-          git config user.email 'bot@users.noreply.github.com'
-          git add data/
-          git diff --staged --quiet && exit 0
-          git commit -m "answers: $DAY"
-          for attempt in 1 2 3 4 5; do
-            if git push; then exit 0; fi
-            echo "push rejected (attempt $attempt), rebasing onto origin/main"
-            git pull --rebase --autostash origin main || exit 1
-            sleep $((attempt * 3))
-          done
-          echo "::error::could not push after 5 attempts"
-          exit 1
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          BRANCH: bot/answers-${{ steps.day.outputs.day }}
+          TITLE: 'answers: ${{ steps.day.outputs.day }}'
+        run: .github/scripts/open-bot-pr.sh data/
+
+  land:
+    needs: collect
+    if: needs.collect.outputs.pr != ''
+    uses: ./.github/workflows/land-bot-pr.yml
+    with:
+      pr: ${{ needs.collect.outputs.pr }}
+      allowed-paths: data/
+    secrets: inherit

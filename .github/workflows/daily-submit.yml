@@ -11,13 +11,18 @@ concurrency:
   group: daily
   cancel-in-progress: false
 
+# The workflow token only reads. The bot App pushes the branch and opens the
+# PR, and land-bot-pr.yml approves and merges it (README, "Bot pull requests").
 permissions:
-  contents: write
+  contents: read
+  pull-requests: read
 
 jobs:
   submit:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      pr: ${{ steps.open.outputs.pr }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,18 +35,26 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
-      - name: commit pending batches
+      # Minted after the npm steps, so dependency code never runs with it.
+      - uses: actions/create-github-app-token@v2
+        id: app
+        with:
+          app-id: ${{ vars.BOT_APP_ID }}
+          private-key: ${{ secrets.BOT_APP_PRIVATE_KEY }}
+
+      - name: open the PR
+        id: open
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
         run: |
-          git config user.name  'bartontech-bot'
-          git config user.email 'bot@users.noreply.github.com'
-          git add data/
-          git diff --staged --quiet && exit 0
-          git commit -m "submit: $(date -u +%F)"
-          for attempt in 1 2 3 4 5; do
-            if git push; then exit 0; fi
-            echo "push rejected (attempt $attempt), rebasing onto origin/main"
-            git pull --rebase --autostash origin main || exit 1
-            sleep $((attempt * 3))
-          done
-          echo "::error::could not push after 5 attempts"
-          exit 1
+          day=$(date -u +%F)
+          BRANCH="bot/submit-$day" TITLE="submit: $day" .github/scripts/open-bot-pr.sh data/
+
+  land:
+    needs: submit
+    if: needs.submit.outputs.pr != ''
+    uses: ./.github/workflows/land-bot-pr.yml
+    with:
+      pr: ${{ needs.submit.outputs.pr }}
+      allowed-paths: data/
+    secrets: inherit

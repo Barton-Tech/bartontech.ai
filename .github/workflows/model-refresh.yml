@@ -5,15 +5,17 @@ name: weekly model refresh
 # replacements with web search, and rewrites config/models.json only when a
 # validated proposal changes something. The change ships as a PR, never a
 # direct commit: model pricing feeds the spend guard, so a human verifies
-# prices before they take effect.
+# prices before they take effect. The bot App opens the PR (GitHub Actions may
+# not open PRs in this repo) and land-bot-pr.yml never approves it: its branch
+# is model-refresh/, not bot/, and wjbarton reviews it by hand.
 on:
   schedule:
     - cron: '0 5 * * 1'
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
+  pull-requests: read
   issues: write
 
 jobs:
@@ -34,6 +36,13 @@ jobs:
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
           REPORT_PATH: ${{ runner.temp }}/model-refresh-report.md
 
+      # Minted after the npm steps, so dependency code never runs with it.
+      - uses: actions/create-github-app-token@v2
+        id: app
+        with:
+          app-id: ${{ vars.BOT_APP_ID }}
+          private-key: ${{ secrets.BOT_APP_PRIVATE_KEY }}
+
       - name: open a PR when the config changed
         run: |
           git diff --quiet config/models.json && { echo "no changes"; exit 0; }
@@ -41,19 +50,11 @@ jobs:
             echo "a refresh PR is already open; leaving the diff for it"
             exit 0
           fi
-          BRANCH="model-refresh/$(date -u +%F)"
-          git config user.name 'bartontech-bot'
-          git config user.email 'bot@users.noreply.github.com'
-          git checkout -b "$BRANCH"
-          git add config/models.json
-          git commit -m "weekly model refresh: $(date -u +%F)"
-          git push origin "$BRANCH"
-          gh pr create \
-            --title "Weekly model refresh: $(date -u +%F)" \
-            --body-file "$REPORT_PATH" \
-            --head "$BRANCH"
+          day=$(date -u +%F)
+          BRANCH="model-refresh/$day" TITLE="Weekly model refresh: $day" BODY_FILE="$REPORT_PATH" \
+            .github/scripts/open-bot-pr.sh config/models.json
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.app.outputs.token }}
           REPORT_PATH: ${{ runner.temp }}/model-refresh-report.md
 
       - name: open an issue when a configured model has been retired

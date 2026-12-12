@@ -2,24 +2,44 @@ name: keepalive
 
 # GitHub disables scheduled workflows after 60 days without repository
 # activity. The daily bot commits should count, but this removes the doubt:
-# a monthly no-op touch guarantees the schedules keep firing.
+# a monthly no-op touch guarantees the schedules keep firing. It lands through
+# a PR like the other bot changes, allowed to touch .keepalive and nothing else.
 on:
   schedule:
     - cron: '0 12 15 * *'
   workflow_dispatch:
 
+# The workflow token only reads. The bot App pushes the branch and opens the
+# PR, and land-bot-pr.yml approves and merges it (README, "Bot pull requests").
 permissions:
-  contents: write
+  contents: read
+  pull-requests: read
 
 jobs:
   touch:
     runs-on: ubuntu-latest
+    outputs:
+      pr: ${{ steps.open.outputs.pr }}
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          git config user.name  'bartontech-bot'
-          git config user.email 'bot@users.noreply.github.com'
-          date -u +%FT%TZ > .keepalive
-          git add .keepalive
-          git diff --staged --quiet || git commit -m 'keepalive'
-          git push
+      - run: date -u +%FT%TZ > .keepalive
+      - uses: actions/create-github-app-token@v2
+        id: app
+        with:
+          app-id: ${{ vars.BOT_APP_ID }}
+          private-key: ${{ secrets.BOT_APP_PRIVATE_KEY }}
+      - name: open the PR
+        id: open
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: |
+          BRANCH="bot/keepalive-$(date -u +%Y-%m)" TITLE=keepalive .github/scripts/open-bot-pr.sh .keepalive
+
+  land:
+    needs: touch
+    if: needs.touch.outputs.pr != ''
+    uses: ./.github/workflows/land-bot-pr.yml
+    with:
+      pr: ${{ needs.touch.outputs.pr }}
+      allowed-paths: .keepalive
+    secrets: inherit

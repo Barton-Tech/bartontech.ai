@@ -59,7 +59,7 @@ flowchart TB
     PROP --> PR["PR for human merge<br/>(urgent issue if a model died)"]
   end
   B --> ROT
-  LOG --> SITE["Commit to append-only record.<br/>Every commit rebuilds and redeploys<br/>the page, feeds and open JSON."]
+  LOG --> SITE["Bot PR to the append-only record,<br/>approved and merged automatically.<br/>Every merge rebuilds and redeploys<br/>the page, feeds and open JSON."]
   TH --> SITE
   G -.-> SITE
   PR -.-> SITE
@@ -125,12 +125,62 @@ src/
 
 | Workflow | Schedule | Does |
 |---|---|---|
-| daily answers | 06:37 UTC (13:37 backstop) | all-format answers + themes, commits results |
+| daily answers | 06:37 UTC (13:37 backstop) | all-format answers + themes, landed through a bot PR |
 | monthly problem index | 1st, 03:00 UTC | panel, reconciliation, review issue (problems + aliases), recognition log, experiment proposal |
 | weekly model refresh | Mon 05:00 UTC | verifies model ids against live provider lists; opens a PR when the lineup should change; urgent issue if a configured model was retired |
 | checks | every push and PR | eslint:recommended, syntax check, unit tests with enforced coverage, full site build |
 | keepalive | monthly | keeps schedules from being auto-disabled |
+| land bot PR | called by the others | checks a bot PR, approves it as wjbarton, merges it |
 | daily submit | manual only | stopped 2026-08-19; resuming restores the cron |
+
+## Bot pull requests
+
+The Branch Protection ruleset requires every change to main to arrive by pull
+request, approved by the team wjbarton is in, so no workflow pushes to main.
+Each scheduled workflow commits to a `bot/` branch and opens a PR as the bot
+GitHub App (`.github/scripts/open-bot-pr.sh`). `land-bot-pr.yml` then
+approves it with wjbarton's token and rebase-merges it, so main gets the same
+`answers: <day>` commits as before, and Cloudflare deploys on the merge.
+
+The App opens the PR, not github-actions, for two reasons. GitHub never
+counts an author's own approval, so wjbarton cannot approve a PR wjbarton
+opened. And a PR opened with the workflow token starts no other workflows,
+so CodeQL and code quality would never report and the ruleset would block
+the merge.
+
+The approval is automatic only for what a bot run could have written: an open
+PR into main, opened by the App, from a `bot/` branch of this repository,
+changing nothing outside the paths its workflow passes (`data/`, or
+`.keepalive`). Anything else fails the job and waits for a person. The weekly
+model refresh also opens its PR as the App, from a `model-refresh/` branch,
+and is never approved automatically.
+
+When a PR is still blocked 30 minutes after approval (CodeQL or code quality
+still running, or failing), the job fails and the PR stays open and approved.
+The daily 13:37 UTC backstop builds on the day's open PR and retries the
+merge rather than paying for the day twice.
+
+Setup, once:
+
+1. **GitHub App.** In the Barton-Tech organization settings, create a GitHub
+   App with no webhook and two repository permissions: Contents (read and
+   write) and Pull requests (read and write). Install it on this repository
+   only and generate a private key.
+2. **App credentials.** Under Settings, Secrets and variables, Actions: add the
+   App's ID as the variable `BOT_APP_ID` and the private key file's contents
+   as the secret `BOT_APP_PRIVATE_KEY`.
+3. **Approver token.** Signed in as wjbarton, create a fine-grained personal
+   access token: resource owner Barton-Tech, this repository only, repository
+   permission Pull requests (read and write), with an expiry date. If the
+   organization reviews fine-grained tokens, approve the request.
+4. **Environment.** Under Settings, Environments, create `pr-approval`, limit
+   its deployment branches to `main`, and add the token as the environment
+   secret `PR_APPROVER_TOKEN`. Only workflow code already on main can read it.
+5. **Team access.** The ruleset's required-reviewer team needs write access to
+   this repository, or wjbarton's approval does not count.
+
+Rotate `PR_APPROVER_TOKEN` before it expires. An expired token fails the
+approve step and the day's PR waits for a person.
 
 Cost: the method page publishes a live cost model and recorded spend at
 [bartontech.ai/how-it-works](https://bartontech.ai/how-it-works/). The
