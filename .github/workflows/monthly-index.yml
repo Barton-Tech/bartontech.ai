@@ -5,14 +5,19 @@ on:
     - cron: '0 3 1 * *'
   workflow_dispatch:
 
+# The workflow token only reads. The bot App pushes the branch and opens the
+# PR, and land-bot-pr.yml approves and merges it (README, "Bot pull requests").
 permissions:
-  contents: write
+  contents: read
+  pull-requests: read
   issues: write   # the review-gate step opens an issue for newly proposed problems
 
 jobs:
   index:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    outputs:
+      pr: ${{ steps.open.outputs.pr }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -44,21 +49,20 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 
-      - name: commit index
+      # Minted after the npm steps, so dependency code never runs with it.
+      - uses: actions/create-github-app-token@v2
+        id: app
+        with:
+          app-id: ${{ vars.BOT_APP_ID }}
+          private-key: ${{ secrets.BOT_APP_PRIVATE_KEY }}
+
+      - name: open the PR
+        id: open
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
         run: |
-          git config user.name  'bartontech-bot'
-          git config user.email 'bot@users.noreply.github.com'
-          git add data/
-          git diff --staged --quiet && exit 0
-          git commit -m "index: $(date -u +%Y-%m)"
-          for attempt in 1 2 3 4 5; do
-            if git push; then exit 0; fi
-            echo "push rejected (attempt $attempt), rebasing onto origin/main"
-            git pull --rebase --autostash origin main || exit 1
-            sleep $((attempt * 3))
-          done
-          echo "::error::could not push after 5 attempts"
-          exit 1
+          month=$(date -u +%Y-%m)
+          BRANCH="bot/index-$month" TITLE="index: $month" .github/scripts/open-bot-pr.sh data/
       - name: open review issue for new problems and aliases
         run: |
           COUNT=$(node -e "console.log(require('./data/registry/problems.json').pending_review.filter(p=>p.status==='pending_review').length)")
@@ -104,3 +108,12 @@ jobs:
           fi
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  land:
+    needs: index
+    if: needs.index.outputs.pr != ''
+    uses: ./.github/workflows/land-bot-pr.yml
+    with:
+      pr: ${{ needs.index.outputs.pr }}
+      allowed-paths: data/
+    secrets: inherit
